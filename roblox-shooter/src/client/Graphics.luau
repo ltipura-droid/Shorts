@@ -119,6 +119,22 @@ local function groundFog(slab: BasePart, parent: Instance)
 	fog = emitter
 end
 
+local function chimneySmoke(part: BasePart)
+	local emitter = Instance.new("ParticleEmitter")
+	emitter.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	emitter.Color = ColorSequence.new(Color3.fromRGB(88, 86, 84))
+	emitter.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 8), NumberSequenceKeypoint.new(1, 42) })
+	emitter.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.6), NumberSequenceKeypoint.new(0.5, 0.75), NumberSequenceKeypoint.new(1, 1),
+	})
+	emitter.Lifetime = NumberRange.new(14, 18)
+	emitter.Rate = 2
+	emitter.Speed = NumberRange.new(6, 8)
+	emitter.Acceleration = Vector3.new(1.4, 0, 0.5)
+	emitter.RotSpeed = NumberRange.new(-8, 8)
+	emitter.Parent = part
+end
+
 local function lampLight(lamp: BasePart)
 	local light = Instance.new("PointLight")
 	light.Color = lamp.Color
@@ -150,11 +166,21 @@ local function decorate(map: Instance)
 	folder.Name = "Scenery"
 	scenery = folder
 
+	if lowEnd then -- Kleinkram auf dem Handy weglassen
+		for _, part in map:GetDescendants() do
+			if part:IsA("BasePart") and string.sub(part.Name, 1, 6) == "Detail" and math.max(part.Size.X, part.Size.Y, part.Size.Z) < 2.2 then
+				part:Destroy()
+			end
+		end
+	end
+
 	local pool: BasePart? = nil
 	for _, part in map:GetDescendants() do
 		if part:IsA("BasePart") then
 			if part.Name == "Pool" then
 				pool = part
+			elseif part.Name == "DetailSmoke" then
+				chimneySmoke(part)
 			elseif part.Name == "Lamp" then
 				lampLight(part)
 			elseif part.Name == "Slab" and settings.GroundFog then
@@ -199,7 +225,7 @@ local function updateRims()
 				rim.Name = "Rim"
 				local light = Instance.new("PointLight")
 				light.Name = "Light"
-				light.Brightness = 5
+				light.Brightness = 2
 				light.Range = 6
 				light.Parent = rim
 				rim.Parent = root
@@ -228,6 +254,15 @@ function Graphics.start()
 	Players.PlayerRemoving:Connect(function(other)
 		rims[other] = nil
 	end)
+
+	local wind = Instance.new("Sound")
+	wind.Name = "Wind"
+	wind.SoundId = Config.Sounds.Wind
+	wind.Volume = 0.05
+	wind.PlaybackSpeed = 0.55
+	wind.Looped = true
+	wind.Parent = game:GetService("SoundService")
+	wind:Play()
 
 	local elapsed = 0
 	RunService.Heartbeat:Connect(function(dt)

@@ -9,6 +9,7 @@ local State = ReplicatedStorage:WaitForChild("State")
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local Config = require(Shared.Config)
 local MatchRules = require(Shared.MatchRules)
+local Uniform = require(Shared.Uniform)
 local Combat = require(script.Parent.Combat)
 local Flags = require(script.Parent.Flags)
 
@@ -66,7 +67,8 @@ function spawnPlayer(player: Player, id: number)
 		return
 	end
 	local ok, err = pcall(function()
-		player:LoadCharacterAsync()
+		local team = if player.Team then player.Team.Name else "Red"
+		player:LoadCharacterWithHumanoidDescriptionAsync(Uniform.description(team))
 	end)
 	local character = player.Character
 	if not ok or not character then
@@ -89,7 +91,8 @@ function spawnPlayer(player: Player, id: number)
 	humanoid.Health = Config.MaxHealth
 	humanoid.WalkSpeed = Config.WalkSpeed
 	humanoid.NameOcclusion = Enum.NameOcclusion.OccludeAll -- keine Namen durch Waende
-	humanoid.BreakJointsOnDeath = true
+	humanoid.BreakJointsOnDeath = false
+	Uniform.dress(character, if player.Team then player.Team.Name else "Red")
 
 	local outline = Instance.new("Highlight")
 	outline.Name = "TeamOutline"
@@ -99,6 +102,7 @@ function spawnPlayer(player: Player, id: number)
 	outline.Parent = character
 
 	humanoid.Died:Once(function()
+		Uniform.ragdoll(character)
 		onDeath(player, character, id)
 	end)
 	Combat.spawned(player, character)

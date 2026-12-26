@@ -35,6 +35,7 @@ C.__index = C
 C.__mul = function(a, b) return setmetatable({ Position = a.Position + b.Position }, C) end
 local CFrame = { new = function(x, y, z) return setmetatable({ Position = if type(x) == "table" then x else vec(x, y, z) }, C) end }
 CFrame.Angles = function() return CFrame.new(0, 0, 0) end
+CFrame.identity = CFrame.new(0, 0, 0)
 local anyval = setmetatable({}, { __index = function() return function(...) return { Lerp = function(c) return c end } end end })
 local Enum = setmetatable({}, { __index = function(_, a) return setmetatable({}, { __index = function(_, b) return a .. "." .. b end }) end })
 
@@ -71,7 +72,7 @@ I.__newindex = function(self, k, v)
 end
 local function new(class, name, parent)
 	local o = setmetatable({ p = { ClassName = class, Name = name or class, kids = {}, attr = {} } }, I)
-	if PARTS[class] then o.p.CFrame = CFrame.new(0, 0, 0) end
+	if PARTS[class] then o.p.CFrame = CFrame.new(0, 0, 0); o.p.Size = vec(1, 1, 1) end
 	if class == "IntValue" then o.p.Value = 0 end
 	if parent then o.Parent = parent end
 	return o
@@ -79,6 +80,7 @@ end
 local Instance = { new = function(c, parent) return new(c, nil, parent) end }
 function methods:IsA(c) return self.ClassName == c or (c == "BasePart" and PARTS[self.ClassName] == true) end
 function methods:GetChildren() return table.clone(self.p.kids) end
+function methods:GetDescendants() local r = {}; local function go(o) for _, c in o.p.kids do table.insert(r, c); go(c) end end; go(self); return r end
 function methods:FindFirstChild(n) for _, c in self.p.kids do if c.Name == n then return c end end return nil end
 function methods:WaitForChild(n) return assert(self:FindFirstChild(n), "fehlt: " .. n) end
 function methods:FindFirstChildOfClass(n) for _, c in self.p.kids do if c.ClassName == n then return c end end return nil end
@@ -113,7 +115,7 @@ end
 new("Configuration", "State", services.ReplicatedStorage)
 local shared = new("Folder", "Shared", services.ReplicatedStorage)
 local remotes, sent = new("Folder", "Remotes", services.ReplicatedStorage), {}
-for _, n in { "Shoot", "Reload", "SetLoadout", "Vote", "Equip", "AmmoSync", "ShotFx", "HitMarker", "Feed" } do
+for _, n in { "Shoot", "Reload", "SetLoadout", "Vote", "Hurt", "Equip", "AmmoSync", "ShotFx", "HitMarker", "Feed" } do
 	new("RemoteEvent", n, remotes).p.OnServerEvent = signal()
 end
 function methods:FireClient(who, ...) table.insert(sent, { self.Name, who, ... }) end
@@ -131,7 +133,8 @@ local function join(name)
 	local p = new("Player", name, Players)
 	p.p.DisplayName, p.p.CharacterRemoving, p.p.TeamColor = name, signal(), { Color = name }
 	loads[p] = 0
-	function p.p.LoadCharacterAsync()
+	function p.p.LoadCharacterWithHumanoidDescriptionAsync(_, d)
+		assert(d.ClassName == "HumanoidDescription")
 		task.wait(0.2)
 		if p.Parent ~= Players then error("weg") end
 		if p.Character then p.p.CharacterRemoving:Fire(p.Character); p.Character:Destroy() end
@@ -198,11 +201,13 @@ eq("Stimmen", State:GetAttribute("Votes_3"), 1)
 wait(16)
 eq("Runde", phase(), "Playing"); eq("Map", workspace.Map:GetChildren()[1].Name, "Stadt")
 eq("Teams", a.Team ~= b.Team, true); eq("Waffe da", a.Character:FindFirstChild("Gun") ~= nil, true)
+eq("Uniform an", a.Character:FindFirstChild("Gear") ~= nil, true)
 put(a, 0, 3, 0); put(b, 0, 3, -50)
 table.clear(sent); shoot(a, b); eq("Schutz haelt", hpOf(b), 100)
 for _, m in sent do if m[1] == "HitMarker" then eq("kein Trefferzeichen bei Schutz", 1, 0) end end
 wait(4)
 shoot(a, b); eq("Sturmgewehr 20", hpOf(b), 80)
+local hurt = 0; for _, m in sent do if m[1] == "Hurt" then hurt += 1; eq("Richtung geht an den Getroffenen", m[2], b) end end; eq("Trefferrichtung", hurt, 1)
 shoot(a, b); eq("zu schnell", hpOf(b), 80)
 wait(1); wall = true; shoot(a, b); wall = false; eq("Wand", hpOf(b), 80)
 wait(1); shoot(a, c); eq("eigenes Team", hpOf(c), 100)

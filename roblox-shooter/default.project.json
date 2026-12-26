@@ -14,6 +14,7 @@
         "Equip": { "$className": "RemoteEvent" },
         "AmmoSync": { "$className": "RemoteEvent" },
         "ShotFx": { "$className": "RemoteEvent" },
+        "Hurt": { "$className": "RemoteEvent" },
         "HitMarker": { "$className": "RemoteEvent" },
         "Feed": { "$className": "RemoteEvent" }
       }
@@ -22,7 +23,7 @@
     "MaterialService": { "$path": { "optional": "materials" } },
     "ServerStorage": { "Maps": { "$path": "maps" } },
     "StarterPlayer": {
-      "$properties": { "CameraMode": "LockFirstPerson", "CharacterWalkSpeed": 20 },
+      "$properties": { "CameraMode": "LockFirstPerson", "CharacterWalkSpeed": 17 },
       "StarterPlayerScripts": { "Client": { "$path": "src/client" } }
     },
     "Players": { "$properties": { "CharacterAutoLoads": false } },
@@ -30,6 +31,7 @@
       "Red": { "$className": "Team", "$properties": { "TeamColor": { "BrickColor": 21 }, "AutoAssignable": false } },
       "Blue": { "$className": "Team", "$properties": { "TeamColor": { "BrickColor": 23 }, "AutoAssignable": false } }
     },
+    "SoundService": { "$properties": { "AmbientReverb": "City" } },
     "Lighting": {
       "$properties": {
         "LightingStyle": "Realistic", "PrioritizeLightingQuality": true, "Technology": "Future",
@@ -45,6 +47,10 @@
     },
     "Workspace": {
       "$properties": { "StreamingEnabled": false, "FallenPartsDestroyHeight": -500 },
+      "Terrain": {
+        "$className": "Terrain",
+        "Clouds": { "$className": "Clouds", "$properties": { "Cover": 0.72, "Density": 0.55, "Color": [0.72, 0.73, 0.75] } }
+      },
       "Map": { "$className": "Folder" },
       "Flags": { "$className": "Folder" }
     }

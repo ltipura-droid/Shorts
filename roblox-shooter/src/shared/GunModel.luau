@@ -1,150 +1,278 @@
--- Baut die Waffen aus einfachen Teilen. Vorne ist -Z, der Lauf liegt auf Hoehe 0.08.
+-- Baut die Waffen aus vielen kleinen Teilen. Vorne ist -Z, der Lauf liegt auf Hoehe 0.08.
 local GunModel = {}
 
-local BLACK = Color3.fromRGB(28, 29, 31)
-local STEEL = Color3.fromRGB(62, 64, 68)
-local OLIVE = Color3.fromRGB(78, 82, 58)
-local TAN = Color3.fromRGB(138, 118, 86)
-local WOOD = Color3.fromRGB(94, 60, 36)
+local BLACK = Color3.fromRGB(26, 27, 29)
+local POLY = Color3.fromRGB(38, 39, 41)
+local STEEL = Color3.fromRGB(56, 58, 62)
+local BARE = Color3.fromRGB(118, 118, 116) -- blank gescheuerte Kanten
+local OLIVE = Color3.fromRGB(74, 77, 54)
+local TAN = Color3.fromRGB(128, 108, 78)
+local WOOD = Color3.fromRGB(82, 50, 30)
 
-type Spec = { Barrel: number, Thick: number, Fore: number, ForeZ: number, Color: Color3, Stock: number }
+type Spec = { Barrel: number, Thick: number, Fore: number, Color: Color3, Stock: number }
 local SPECS: { [string]: Spec } = {
-	SMG = { Barrel = 0.7, Thick = 0.13, Fore = 0.6, ForeZ = -0.95, Color = BLACK, Stock = 0.6 },
-	Rifle = { Barrel = 1.7, Thick = 0.12, Fore = 1.2, ForeZ = -1.3, Color = TAN, Stock = 0.8 },
-	Shotgun = { Barrel = 2, Thick = 0.17, Fore = 0.8, ForeZ = -1.55, Color = WOOD, Stock = 0.95 },
-	Sniper = { Barrel = 2.7, Thick = 0.14, Fore = 1.1, ForeZ = -1.25, Color = OLIVE, Stock = 1.05 },
+	SMG = { Barrel = 0.75, Thick = 0.12, Fore = 0.62, Color = POLY, Stock = 0.6 },
+	Rifle = { Barrel = 1.7, Thick = 0.1, Fore = 1.2, Color = TAN, Stock = 0.8 },
+	Shotgun = { Barrel = 2, Thick = 0.15, Fore = 0.8, Color = WOOD, Stock = 0.95 },
+	Sniper = { Barrel = 2.7, Thick = 0.13, Fore = 1.1, Color = OLIVE, Stock = 1.05 },
 }
 
+local v = Vector3.new
+local function rad(x: number, y: number, z: number): CFrame
+	return CFrame.Angles(math.rad(x), math.rad(y), math.rad(z))
+end
+
 -- Hoehe der Visierlinie ueber der Waffenmitte. Beim Zielen liegt sie genau in der Bildmitte.
+-- Lage der Waffe vor der Brust, von aussen gesehen
+GunModel.Carry = CFrame.new(0.25, 0.15, -1.3) * rad(0, 5, 0)
+
 function GunModel.sightHeight(loadout: any): number
-	return if loadout.Sight == "Scope" or loadout.Weapon == "Sniper" then 0.5 else 0.4
+	return if loadout.Sight == "Scope" or loadout.Weapon == "Sniper" then 0.47 else 0.37
+end
+
+local function make(model: Model, name: string, size: Vector3, frame: CFrame, color: Color3, material: Enum.Material?, shape: Enum.PartType?): Part
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.CFrame = frame
+	p.Color = color
+	p.Shape = shape or Enum.PartType.Block
+	p.Material = material or Enum.Material.SmoothPlastic
+	p.CanCollide, p.CanQuery, p.CanTouch, p.Massless = false, false, false, true
+	p.CastShadow = false
+	p.Parent = model
+	return p
 end
 
 function GunModel.build(loadout: any): Model
-	local spec = SPECS[loadout.Weapon] or SPECS.Rifle
+	local weapon = loadout.Weapon
+	local spec = SPECS[weapon] or SPECS.Rifle
+	local metal = Enum.Material.Metal
+	local skin = if spec.Color == WOOD then Enum.Material.Wood else Enum.Material.SmoothPlastic
 	local model = Instance.new("Model")
 	model.Name = "Gun"
 
-	local function part(name: string, size: Vector3, position: Vector3, color: Color3, tilt: number?): Part
-		local p = Instance.new("Part")
-		p.Name = name
-		p.Size = size
-		p.CFrame = CFrame.new(position) * CFrame.Angles(math.rad(tilt or 0), 0, 0)
-		p.Color = color
-		p.Material = if color == WOOD then Enum.Material.Wood elseif color == STEEL then Enum.Material.Metal else Enum.Material.SmoothPlastic
-		p.CanCollide, p.CanQuery, p.CanTouch, p.Massless = false, false, false, true
-		p.CastShadow = false
-		p.Parent = model
-		return p
+	local function part(name: string, size: Vector3, position: Vector3, color: Color3, material: Enum.Material?, turn: CFrame?): Part
+		return make(model, name, size, CFrame.new(position) * (turn or CFrame.identity), color, material)
 	end
-	-- Rohr entlang der Waffe
-	local function tube(name: string, thick: number, length: number, position: Vector3, color: Color3): Part
-		local p = part(name, Vector3.new(length, thick, thick), position, color)
-		p.Shape = Enum.PartType.Cylinder
-		p.CFrame = CFrame.new(position) * CFrame.Angles(0, math.rad(90), 0)
-		return p
+	local function tube(name: string, thick: number, length: number, position: Vector3, color: Color3, material: Enum.Material?): Part
+		return make(model, name, v(length, thick, thick), CFrame.new(position) * rad(0, 90, 0), color, material, Enum.PartType.Cylinder)
+	end
+	-- Kasten mit gebrochenen Kanten: zwei Kaesten, einer schmaler, einer flacher
+	local function beveled(name: string, w: number, h: number, length: number, position: Vector3, color: Color3, material: Enum.Material?)
+		local c = 0.035
+		part(name, v(w, h - c * 2, length), position, color, material)
+		part(name .. "Edge", v(w - c * 2, h, length - 0.01), position, color, material)
+		part(name .. "Edge", v(w - c * 0.9, h - c * 0.9, length - 0.005), position, color, material)
 	end
 
 	-- Gehaeuse
-	local body = part("Body", Vector3.new(0.26, 0.32, 1.3), Vector3.zero, STEEL)
+	local body = part("Body", v(0.05, 0.05, 1), v(0, 0, 0), BLACK)
 	model.PrimaryPart = body
-	part("Lower", Vector3.new(0.24, 0.2, 0.9), Vector3.new(0, -0.2, 0.1), BLACK)
-	part("Port", Vector3.new(0.02, 0.12, 0.34), Vector3.new(0.135, 0.06, -0.1), BLACK)
-	part("Bolt", Vector3.new(0.12, 0.05, 0.08), Vector3.new(0.18, 0.09, 0.2), STEEL)
-	part("Grip", Vector3.new(0.2, 0.55, 0.26), Vector3.new(0, -0.5, 0.42), BLACK, 18)
-	part("GuardFront", Vector3.new(0.06, 0.2, 0.05), Vector3.new(0, -0.38, 0.02), STEEL)
-	part("Guard", Vector3.new(0.06, 0.04, 0.32), Vector3.new(0, -0.47, 0.17), STEEL)
+	beveled("Upper", 0.25, 0.25, 1.3, v(0, 0.05, 0), STEEL, metal)
+	beveled("Lower", 0.21, 0.22, 0.85, v(0, -0.16, 0.12), if weapon == "Rifle" then TAN else BLACK)
+	part("Seam", v(0.255, 0.012, 1.25), v(0, -0.065, 0), BLACK)
+	part("Port", v(0.012, 0.1, 0.3), v(0.127, 0.06, -0.12), BLACK)
+	part("PortBolt", v(0.014, 0.075, 0.2), v(0.128, 0.06, -0.08), BARE, metal)
+	part("Deflector", v(0.05, 0.08, 0.06), v(0.14, 0.05, 0.08), STEEL, metal, rad(0, 35, 0))
+	part("ChargeHandle", v(0.22, 0.035, 0.06), v(0, 0.13, 0.67), BLACK)
+	for _, side in { -1, 1 } do
+		for _, z in { -0.18, 0.2, 0.46 } do -- Bolzen
+			make(model, "Pin", v(0.235, 0.045, 0.045), CFrame.new(0, -0.15, z), BARE, metal, Enum.PartType.Cylinder)
+		end
+		part("Selector", v(0.02, 0.03, 0.1), v(side * 0.115, -0.13, 0.38), BARE, metal, rad(25, 0, 0))
+		part("ReceiverRib", v(0.012, 0.03, 0.7), v(side * 0.125, 0, 0.2), BLACK)
+		part("Wear", v(0.008, 0.012, 0.5), v(side * 0.108, 0.168, -0.25), BARE, metal)
+	end
+	-- Griff mit Rillen, Abzug, Buegel
+	part("Grip", v(0.17, 0.52, 0.23), v(0, -0.47, 0.45), BLACK, nil, rad(20, 0, 0))
+	for i = 0, 4 do
+		part("GripRib", v(0.178, 0.022, 0.215), v(0, -0.32 - i * 0.075, 0.395 + i * 0.027), POLY, nil, rad(20, 0, 0))
+	end
+	part("Trigger", v(0.03, 0.14, 0.035), v(0, -0.33, 0.22), BARE, metal, rad(-15, 0, 0))
+	part("GuardBottom", v(0.05, 0.025, 0.3), v(0, -0.42, 0.18), BLACK)
+	part("GuardFront", v(0.05, 0.16, 0.025), v(0, -0.345, 0.03), BLACK, nil, rad(-12, 0, 0))
 
 	-- Schaft
 	local stock = spec.Stock
-	part("StockTube", Vector3.new(0.14, 0.14, stock), Vector3.new(0, 0, 0.65 + stock / 2), STEEL)
-	part("Stock", Vector3.new(0.2, 0.34, stock * 0.75), Vector3.new(0, -0.09, 0.65 + stock * 0.65), spec.Color, -5)
-	part("Butt", Vector3.new(0.21, 0.46, 0.08), Vector3.new(0, -0.12, 0.65 + stock * 1.05), BLACK)
-
-	-- Vorderschaft und Lauf
-	part("Fore", Vector3.new(0.27, 0.28, spec.Fore), Vector3.new(0, 0.04, spec.ForeZ), spec.Color)
-	for i = 0, 3 do
-		part("Vent", Vector3.new(0.28, 0.05, spec.Fore * 0.13), Vector3.new(0, 0.07, spec.ForeZ + spec.Fore * (i - 1.5) * 0.22), BLACK)
+	if weapon == "Shotgun" then
+		part("Stock", v(0.19, 0.26, stock), v(0, -0.12, 0.62 + stock / 2), WOOD, skin, rad(8, 0, 0))
+		part("StockTop", v(0.13, 0.31, stock * 0.98), v(0, -0.12, 0.62 + stock / 2), WOOD, skin, rad(8, 0, 0))
+	else
+		tube("StockTube", 0.13, stock, v(0, 0.02, 0.65 + stock / 2), BLACK, metal)
+		part("StockTop", v(0.17, 0.15, stock * 0.62), v(0, 0.04, 0.65 + stock * 0.68), spec.Color)
+		part("StockLow", v(0.11, 0.09, stock * 0.6), v(0, -0.24, 0.65 + stock * 0.72), spec.Color, nil, rad(18, 0, 0))
+		part("StockEnd", v(0.14, 0.42, 0.12), v(0, -0.12, 0.6 + stock), spec.Color)
+		if weapon == "Sniper" then
+			part("Cheek", v(0.16, 0.1, 0.5), v(0, 0.16, 0.65 + stock * 0.6), OLIVE)
+		end
 	end
+	part("Butt", v(0.15, 0.46, 0.06), v(0, if weapon == "Shotgun" then -0.2 else -0.12, 0.69 + stock), BLACK, Enum.Material.Rubber)
+
+	-- Vorderschaft
+	local foreZ = -0.65 - spec.Fore / 2
+	if weapon == "Shotgun" then
+		tube("Tube", 0.13, spec.Barrel * 0.88, v(0, -0.08, -0.65 - spec.Barrel * 0.44), STEEL, metal)
+		foreZ -= 0.5
+		tube("Fore", 0.27, spec.Fore, v(0, -0.06, foreZ), WOOD, skin)
+		for i = 0, 7 do
+			tube("ForeRing", 0.28, 0.02, v(0, -0.06, foreZ - spec.Fore * 0.42 + i * spec.Fore * 0.12), BLACK)
+		end
+		for i = 0, 3 do -- Ersatzpatronen an der Seite
+			make(model, "Shell", v(0.26, 0.09, 0.09), CFrame.new(-0.17, 0.02, -0.25 + i * 0.13) * rad(0, 0, 90), Color3.fromRGB(130, 32, 26), nil, Enum.PartType.Cylinder)
+			make(model, "ShellCap", v(0.05, 0.094, 0.094), CFrame.new(-0.17, -0.11, -0.25 + i * 0.13) * rad(0, 0, 90), Color3.fromRGB(170, 135, 65), metal, Enum.PartType.Cylinder)
+		end
+	else
+		beveled("Fore", 0.23, 0.25, spec.Fore, v(0, 0.05, foreZ), spec.Color)
+		local slots = math.floor(spec.Fore / 0.2)
+		for i = 0, slots - 1 do
+			local z = foreZ + (i - (slots - 1) / 2) * 0.19
+			part("Slot", v(0.236, 0.05, 0.12), v(0, 0.06, z), BLACK)
+			part("SlotLow", v(0.05, 0.256, 0.12), v(0, 0.05, z), BLACK)
+		end
+	end
+	if weapon == "Rifle" then -- Griff und Lampe am Vorderschaft
+		part("LightMount", v(0.06, 0.06, 0.1), v(0.15, 0.06, foreZ - 0.42), BLACK)
+		tube("Light", 0.1, 0.34, v(0.2, 0.06, foreZ - 0.45), BLACK, metal)
+		tube("LightLens", 0.085, 0.02, v(0.2, 0.06, foreZ - 0.625), Color3.fromRGB(150, 155, 150), Enum.Material.Glass)
+	elseif weapon == "Sniper" then -- angeklapptes Zweibein
+		for _, side in { -1, 1 } do
+			make(model, "Bipod", v(0.8, 0.05, 0.05), CFrame.new(side * 0.08, -0.13, foreZ - 0.25) * rad(0, 90, 0), BLACK, metal, Enum.PartType.Cylinder)
+		end
+		tube("BoltArm", 0.05, 0.01, v(0.14, 0.05, 0.3), BARE, metal)
+		make(model, "BoltArm", v(0.22, 0.045, 0.045), CFrame.new(0.22, 0.02, 0.32) * rad(0, 0, -25), BARE, metal, Enum.PartType.Cylinder)
+		make(model, "BoltKnob", v(0.1, 0.1, 0.1), CFrame.new(0.33, -0.03, 0.32), BLACK, nil, Enum.PartType.Ball)
+	end
+
+	-- Lauf mit Gasblock und Mundstueck
 	local barrel = spec.Barrel * (if loadout.Barrel == "LongBarrel" then 1.35 else 1)
-	tube("Barrel", spec.Thick, barrel, Vector3.new(0, 0.08, -0.65 - barrel / 2), STEEL)
+	tube("Barrel", spec.Thick, barrel, v(0, 0.08, -0.65 - barrel / 2), STEEL, metal)
 	local tip = -0.65 - barrel
-	if loadout.Weapon == "Shotgun" then
-		tube("Tube", 0.15, spec.Barrel * 0.9, Vector3.new(0, -0.1, -0.65 - spec.Barrel * 0.45), STEEL)
+	if weapon ~= "Shotgun" then
+		tube("GasBlock", spec.Thick + 0.05, 0.12, v(0, 0.09, foreZ - spec.Fore / 2 - 0.1), BLACK, metal)
 	end
 	if loadout.Barrel == "Silencer" then
-		tube("Silencer", 0.24, 0.9, Vector3.new(0, 0.08, tip - 0.4), BLACK)
-		tip -= 0.85
-	else
-		tube("Brake", spec.Thick + 0.06, 0.2, Vector3.new(0, 0.08, tip - 0.08), BLACK)
-		tip -= 0.18
-	end
-
-	-- Magazin. "Mag" bewegt sich beim Nachladen.
-	local magLength = if loadout.Magazine == "BigMag" then 0.95 else 0.6
-	if loadout.Weapon == "Sniper" or loadout.Weapon == "Shotgun" then
-		magLength *= 0.65
-	end
-	part("Mag", Vector3.new(0.17, magLength, 0.36), Vector3.new(0, -0.24 - magLength / 2, -0.28),
-		if loadout.Magazine == "QuickMag" then TAN else BLACK, -8)
-
-	-- Schiene und Visier
-	part("RailTop", Vector3.new(0.13, 0.05, 1.2), Vector3.new(0, 0.185, 0), BLACK)
-	local sight = GunModel.sightHeight(loadout)
-	if loadout.Weapon == "Sniper" or loadout.Sight == "Scope" then
-		local length = if loadout.Weapon == "Sniper" then 1.1 else 0.5
-		part("Mount", Vector3.new(0.12, 0.2, length * 0.5), Vector3.new(0, 0.29, 0), BLACK)
-		if loadout.Weapon == "Sniper" then
-			tube("Scope", 0.2, length, Vector3.new(0, sight, 0), BLACK)
-			tube("ScopeFront", 0.28, 0.3, Vector3.new(0, sight, -length / 2 - 0.1), BLACK)
-			tube("ScopeBack", 0.25, 0.22, Vector3.new(0, sight, length / 2 + 0.05), BLACK)
-		else -- offener Rahmen, durch den man hindurchsieht
-			part("FrameL", Vector3.new(0.03, 0.26, 0.3), Vector3.new(-0.14, sight, 0), BLACK)
-			part("FrameR", Vector3.new(0.03, 0.26, 0.3), Vector3.new(0.14, sight, 0), BLACK)
-			part("FrameT", Vector3.new(0.31, 0.03, 0.3), Vector3.new(0, sight + 0.14, 0), BLACK)
-			local dot = part("Dot", Vector3.new(0.012, 0.012, 0.01), Vector3.new(0, sight, -0.1), Color3.fromRGB(255, 50, 40))
-			dot.Material = Enum.Material.Neon
+		tube("Silencer", 0.21, 0.95, v(0, 0.08, tip - 0.4), BLACK, metal)
+		for i = 0, 3 do
+			tube("SilencerRing", 0.217, 0.02, v(0, 0.08, tip - 0.06 - i * 0.06), STEEL, metal)
 		end
+		tip -= 0.88
+	else
+		tube("Brake", spec.Thick + 0.05, 0.22, v(0, 0.08, tip - 0.08), BLACK, metal)
+		for i = 0, 2 do
+			part("BrakeSlot", v(spec.Thick + 0.056, 0.03, 0.028), v(0, 0.09, tip - 0.03 - i * 0.055), BARE, metal)
+		end
+		tip -= 0.19
+	end
+
+	-- Gebogenes Magazin aus Segmenten. Alles namens "Mag" bewegt sich beim Nachladen.
+	if weapon ~= "Shotgun" then
+		local segments = if weapon == "Sniper" then 2 else 4
+		if loadout.Magazine == "BigMag" then
+			segments += 2
+		end
+		local color = if loadout.Magazine == "QuickMag" then TAN else POLY
+		local frame = CFrame.new(0, -0.26, -0.2)
+		for i = 1, segments do
+			frame *= rad(if weapon == "Rifle" then 5 else 1.5, 0, 0) * CFrame.new(0, -0.075, 0)
+			make(model, "Mag", v(0.13, 0.17, 0.31), frame, color)
+			make(model, "Mag", v(0.142, 0.025, 0.29), frame, BLACK)
+			frame *= CFrame.new(0, -0.075, 0)
+		end
+		make(model, "Mag", v(0.155, 0.05, 0.34), frame * CFrame.new(0, -0.02, 0), BLACK)
+	else
+		part("Mag", v(0.1, 0.03, 0.3), v(0, -0.28, -0.2), BLACK) -- Ladeklappe
+	end
+
+	-- Schiene mit Zaehnen
+	part("Rail", v(0.09, 0.03, 1.25), v(0, 0.187, 0), BLACK)
+	for i = 0, 12 do
+		part("RailTooth", v(0.125, 0.026, 0.05), v(0, 0.205, -0.58 + i * 0.097), BLACK)
+	end
+	local sight = GunModel.sightHeight(loadout)
+	if weapon == "Sniper" then
+		for _, z in { -0.25, 0.25 } do
+			part("Ring", v(0.12, 0.16, 0.09), v(0, 0.29, z), BLACK, metal)
+			tube("Ring", 0.24, 0.09, v(0, sight, z), BLACK, metal)
+		end
+		tube("Scope", 0.17, 1.1, v(0, sight, 0), BLACK, metal)
+		tube("ScopeFront", 0.27, 0.36, v(0, sight, -0.65), BLACK, metal)
+		tube("ScopeGlass", 0.23, 0.02, v(0, sight, -0.835), Color3.fromRGB(40, 48, 66), Enum.Material.Glass)
+		tube("ScopeBack", 0.23, 0.26, v(0, sight, 0.62), BLACK, metal)
+		tube("ScopeGlass", 0.19, 0.02, v(0, sight, 0.755), Color3.fromRGB(22, 26, 34), Enum.Material.Glass)
+		make(model, "Turret", v(0.12, 0.11, 0.11), CFrame.new(0, sight + 0.12, 0) * rad(0, 0, 90), BLACK, metal, Enum.PartType.Cylinder)
+		make(model, "Turret", v(0.12, 0.11, 0.11), CFrame.new(0.12, sight, 0), BLACK, metal, Enum.PartType.Cylinder)
+	elseif loadout.Sight == "Scope" then -- offenes Reflexvisier
+		part("Mount", v(0.14, 0.12, 0.34), v(0, 0.26, 0.05), BLACK, metal)
+		for _, side in { -1, 1 } do
+			part("Frame", v(0.022, 0.22, 0.16), v(side * 0.11, sight - 0.01, -0.02), BLACK, metal)
+			part("Frame", v(0.022, 0.06, 0.16), v(side * 0.095, sight + 0.11, -0.02), BLACK, metal, rad(0, 0, side * 45))
+		end
+		part("Frame", v(0.17, 0.022, 0.16), v(0, sight + 0.125, -0.02), BLACK, metal)
+		part("Dot", v(0.01, 0.01, 0.005), v(0, sight, -0.08), Color3.fromRGB(255, 50, 40), Enum.Material.Neon)
 	else -- Kimme und Korn
-		part("RearL", Vector3.new(0.025, 0.16, 0.05), Vector3.new(-0.055, 0.3, 0.45), BLACK)
-		part("RearR", Vector3.new(0.025, 0.16, 0.05), Vector3.new(0.055, 0.3, 0.45), BLACK)
-		part("FrontPost", Vector3.new(0.025, sight - 0.15, 0.05), Vector3.new(0, 0.15 + (sight - 0.15) / 2, spec.ForeZ - spec.Fore / 2 + 0.08), BLACK)
+		for _, side in { -1, 1 } do
+			part("Rear", v(0.018, 0.15, 0.05), v(side * 0.05, 0.29, 0.45), BLACK, metal)
+			part("FrontWing", v(0.015, sight - 0.17, 0.05), v(side * 0.045, 0.19 + (sight - 0.17) / 2, foreZ - spec.Fore / 2 + 0.08), BLACK, metal)
+		end
+		part("RearBase", v(0.12, 0.05, 0.08), v(0, 0.22, 0.45), BLACK, metal)
+		part("FrontPost", v(0.014, sight - 0.17, 0.02), v(0, 0.17 + (sight - 0.17) / 2, foreZ - spec.Fore / 2 + 0.08), BLACK, metal)
 	end
 
 	-- Unsichtbare Punkte: Muendung und Griffstellen der Haende
 	for name, position in {
-		Muzzle = Vector3.new(0, 0.08, tip),
-		HoldRight = Vector3.new(0, -0.5, 0.45),
-		HoldLeft = Vector3.new(0, -0.14, spec.ForeZ + 0.1),
-	} do
-		part(name, Vector3.new(0.1, 0.1, 0.1), position, BLACK).Transparency = 1
+		Muzzle = v(0, 0.08, tip),
+		HoldRight = v(0, -0.45, 0.45),
+		HoldLeft = v(0, -0.16, foreZ),
+		HoldNear = v(0, -0.16, -0.7), -- fuer die Figur: weiter vorn reicht der Arm nicht hin
+	} :: { [string]: Vector3 } do
+		part(name, v(0.1, 0.1, 0.1), position, BLACK).Transparency = 1
 	end
 	return model
 end
 
--- Unterarme und Handschuhe fuer die eigene Ansicht.
+-- Haende mit Fingern und Aermel fuer die eigene Ansicht. Linke Teile bewegen sich beim Nachladen.
 function GunModel.addArms(model: Model, sleeve: Color3)
-	local function arm(name: string, hand: Vector3, elbow: Vector3)
-		local glove = Instance.new("Part")
-		glove.Name = name .. "Glove"
-		glove.Size = Vector3.new(0.3, 0.3, 0.42)
-		glove.Color = BLACK
-		glove.Material = Enum.Material.Fabric
-		glove.CFrame = CFrame.lookAt(hand, elbow)
-		local fore = Instance.new("Part")
-		fore.Name = name .. "Arm"
-		fore.Shape = Enum.PartType.Cylinder
-		fore.Size = Vector3.new((elbow - hand).Magnitude, 0.38, 0.38)
-		fore.Color = sleeve
-		fore.Material = Enum.Material.Fabric
-		fore.CFrame = CFrame.lookAt(hand:Lerp(elbow, 0.56), elbow) * CFrame.Angles(0, math.rad(90), 0)
-		for _, p in { glove, fore } do
-			p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = false, false, false, false
-			p.Parent = model
-		end
+	local fabric, glove = Enum.Material.Fabric, Color3.fromRGB(40, 39, 36)
+	local function limb(name: string, from: Vector3, to: Vector3, thick: number, color: Color3)
+		local frame = CFrame.lookAt(from:Lerp(to, 0.5), to) * rad(0, 90, 0)
+		make(model, name, v((to - from).Magnitude, thick, thick), frame, color, fabric, Enum.PartType.Cylinder)
 	end
-	arm("Right", (model :: any).HoldRight.Position, Vector3.new(0.5, -1.3, 2.1))
-	arm("Left", (model :: any).HoldLeft.Position + Vector3.new(-0.05, -0.08, 0), Vector3.new(-1.2, -1.5, 1))
+	local function joint(name: string, at: Vector3, thick: number, color: Color3)
+		make(model, name, v(thick, thick, thick), CFrame.new(at), color, fabric, Enum.PartType.Ball)
+	end
+	local function forearm(name: string, wrist: Vector3, elbow: Vector3)
+		local cuff = wrist:Lerp(elbow, 0.2)
+		limb(name, wrist, cuff, 0.21, glove)
+		limb(name, cuff, elbow, 0.31, sleeve)
+		limb(name, cuff, wrist:Lerp(elbow, 0.26), 0.335, sleeve:Lerp(BLACK, 0.25)) -- Buendchen
+		limb(name, wrist:Lerp(elbow, 0.5), wrist:Lerp(elbow, 0.54), 0.33, sleeve:Lerp(BLACK, 0.2)) -- Falte
+	end
+
+	-- Rechts: Hand um den Griff, Zeigefinger am Abzug
+	make(model, "RightHand", v(0.12, 0.36, 0.3), CFrame.new(0.12, -0.42, 0.5) * rad(20, 0, 0), glove, fabric)
+	for i = 0, 2 do
+		local y, z = -0.4 - i * 0.095, 0.36 + i * 0.035
+		limb("RightHand", v(0.14, y, z + 0.06), v(0.06, y, z - 0.07), 0.09, glove)
+		limb("RightHand", v(0.06, y, z - 0.07), v(-0.09, y, z - 0.03), 0.088, glove)
+	end
+	limb("RightHand", v(0.14, -0.28, 0.44), v(0.1, -0.29, 0.22), 0.082, glove)
+	limb("RightHand", v(-0.1, -0.27, 0.5), v(-0.11, -0.28, 0.32), 0.09, glove)
+	joint("RightHand", v(0.12, -0.5, 0.66), 0.24, glove)
+	forearm("RightHand", v(0.12, -0.52, 0.68), v(0.5, -1.35, 2.2))
+
+	-- Links: Handflaeche unter dem Vorderschaft, Finger greifen herum
+	local hold = (model :: any).HoldLeft.Position
+	make(model, "LeftHand", v(0.26, 0.1, 0.36), CFrame.new(hold + v(-0.02, -0.02, 0)), glove, fabric)
+	for i = 0, 3 do
+		local z = hold.Z - 0.15 + i * 0.098
+		limb("LeftHand", v(0.08, hold.Y - 0.02, z), v(0.17, hold.Y + 0.09, z), 0.088, glove)
+		limb("LeftHand", v(0.17, hold.Y + 0.09, z), v(0.135, hold.Y + 0.24, z), 0.08, glove)
+	end
+	limb("LeftHand", v(-0.13, hold.Y, hold.Z + 0.1), v(-0.165, hold.Y + 0.2, hold.Z - 0.05), 0.092, glove)
+	joint("LeftHand", v(-0.08, hold.Y - 0.07, hold.Z + 0.2), 0.24, glove)
+	forearm("LeftHand", v(-0.1, hold.Y - 0.1, hold.Z + 0.24), v(-0.95, -1.45, 1.1))
+	limb("LeftHand", v(-0.27, -0.42, hold.Z + 0.24 + 0.27), v(-0.29, -0.44, hold.Z + 0.24 + 0.3), 0.27, BLACK) -- Uhr
 end
 
 return GunModel

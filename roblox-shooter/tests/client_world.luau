@@ -49,6 +49,7 @@ local function transpose(r) return { r[1], r[4], r[7], r[2], r[5], r[8], r[3], r
 local cfm = {}
 function cfm.GetComponents(c) return c.p.X, c.p.Y, c.p.Z, table.unpack(c.r) end
 function cfm.ToObjectSpace(a, b) local t = transpose(a.r); return cf(rot(t, b.p - a.p), mul(t, b.r)) end
+function cfm.PointToObjectSpace(a, v) return rot(transpose(a.r), v - a.p) end
 function cfm.VectorToObjectSpace(a, v) return rot(transpose(a.r), v) end
 function cfm.Lerp(a, b, t) return cf(a.p:Lerp(b.p, t), if t < 0.5 then a.r else b.r) end
 CF.__index = function(c, k)
@@ -211,7 +212,7 @@ Input.p.values.TouchEnabled = TOUCH; Input.p.values.KeyboardEnabled = not TOUCH
 local bound = {}
 function methods:BindToRenderStep(_, priority, f) num(priority); table.insert(bound, f) end
 local State, Shared, Remotes = new("Configuration", "State", RS), new("Folder", "Shared", RS), new("Folder", "Remotes", RS)
-for _, n in { "Shoot", "Reload", "SetLoadout", "Vote", "Equip", "AmmoSync", "ShotFx", "HitMarker", "Feed" } do new("RemoteEvent", n, Remotes) end
+for _, n in { "Shoot", "Reload", "SetLoadout", "Vote", "Hurt", "Equip", "AmmoSync", "ShotFx", "HitMarker", "Feed" } do new("RemoteEvent", n, Remotes) end
 function methods:GetPlayers() return self:GetChildren() end
 function methods:GetPlayerFromCharacter(m) for _, p in Players:GetChildren() do if p.Character == m then return p end end return nil end
 function methods:AddItem(o, s) num(s); task.delay(s, function() if not o.p.dead then o:Destroy() end end) end
@@ -226,9 +227,21 @@ local function makePlayer(name, team, color)
 	p.p.values.TeamColor = { Color = color }
 	return p
 end
+-- Masse einer R15-Figur: x, y, z der Mitte (y ab Huefte), Breite, Hoehe, Tiefe
+local BODY = {
+	HumanoidRootPart = { 0, 0, 0, 2, 2, 1 }, Head = { 0, 1.55, 0, 1.2, 1.2, 1.2 }, UpperTorso = { 0, 0.2, 0, 2, 1.6, 1 }, LowerTorso = { 0, -0.8, 0, 2, 0.4, 1 },
+	LeftUpperArm = { -1.5, 0.4, 0, 1, 1.2, 1 }, RightUpperArm = { 1.5, 0.4, 0, 1, 1.2, 1 }, LeftLowerArm = { -1.5, -0.35, 0, 1, 1.05, 1 }, RightLowerArm = { 1.5, -0.35, 0, 1, 1.05, 1 },
+	LeftHand = { -1.5, -0.95, 0, 1, 0.3, 1 }, RightHand = { 1.5, -0.95, 0, 1, 0.3, 1 }, LeftUpperLeg = { -0.5, -1.4, 0, 1, 1.2, 1 }, RightUpperLeg = { 0.5, -1.4, 0, 1, 1.2, 1 },
+	LeftLowerLeg = { -0.5, -2.2, 0, 1, 1.2, 1 }, RightLowerLeg = { 0.5, -2.2, 0, 1, 1.2, 1 }, LeftFoot = { -0.5, -2.85, 0, 1, 0.3, 1 }, RightFoot = { 0.5, -2.85, 0, 1, 0.3, 1 },
+}
 local function spawnCharacter(p, at)
 	local m = new("Model", p.Name, workspace)
-	for _, n in { "Head", "HumanoidRootPart", "UpperTorso" } do new("Part", n, m).CFrame = CFrame.new(at) end
+	for n, d in BODY do
+		local part = new("Part", n, m); part.Size = v3(d[4], d[5], d[6]); part.CFrame = CFrame.new(at + v3(d[1], d[2] - 1.5, d[3]))
+	end
+	for _, j in { { "UpperTorso", "Head" }, { "LowerTorso", "UpperTorso" }, { "HumanoidRootPart", "LowerTorso" } } do
+		local motor = new("Motor6D", j[2], m[j[2]]); motor.Part0 = m[j[1]]; motor.Part1 = m[j[2]]
+	end
 	new("Humanoid", "Humanoid", m).Health = 100
 	new("Highlight", "TeamOutline", m)
 	p.Character = m
@@ -278,17 +291,52 @@ local function find(root, text) for _, o in root:GetDescendants() do if (o:IsA("
 task.spawn(load, Client.Main)
 local Gun, Weapons, ShotRules, GunModel = load(Client.Gun), load(Shared.Weapons), load(Shared.ShotRules), load(Shared.GunModel)
 frames(0.2)
+local function dump(id, o)
+	print(table.concat({ "TEIL", id, if o.Shape == nil then "Block" else o.Shape.Name, o.Material.Name, o.Color.R, o.Color.G, o.Color.B,
+		o.Size.X, o.Size.Y, o.Size.Z, o.CFrame:GetComponents() }, " "))
+end
 if MODE == "waffen" then -- gibt die Waffen im Kameraraum aus, fuer tools/vorschau
 	spawnCharacter(me, v3(0, 5, 0)); camera.CFrame = CFrame.identity; phase("Playing", 9)
 	for _, text in { "SMG|Silencer|BigMag|Scope", "Rifle|None|None|None", "Shotgun|None|None|None", "Sniper|LongBarrel|None|None" } do
 		fire("Equip", text, 9); frames(1)
 		for _, o in camera.Gun:GetChildren() do
 			if o.Transparency < 1 then
-				print(table.concat({ "TEIL", text, if o.Shape == nil then "Block" else o.Shape.Name, o.Material.Name, o.Color.R, o.Color.G, o.Color.B,
-					o.Size.X, o.Size.Y, o.Size.Z, o.CFrame:GetComponents() }, " "))
+				dump(text, o)
 			end
 		end
 	end
+	local function soldier(p, team, id)
+		local c = spawnCharacter(p, v3(0, 4.5, 0))
+		local gun = GunModel.build(Weapons.Default)
+		local carry = c.UpperTorso.CFrame * GunModel.Carry
+		for _, o in gun:GetChildren() do o.CFrame = carry * o.CFrame end
+		-- Naeherung an das, was IKControl in Roblox macht: Arme beugen sich zur Waffe
+		for side, x in { Left = -1.5, Right = 1.5 } do
+			local shoulder = c.UpperTorso.CFrame * v3(x * 0.85, 0.55, 0)
+			local hand = gun[if side == "Left" then "HoldNear" else "HoldRight"].Position
+			local elbow = shoulder:Lerp(hand, 0.5) + v3(x * 0.25, -0.65, 0.1)
+			for part, ends in { UpperArm = { shoulder, elbow }, LowerArm = { elbow, hand } } do
+				c[side .. part].CFrame = CFrame.lookAt(ends[1]:Lerp(ends[2], 0.5), ends[1]) * CFrame.Angles(-math.pi / 2, 0, 0)
+				c[side .. part].Size = v3(0.85, (ends[1] - ends[2]).Magnitude + 0.2, 0.85)
+			end
+			c[side .. "Hand"].CFrame = CFrame.new(hand); c[side .. "Hand"].Size = v3(0.55, 0.45, 0.55)
+		end
+		load(Shared.Uniform).dress(c, team)
+		local colors = load(Shared.Uniform).description(team)
+		c.Head.Color = colors.HeadColor; c.UpperTorso.Color = colors.TorsoColor; c.LowerTorso.Color = colors.TorsoColor
+		for _, s in { "Left", "Right" } do
+			for _, l in { "UpperArm", "LowerArm", "Hand" } do c[s .. l].Color = colors.LeftArmColor end
+			for _, l in { "UpperLeg", "LowerLeg", "Foot" } do c[s .. l].Color = colors.LeftLegColor end
+		end
+		gun.Parent = c
+		for _, o in c:GetDescendants() do
+			if o:IsA("BasePart") and o.Name ~= "HumanoidRootPart" and o.Transparency < 1 then
+				if o.Material == nil then o.Material = Enum.Material.Fabric end
+				dump(id, o)
+			end
+		end
+	end
+	soldier(me, "Red", "SoldatRot"); soldier(foe, "Blue", "SoldatBlau")
 	return
 end
 -- Abstimmung
@@ -363,7 +411,7 @@ for _, id in Weapons.Order do
 		-- Zielen: Visier muss genau in der Bildmitte sein
 		press("MouseButton2", nil, true); frames(1)
 		near("Zoom", camera.FieldOfView, stats.AimFov)
-		eq("Zielfernrohr", Gun.Scoped, id == "Sniper")
+		eq("Zielfernrohr", Gun.Scoped, id == "Sniper"); eq("Zielen bremst", myChar.Humanoid.WalkSpeed, 11)
 		if id ~= "Sniper" then
 			local name = if s == "Scope" then "Dot" else "FrontPost"
 			local part = model:FindFirstChild(name)
@@ -394,6 +442,21 @@ local rim = foeChar.HumanoidRootPart:FindFirstChild("Rim")
 eq("Lichtkante bei freier Sicht", rim ~= nil and rim.Light.Enabled, true)
 rayHit = { Position = v3(), Normal = v3(0, 1, 0), Instance = myChar.Head }; frames(0.2)
 eq("keine Lichtkante durch Waende", rim.Light.Enabled, false)
+-- Sprinten: nur vorwaerts, Schiessen bricht ab
+local human = myChar.Humanoid
+camera.CFrame = CFrame.new(0, 5, 0); human.FloorMaterial = Enum.Material.Concrete
+fire("Equip", "Rifle|None|None|None", 24); human.MoveDirection = v3(0, 0, -1)
+press("Keyboard", "LeftShift", true); frames(0.5); eq("sprintet", human.WalkSpeed, 25)
+press("MouseButton1", nil, true); frames(0.5); eq("Schuss bricht Sprint ab", human.WalkSpeed, 17); eq("schiesst nach dem Sprint", Gun.Ammo < 24, true)
+press("MouseButton1", nil, false); human.MoveDirection = v3(0, 0, 1); frames(0.3); eq("kein Sprint rueckwaerts", human.WalkSpeed, 17)
+press("Keyboard", "LeftShift", false); human.FloorMaterial = Enum.Material.Air; frames(0.1); human.FloorMaterial = Enum.Material.Concrete; frames(0.5); human.MoveDirection = v3()
+-- Trefferrichtung: Schuetze rechts heisst 90 Grad
+fire("Hurt", v3(50, 5, 0)); frames(0.05)
+local turned = false; for _, o in gui("Hud"):GetDescendants() do if o.ClassName == "Frame" and o.Visible and math.abs((o.Rotation or 0) - 90) < 0.5 then turned = true end end
+eq("Trefferbogen", turned, true); frames(1.5)
+-- Uniform und Umfallen
+load(Shared.Uniform).dress(foeChar, "Blue"); assert(#foeChar.Gear:GetChildren() > 35, "Uniform unvollstaendig")
+eq("Beschreibung", load(Shared.Uniform).description("Red").ClassName, "HumanoidDescription")
 -- Schaden zeigt roten Rand
 local function edge() local lowest = 1; for _, f in gui("Damage"):GetChildren() do lowest = math.min(lowest, f.BackgroundTransparency) end return lowest end
 eq("kein Rand", edge(), 1); myChar.Humanoid.Health = 60; frames(0.05); assert(edge() < 0.7, "roter Rand fehlt"); frames(3); eq("Rand weg", edge(), 1)

@@ -55,7 +55,7 @@ for build in build_maps.MAPS:
     assert len(slab) == 1 and pools
     assert area(slab[0]) == sum(area(p) for p in m.parts if p["name"] in ("Floor", "Pool"))
     # Rampen enden buendig an einem gleich hohen Teil
-    for r in (p for p in m.parts if p["cls"] == "WedgePart"):
+    for r in (p for p in m.parts if p["name"] == "Ramp"):
         a = math.radians(r["yaw"]); d = r["size"][2] / 2 + 0.5
         tx, tz, top = r["pos"][0] + math.sin(a) * d, r["pos"][2] + math.cos(a) * d, box(r)[3]
         assert any(b[0] < tx < b[1] and b[4] < tz < b[5] and abs(b[3] - top) < 0.1 for b in map(box, m.parts)), (m.name, "Rampe haengt")

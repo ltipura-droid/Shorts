@@ -14,6 +14,7 @@ Rot gegen Blau: Hol die gegnerische Flagge und bring sie in deine Basis. Der Nam
 | Schießen | linke Maustaste | Feuer (links oder rechts) |
 | Zielen | rechte Maustaste halten | Zielen antippen |
 | Nachladen | R | Laden |
+| Sprinten | Shift halten | Stick ganz nach vorn |
 | Waffen und Aufsätze | B | Knopf oben links |
 
 ## Anpassen (in Studio)
@@ -49,6 +50,8 @@ Alternative: Die IDs der hochgeladenen Bilder in `texturen/ids.json` eintragen, 
 ## Grafik
 - **Effekte:** Realistic-Licht mit Umgebungsverdeckung, weiche Schatten, Dunst, Bodennebel, Bloom, Kontaktschatten, Pfützen mit gespiegelter Map (ohne Spieler), Lichtkante in Teamfarbe.
 - **Waffen:** Rückstoß, Laufwackeln, Nachladen mit Magazinbewegung, Mündungsfeuer, Hülsen, Einschläge, Zielfernrohr.
+- **Figuren:** Alle tragen dieselbe Uniform mit Helm und Weste, das Team erkennt man an der Armbinde (`Uniform`). Beim Tod sackt die Figur zusammen.
+- **Klang:** Es sind nur Sounds, die Roblox mitbringt. Bessere Schüsse: IDs aus der Toolbox in `Config > Sounds` eintragen.
 - **Falls es ruckelt:** `Graphics` in der Config einzeln abschalten.
 
 In eigenen Maps wirken diese Namen: `Pool` (Wasser), `Lamp` (Licht), `Slab` (Fläche für den Bodennebel).

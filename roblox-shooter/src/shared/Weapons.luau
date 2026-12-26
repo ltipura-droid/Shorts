@@ -1,5 +1,5 @@
 -- Waffen und Aufsaetze. Neue Waffe: Eintrag in List und Order ergaenzen, Aussehen in GunModel.
--- Spread ist in Grad, AimSpread der Faktor darauf beim Zielen, Recoil hebt die Kamera pro Schuss um so viele Grad, Range ist in Studs, FireRate ist Schuss pro Sekunde.
+-- Spread ist in Grad, AimSpread der Faktor darauf beim Zielen, Pitch ist die Tonhoehe des Schusses, Recoil hebt die Kamera pro Schuss um so viele Grad, Range ist in Studs, FireRate ist Schuss pro Sekunde.
 export type Loadout = { Weapon: string, Barrel: string, Magazine: string, Sight: string }
 
 local Weapons = {}
@@ -9,11 +9,11 @@ Weapons.Order = { "SMG", "Rifle", "Shotgun", "Sniper" }
 Weapons.Slots = { "Barrel", "Magazine", "Sight" }
 
 Weapons.List = {
-	SMG = { Recoil = 0.45, AimSpread = 0.4, Name = "Maschinenpistole", Damage = 15, FireRate = 9, MagSize = 30, ReloadTime = 1.8, Range = 90, Spread = 2.5, AimFov = 55, Pellets = 1, Auto = true },
-	Rifle = { Recoil = 0.7, AimSpread = 0.2, Name = "Sturmgewehr", Damage = 20, FireRate = 6, MagSize = 24, ReloadTime = 2.2, Range = 250, Spread = 1.2, AimFov = 50, Pellets = 1, Auto = true },
+	SMG = { Pitch = 1.15, Recoil = 0.45, AimSpread = 0.4, Name = "Maschinenpistole", Damage = 15, FireRate = 9, MagSize = 30, ReloadTime = 1.8, Range = 90, Spread = 2.5, AimFov = 55, Pellets = 1, Auto = true },
+	Rifle = { Pitch = 0.9, Recoil = 0.7, AimSpread = 0.2, Name = "Sturmgewehr", Damage = 20, FireRate = 6, MagSize = 24, ReloadTime = 2.2, Range = 250, Spread = 1.2, AimFov = 50, Pellets = 1, Auto = true },
 	-- 20 Schaden pro Schuss und Gegner, egal wie viele Kugeln treffen
-	Shotgun = { Recoil = 2, AimSpread = 0.7, Name = "Schrotflinte", Damage = 20, FireRate = 4, MagSize = 10, ReloadTime = 2.5, Range = 60, Spread = 6, AimFov = 60, Pellets = 8, Auto = true },
-	Sniper = { Recoil = 3, AimSpread = 0, Name = "Scharfschützengewehr", Damage = 30, FireRate = 1.6, MagSize = 6, ReloadTime = 2.8, Range = 700, Spread = 2, AimFov = 25, Pellets = 1, Auto = false },
+	Shotgun = { Pitch = 0.6, Recoil = 2, AimSpread = 0.7, Name = "Schrotflinte", Damage = 20, FireRate = 4, MagSize = 10, ReloadTime = 2.5, Range = 60, Spread = 6, AimFov = 60, Pellets = 8, Auto = true },
+	Sniper = { Pitch = 0.5, Recoil = 3, AimSpread = 0, Name = "Scharfschützengewehr", Damage = 30, FireRate = 1.6, MagSize = 6, ReloadTime = 2.8, Range = 700, Spread = 2, AimFov = 25, Pellets = 1, Auto = false },
 }
 
 -- Werte sind Faktoren auf die Waffe. Schaden ist absichtlich nicht dabei.

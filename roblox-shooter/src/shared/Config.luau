@@ -11,7 +11,9 @@ return {
 	MinPlayers = 1, -- 1, damit du allein testen kannst. Fuer das fertige Spiel eher 2
 	FlagTouchDistance = 6, -- so nah muss man an Flagge oder Basis sein (Studs)
 	KillHeight = -50, -- wer tiefer faellt, ist raus
-	WalkSpeed = 20,
+	WalkSpeed = 17,
+	SprintSpeed = 25,
+	AimSpeed = 11,
 
 	-- Grafik. Auf dem Handy sind Spiegelung und Kontaktschatten immer aus, damit es fluessig bleibt.
 	Graphics = {
@@ -25,6 +27,7 @@ return {
 		Shot = "rbxasset://sounds/snap.mp3",
 		Hit = "rbxasset://sounds/electronicpingshort.wav",
 		Event = "rbxasset://sounds/bass.wav",
+		Wind = "rbxasset://sounds/action_falling.mp3",
 		Click = "rbxasset://sounds/clickfast.wav",
 	},
 }

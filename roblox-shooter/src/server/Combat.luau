@@ -63,7 +63,7 @@ local function attachGun(character: Model, loadout: Weapons.Loadout)
 		return
 	end
 	local gun = GunModel.build(loadout)
-	gun:PivotTo(torso.CFrame * CFrame.new(0.6, 0.1, -1.3))
+	gun:PivotTo(torso.CFrame * GunModel.Carry)
 	for _, part in gun:GetChildren() do
 		if part:IsA("BasePart") then
 			local weld = Instance.new("WeldConstraint")
@@ -84,7 +84,7 @@ local function attachGun(character: Model, loadout: Weapons.Loadout)
 			ik.Type = Enum.IKControlType.Position
 			ik.ChainRoot = upper
 			ik.EndEffector = hand
-			ik.Target = gun:FindFirstChild("Hold" .. side)
+			ik.Target = gun:FindFirstChild(if side == "Left" then "HoldNear" else "HoldRight")
 			ik.Parent = humanoid
 		end
 	end
@@ -157,6 +157,10 @@ local function damage(attacker: Player, victim: Player, amount: number)
 	end
 	local killed = humanoid.Health <= 0
 	Remotes.HitMarker:FireClient(attacker, killed)
+	local from = if attacker.Character then attacker.Character:FindFirstChild("HumanoidRootPart") else nil
+	if from and from:IsA("BasePart") then -- zeigt dem Getroffenen, woher der Schuss kam
+		Remotes.Hurt:FireClient(victim, from.Position)
+	end
 	if killed and Combat.OnKill then
 		Combat.OnKill(attacker, victim)
 	end

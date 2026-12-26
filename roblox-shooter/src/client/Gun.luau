@@ -11,6 +11,7 @@ local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local Config = require(Shared:WaitForChild("Config"))
 local Weapons = require(Shared:WaitForChild("Weapons"))
 local GunModel = require(Shared:WaitForChild("GunModel"))
+local Uniform = require(Shared:WaitForChild("Uniform"))
 local Texts = require(Shared:WaitForChild("Texts"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
 
@@ -42,6 +43,10 @@ local recoil = 0 -- Grad, die die Kamera noch steigen muss
 local recovery = 0 -- Grad, die sie danach wieder sinkt
 local aimBlend = 0 -- 0 Huefte, 1 im Visier
 local walkTime = 0
+local sprintKey = false
+local sprintBlend = 0 -- 1: Waffe quer vor der Brust
+local landing = 0 -- Stoss nach einem Sprung
+local airborne = false
 local sway = Vector2.zero
 local lastLook = Vector3.zAxis
 local reloadStart = 0
@@ -58,10 +63,11 @@ local function canAct(): boolean
 	return Gun.Stats ~= nil and not Gun.MenuOpen and State:GetAttribute("Phase") == "Playing" and alive()
 end
 
-local function playSound(id: string, volume: number, parent: Instance, distance: number)
+local function playSound(id: string, volume: number, parent: Instance, distance: number, pitch: number?)
 	local sound = Instance.new("Sound")
 	sound.SoundId = id
 	sound.Volume = volume
+	sound.PlaybackSpeed = (pitch or 1) * (0.96 + math.random() * 0.08) -- kein Schuss klingt genau gleich
 	sound.RollOffMaxDistance = distance
 	sound.Parent = parent
 	sound:Play()
@@ -208,7 +214,8 @@ local function shoot()
 	end
 	Gun.Ammo -= 1
 	kick = 1
-	playSound(Config.Sounds.Shot, 0.5 * stats.Volume, camera, 100)
+	playSound(Config.Sounds.Shot, 0.5 * stats.Volume, camera, 100, stats.Pitch)
+	playSound(Config.Sounds.Shot, 0.35 * stats.Volume, camera, 100, stats.Pitch * 0.45) -- tiefer Druck darunter
 	Remotes.Shoot:FireServer(origin, look, ends, hits)
 	recoil += stats.Recoil * (if aiming then 0.7 else 1)
 	Gun.Bloom = math.min(1, Gun.Bloom + 0.35)
@@ -285,17 +292,44 @@ local function poseViewModel(model: Model, dt: number)
 	local ads = CFrame.new(0, -sightHeight, -1.3)
 	local pose = camera.CFrame
 		* hip:Lerp(ads, aimBlend) * bob
+		* CFrame.new(-0.12 * sprintBlend, -0.14 * sprintBlend - 0.13 * math.sin(landing * math.pi), 0.15 * sprintBlend)
+		* CFrame.Angles(math.rad(-14 * sprintBlend), math.rad(38 * sprintBlend), math.rad(12 * sprintBlend))
 		* CFrame.Angles(sway.Y * 0.8, -sway.X * 0.8, -sway.X * 0.6)
 		* CFrame.new(0, 0, kick * 0.16)
 		* CFrame.Angles(math.rad(kick * 2.5 * calm + tilt * 22), math.rad(tilt * 18), math.rad(tilt * 26))
 	for part, offset in restOffsets do
 		if part.Name == "Mag" then
 			offset = CFrame.new(0, -1.1 * magOut, 0) * offset
-		elseif part.Name == "LeftGlove" or part.Name == "LeftArm" then
+		elseif part.Name == "LeftHand" then
 			offset = CFrame.new(0, -0.9 * magOut, 0.6 * tilt) * offset
 		end
 		part.CFrame = pose * offset
 	end
+end
+
+-- Sprinten, langsamer beim Zielen, Stoss beim Landen
+local function updateMovement(active: boolean, dt: number)
+	local character = player.Character
+	local humanoid = if character then character:FindFirstChildOfClass("Humanoid") else nil
+	if not humanoid then
+		sprintBlend = 0
+		return
+	end
+	local direction = humanoid.MoveDirection
+	local look = camera.CFrame.LookVector
+	-- Nur vorwaerts, und nie beim Schiessen, Zielen oder Nachladen. Auf dem Handy reicht voller Ausschlag.
+	local forward = direction.X * look.X + direction.Z * look.Z > 0.35
+	local wants = sprintKey or (UserInputService.TouchEnabled and direction.Magnitude > 0.95)
+	local sprinting = active and wants and forward and not triggerDown and not aiming and not Gun.Reloading
+	humanoid.WalkSpeed = if sprinting then Config.SprintSpeed elseif aiming and active then Config.AimSpeed else Config.WalkSpeed
+	sprintBlend += ((if sprinting then 1 else 0) - sprintBlend) * math.min(1, dt * 11)
+
+	local inAir = humanoid.FloorMaterial == Enum.Material.Air
+	if airborne and not inAir then
+		landing = 1
+	end
+	airborne = inAir
+	landing = math.max(0, landing - dt * 4)
 end
 
 local function update(dt: number)
@@ -305,7 +339,8 @@ local function update(dt: number)
 		aiming = false
 	end
 	local now = os.clock()
-	if active and triggerDown and not Gun.Reloading and now >= nextShot and (Gun.Stats.Auto or not semiFired) then
+	updateMovement(active, dt)
+	if active and triggerDown and sprintBlend < 0.35 and not Gun.Reloading and now >= nextShot and (Gun.Stats.Auto or not semiFired) then
 		if Gun.Ammo > 0 then
 			nextShot = now + Gun.Stats.Interval
 			semiFired = true
@@ -320,8 +355,8 @@ local function update(dt: number)
 	Gun.Scoped = Gun.Weapon == "Sniper" and aimBlend > 0.9
 	Gun.Bloom = math.max(0, Gun.Bloom - dt * 3)
 	local aimFov = if Gun.Stats then Gun.Stats.AimFov else HIP_FOV
-	camera.FieldOfView = HIP_FOV + (aimFov - HIP_FOV) * aimBlend
-	UserInputService.MouseDeltaSensitivity = camera.FieldOfView / HIP_FOV
+	camera.FieldOfView = HIP_FOV + (aimFov - HIP_FOV) * aimBlend + sprintBlend * 6
+	UserInputService.MouseDeltaSensitivity = math.min(1, camera.FieldOfView / HIP_FOV)
 
 	-- Rueckstoss: Kamera steigt schnell und sinkt langsam etwas zurueck
 	if active then
@@ -357,7 +392,7 @@ function Gun.start()
 		end
 		local model = GunModel.build(loadout)
 		local red = player.Team ~= nil and player.Team.Name == "Red"
-		GunModel.addArms(model, if red then Color3.fromRGB(112, 62, 50) else Color3.fromRGB(56, 72, 92))
+		GunModel.addArms(model, Uniform.colors(if red then "Red" else "Blue").Cloth)
 		sightHeight = GunModel.sightHeight(loadout)
 		Gun.Weapon = loadout.Weapon
 		table.clear(restOffsets)
@@ -396,11 +431,18 @@ function Gun.start()
 			setTrigger(true)
 		elseif input.UserInputType == Enum.UserInputType.MouseButton2 or input.KeyCode == Enum.KeyCode.ButtonL2 then
 			aiming = true
+		elseif input.KeyCode == Enum.KeyCode.LeftShift then
+			sprintKey = true
+		elseif input.KeyCode == Enum.KeyCode.ButtonL3 then
+			sprintKey = not sprintKey
 		elseif input.KeyCode == Enum.KeyCode.R or input.KeyCode == Enum.KeyCode.ButtonX then
 			reload()
 		end
 	end)
 	UserInputService.InputEnded:Connect(function(input)
+		if input.KeyCode == Enum.KeyCode.LeftShift then
+			sprintKey = false
+		end
 		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.KeyCode == Enum.KeyCode.ButtonR2 then
 			setTrigger(false)
 		elseif input.UserInputType == Enum.UserInputType.MouseButton2 or input.KeyCode == Enum.KeyCode.ButtonL2 then

@@ -99,6 +99,20 @@ function Hud.start()
 		table.insert(edges, edge)
 	end
 
+	-- Dreht sich um die Bildmitte, der Balken sitzt am Rand
+	local hurt = Ui.make("Frame", {
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(300, 300),
+		BackgroundTransparency = 1, Visible = false,
+	}, gui)
+	local hurtBar = Ui.make("Frame", {
+		AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), Size = UDim2.fromOffset(90, 7), BackgroundColor3 = Ui.Red,
+	}, hurt)
+	Ui.round(hurtBar, 4)
+	local hurtFrom, hurtAt = Vector3.zero, -10
+	Remotes.Hurt.OnClientEvent:Connect(function(from: Vector3)
+		hurtFrom, hurtAt = from, os.clock()
+	end)
+
 	-- Zielfernrohr: runde Oeffnung, ein sehr dicker Rand deckt den Rest des Bildes ab
 	local scope = Ui.make("Frame", {
 		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(600, 600),
@@ -270,10 +284,25 @@ function Hud.start()
 			big.Text = ""
 		end
 
-		-- Der eigene Umriss stoert in der Ich-Perspektive
 		local outline = if character then character:FindFirstChild("TeamOutline") else nil
 		if outline and outline:IsA("Highlight") then
 			outline.Enabled = false
+		end
+		-- Umriss nur fuer Mitspieler, Gegner erkennt man an der Armbinde
+		for _, other in Players:GetPlayers() do
+			local mark = if other.Character then other.Character:FindFirstChild("TeamOutline") else nil
+			if mark and mark:IsA("Highlight") then
+				mark.Enabled = other ~= player and other.Team == player.Team
+			end
+		end
+
+		-- Bogen in Richtung des Schuetzen
+		local age = os.clock() - hurtAt
+		hurt.Visible = living and age < 1.2
+		if hurt.Visible then
+			local to = workspace.CurrentCamera.CFrame:PointToObjectSpace(hurtFrom)
+			hurt.Rotation = math.deg(math.atan2(to.X, -to.Z))
+			hurtBar.BackgroundTransparency = 0.2 + age / 1.2 * 0.8
 		end
 	end)
 end

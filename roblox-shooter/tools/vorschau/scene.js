@@ -10,10 +10,18 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 const MAP = { Concrete: 'Beton', Limestone: 'Beton', Plaster: 'Beton', Pavement: 'Beton', Cobblestone: 'Beton', Sandstone: 'Beton', Brick: 'Beton',
   CorrodedMetal: 'Lackmetall', Metal: 'Metall', DiamondPlate: 'Metall', Asphalt: 'Asphalt', Fabric: 'Stoff' };
 
-window.draw = async ({ kids, gun, tex, pos, look, W, H }) => {
+window.draw = async ({ people = [], kids, gun, tex, pos, look, W, H }) => {
   const air = gun ? 0.0038 : 0.0008;
   const scene = new T.Scene(), haze = new T.Color(0.62, 0.63, 0.61);
-  scene.background = haze; scene.fog = new T.FogExp2(haze, air);
+  const sky = Object.assign(document.createElement('canvas'), { width: 1024, height: 512 }), sx = sky.getContext('2d');
+  const grad = sx.createLinearGradient(0, 0, 0, 512); grad.addColorStop(0, '#6f7a86'); grad.addColorStop(0.42, '#a9adae'); grad.addColorStop(0.5, '#c9c8c2');
+  sx.fillStyle = grad; sx.fillRect(0, 0, 1024, 512);
+  for (let i = 0; i < 420; i++) { // Wolken, in Roblox kommen sie vom Clouds-Objekt
+    const x = (i * 397.3) % 1024, y = 40 + (i * i * 7.7) % 190, r = 14 + (i * 13) % 46, c = sx.createRadialGradient(x, y, 0, x, y, r);
+    const v = i % 3 ? '232,232,230' : '120,126,132'; c.addColorStop(0, `rgba(${v},0.13)`); c.addColorStop(1, `rgba(${v},0)`); sx.fillStyle = c; sx.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+  const st = new T.CanvasTexture(sky); st.colorSpace = T.SRGBColorSpace; st.mapping = T.EquirectangularReflectionMapping;
+  scene.background = st; scene.backgroundRotation.y = 2.4; scene.fog = new T.FogExp2(haze, air);
   const renderer = new T.WebGLRenderer({ antialias: true });
   renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
@@ -37,6 +45,7 @@ window.draw = async ({ kids, gun, tex, pos, look, W, H }) => {
     const key = name + col + glassy; if (cache[key]) return cache[key];
     const color = new T.Color().setRGB(...col, T.SRGBColorSpace);
     if (name === 'Neon') return cache[key] = new T.MeshBasicMaterial({ color: color.clone().multiplyScalar(2.2) });
+    if (typeof glassy === 'number') return cache[key] = new T.MeshStandardMaterial({ color, transparent: true, opacity: 1 - glassy, roughness: 0.9, depthWrite: false });
     if (glassy) return cache[key] = new T.MeshStandardMaterial({ color, transparent: true, opacity: 0.45, roughness: 0.05 });
     const t = MAP[name];
     return cache[key] = t ? new T.MeshStandardMaterial({ color, map: loaded[t + '_color'], normalMap: loaded[t + '_normal'], roughnessMap: loaded[t + '_roughness'], metalnessMap: loaded[t + '_metalness'], metalness: 1 })
@@ -51,7 +60,8 @@ window.draw = async ({ kids, gun, tex, pos, look, W, H }) => {
     }
   };
   const shape = (wedge, cyl, [w, h, d]) => {
-    if (cyl) { const r = Math.min(h, d) / 2; return new T.CylinderGeometry(r, r, w, 28).rotateZ(Math.PI / 2); }
+    if (cyl === 'Ball') return new T.SphereGeometry(Math.min(w, h, d) / 2, 24, 16);
+    if (cyl === 'Cylinder') { const r = Math.min(h, d) / 2; return new T.CylinderGeometry(r, r, w, 28).rotateZ(Math.PI / 2); }
     if (!wedge) return new T.BoxGeometry(w, h, d);
     const g = new T.ExtrudeGeometry(new T.Shape([new T.Vector2(-d / 2, -h / 2), new T.Vector2(d / 2, -h / 2), new T.Vector2(d / 2, h / 2)]), { depth: w, bevelEnabled: false });
     return g.translate(0, 0, -w / 2).rotateY(-Math.PI / 2);
@@ -62,8 +72,8 @@ window.draw = async ({ kids, gun, tex, pos, look, W, H }) => {
     const q = k.properties; if (q.Transparency === 1) continue;
     const o = q.CFrame.CFrame.orientation, t = q.CFrame.CFrame.position, pool = k.name === 'Pool', wedge = k.className === 'WedgePart';
     const m = new T.Matrix4().set(...o[0], t[0], ...o[1], t[1], ...o[2], t[2], 0, 0, 0, 1);
-    const g = shape(wedge, q.Shape === 'Cylinder', q.Size); uv(g, ...q.Size, 10, m);
-    add(scene, g, material(q.Material, q.Color, pool), m, q.CastShadow !== false);
+    const g = shape(wedge, q.Shape, q.Size); uv(g, ...q.Size, 10, m);
+    add(scene, g, material(q.Material, q.Color, pool || (q.Transparency > 0 && q.Transparency)), m, q.CastShadow !== false);
     if (k.name === 'Lamp') lamps.push(t);
     if (!k.name.startsWith('Detail') && !['Floor', 'Slab', 'Pool', 'Line', 'Barrier', 'Rim'].includes(k.name)) {
       const f = (i, j) => o[i][j] * ((i === 1) !== (j === 1) ? -1 : 1);
@@ -89,8 +99,15 @@ window.draw = async ({ kids, gun, tex, pos, look, W, H }) => {
   for (const l of lamps.slice(0, 6)) { const p = new T.PointLight(0xffe2b0, 260, 34); p.position.set(l[0], l[1] - 0.8, l[2]); scene.add(p); }
   for (const p of gun || []) {
     const c = p.c, m = new T.Matrix4().set(c[3], c[4], c[5], c[0], c[6], c[7], c[8], c[1], c[9], c[10], c[11], c[2], 0, 0, 0, 1);
-    const g = shape(false, p.shape === 'Cylinder', p.size); uv(g, ...p.size, 2.2, m);
+    const g = shape(false, p.shape, p.size); uv(g, ...p.size, 2.2, m);
     const mesh = add(cam, g, material(p.material, p.color, false), m, false); mesh.receiveShadow = false;
+  }
+  for (const { parts, x, z, yaw } of people) {
+    const place = new T.Matrix4().makeRotationY(yaw * Math.PI / 180).setPosition(x, 0, z);
+    for (const p of parts) {
+      const c = p.c, m = place.clone().multiply(new T.Matrix4().set(c[3], c[4], c[5], c[0], c[6], c[7], c[8], c[1], c[9], c[10], c[11], c[2], 0, 0, 0, 1));
+      const g = shape(false, p.shape, p.size); uv(g, ...p.size, 3, m); add(scene, g, material(p.material, p.color, false), m, true);
+    }
   }
   const composer = new EffectComposer(renderer, new T.WebGLRenderTarget(W, H, { samples: 4, type: T.HalfFloatType }));
   composer.addPass(new RenderPass(scene, cam));
