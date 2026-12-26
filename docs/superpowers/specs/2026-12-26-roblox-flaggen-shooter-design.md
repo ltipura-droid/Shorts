@@ -1,6 +1,6 @@
 # Roblox-Flaggen-Shooter: Konzept
 
-Status: Entwurf, wartet auf Freigabe. Der Name ist noch offen.
+Status: freigegeben am 2026-12-26, mit Schrotflinte und Waffen-Aufsätzen. Der Name ist noch offen.
 
 ## Ziel
 Ein Team-Shooter für Roblox, ähnlich wie Capture the Flag. Mehrere Maps, später leicht erweiterbar.
@@ -12,25 +12,31 @@ Ein Team-Shooter für Roblox, ähnlich wie Capture the Flag. Mehrere Maps, spät
 - Verschiedene Waffen mit unterschiedlichem Schaden pro Treffer, Richtwerte 15, 20 und 30 HP.
 - Wiedereinstieg nach 5 Sekunden, eventuell 10. Entscheidung im Test.
 - Mehrere Maps, später mehr.
+- Die Schrotflinte ist dabei, mit 20 HP Schaden. Gleicher Schaden wie beim Sturmgewehr ist in Ordnung.
+- Waffen lassen sich mit Aufsätzen verbessern, zum Beispiel Schalldämpfer und größeres Magazin.
+- Upgrades für die Rüstung kommen später.
 
-## Vorschläge (noch zu bestätigen)
+## Ausgestaltung durch den Entwickler
 | Waffe | Schaden | Treffer bis zum Ausschalten | Eigenart |
 |---|---|---|---|
 | Maschinenpistole | 15 | 7 | sehr schnell, kurze Reichweite |
 | Sturmgewehr | 20 | 5 | ausgewogen |
+| Schrotflinte | 20 pro Schuss | 5 | breiter Streukegel, verzeiht ungenaues Zielen, kurze Reichweite |
 | Scharfschützengewehr | 30 | 4 | langsam, große Reichweite |
 
 - Rot gegen Blau, bis 6 gegen 6, automatisch ausgeglichen. Kein Schaden am eigenen Team.
 - 3 Flaggen gewinnen. Nach 8 Minuten gewinnt das Team mit mehr Flaggen, sonst Unentschieden.
 - Ausgeschaltete Träger lassen die Flagge fallen. Berührt das eigene Team sie, kehrt sie zurück, sonst nach 20 Sekunden von selbst.
 - Alle Waffen sind von Anfang an frei. Nach dem Wiedereinstieg 3 Sekunden unverwundbar, bis man selbst schießt.
+- Aufsätze: ein Platz für den Lauf, einer für das Magazin, einer für das Visier. Zum Start Schalldämpfer (Schuss leiser, etwas weniger Reichweite), langer Lauf (mehr Reichweite), großes Magazin (mehr Schuss, längeres Nachladen), Schnellmagazin (schnelleres Nachladen), Visier (stärkerer Zoom).
+- Aufsätze ändern den Schaden nicht. In Version 1 sind alle frei wählbar, Freischalten kann später kommen.
 - Zwei Maps zum Start: kleine Arena und größere Stadt. Abstimmung vor jeder Runde.
 - Bunter Comicstil, kein Blut.
 - Anzeige: Punkte, Zeit, HP, Munition, Zustand der Flaggen.
 - PC und Handy.
 
 ## Nicht in Version 1
-Shop, Käufe mit Robux, Level, gespeicherte Statistiken, weitere Spielmodi.
+Rüstung und Rüstungs-Upgrades, Shop, Käufe mit Robux, Level, gespeicherte Statistiken, weitere Spielmodi.
 
 ## Technik
 - Eigener Ordner, getrennt von den Videos.
@@ -41,6 +47,6 @@ Shop, Käufe mit Robux, Level, gespeicherte Statistiken, weitere Spielmodi.
 - Hier lässt sich Studio nicht starten. Spielgefühl und Mehrspielerbetrieb müssen in Studio getestet werden.
 
 ## Umsetzungswege
-1. **Code als Dateien, daraus eine Studio-Datei bauen (gewählt vom Entwickler, noch zu bestätigen).** Versioniert und leicht erweiterbar. Nachteil: Änderungen aus Studio müssen zurück ins Repo übernommen werden.
+1. **Code als Dateien, daraus eine Studio-Datei bauen (vom Auftraggeber freigegeben).** Versioniert und leicht erweiterbar. Nachteil: Änderungen aus Studio müssen zurück ins Repo übernommen werden.
 2. Einzelne Skripte zum Einfügen in Studio. Kein Bauschritt, aber viel fehleranfällige Handarbeit.
 3. Fertige Roblox-Vorlage anpassen. Schneller Start, aber Regeln und Maps sind schwerer frei zu gestalten.
