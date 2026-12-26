@@ -1,0 +1,108 @@
+-- Start: luau tests/run.luau
+local Config = require("../src/shared/Config")
+local Weapons = require("../src/shared/Weapons")
+local FlagRules = require("../src/shared/FlagRules")
+local MatchRules = require("../src/shared/MatchRules")
+local ShotRules = require("../src/shared/ShotRules")
+
+local passed, failed = 0, 0
+local function test(name, fn)
+	local ok, err = pcall(fn)
+	if ok then passed += 1 else failed += 1; print("FEHLER " .. name .. ": " .. tostring(err)) end
+end
+local function eq(a, b) if a ~= b then error(`erwartet {b}, bekam {a}`, 2) end end
+local function v(x, y, z) return { X = x, Y = y, Z = z } end
+
+test("Vorgaben aus dem Konzept", function()
+	eq(Config.MaxHealth, 100); eq(Config.RespawnTime, 5); eq(Config.SpawnProtection, 3)
+	eq(Config.RoundLength, 480); eq(Config.FlagsToWin, 3); eq(Config.FlagReturnTime, 20)
+	eq(Weapons.List.SMG.Damage, 15); eq(Weapons.List.Rifle.Damage, 20)
+	eq(Weapons.List.Shotgun.Damage, 20); eq(Weapons.List.Sniper.Damage, 30)
+end)
+test("Aufsätze aendern nie den Schaden", function()
+	for id, base in Weapons.List do
+		for b in Weapons.Attachments.Barrel do for m in Weapons.Attachments.Magazine do for s in Weapons.Attachments.Sight do
+			eq(Weapons.resolve({ Weapon = id, Barrel = b, Magazine = m, Sight = s }).Damage, base.Damage)
+		end end end
+	end
+end)
+test("Aufsätze wirken", function()
+	local base = Weapons.resolve(Weapons.Default)
+	local mod = Weapons.resolve({ Weapon = "Rifle", Barrel = "Silencer", Magazine = "BigMag", Sight = "Scope" })
+	assert(mod.Volume < base.Volume and mod.Range < base.Range)
+	assert(mod.MagSize > base.MagSize and mod.ReloadTime > base.ReloadTime and mod.AimFov < base.AimFov)
+	eq(mod.MagSize % 1, 0)
+end)
+test("Ungueltige Auswahl wird zum Standard", function()
+	for _, bad in { 5, "x", {}, { Weapon = "Nuke", Barrel = {}, Magazine = 3, Sight = "BigMag" } } :: { any } do
+		local l = Weapons.sanitize(bad)
+		eq(l.Weapon, "Rifle"); eq(l.Barrel, "None"); eq(l.Magazine, "None"); eq(l.Sight, "None")
+	end
+	eq(Weapons.sanitize({ Weapon = "Sniper", Barrel = "Nuke" }).Weapon, "Sniper")
+	eq(Weapons.sanitize(nil).Weapon, "Rifle")
+end)
+test("Auswahl als Text", function()
+	local l = { Weapon = "Sniper", Barrel = "LongBarrel", Magazine = "QuickMag", Sight = "Scope" }
+	eq(Weapons.encode(Weapons.decode(Weapons.encode(l))), "Sniper|LongBarrel|QuickMag|Scope")
+end)
+test("Flagge nehmen und erobern", function()
+	local f = FlagRules.new()
+	eq(FlagRules.touchFlag(f, "Blue", "a", "Red"), "Taken")
+	eq(f.Blue.Status, "Carried"); eq(f.Blue.Carrier, "a")
+	eq(FlagRules.touchFlag(f, "Blue", "b", "Red"), nil)
+	eq(FlagRules.touchBase(f, "a", "Blue"), nil)
+	eq(FlagRules.touchBase(f, "a", "Red"), "Blue")
+	eq(f.Blue.Status, "Home"); eq(f.Blue.Carrier, nil)
+	eq(FlagRules.touchBase(f, "a", "Red"), nil)
+end)
+test("Fallen lassen, zurueckholen, wieder aufnehmen, Zeit", function()
+	local f = FlagRules.new()
+	eq(FlagRules.touchFlag(f, "Red", "r", "Red"), nil)
+	FlagRules.touchFlag(f, "Red", "b", "Blue")
+	eq(FlagRules.drop(f, "niemand", 10), nil)
+	eq(FlagRules.drop(f, "b", 10), "Red"); eq(f.Red.Status, "Dropped")
+	eq(#FlagRules.expire(f, 29.9, 20), 0)
+	eq(FlagRules.touchFlag(f, "Red", "r", "Red"), "Returned"); eq(f.Red.Status, "Home")
+	FlagRules.touchFlag(f, "Red", "b", "Blue"); FlagRules.drop(f, "b", 10)
+	eq(FlagRules.touchFlag(f, "Red", "c", "Blue"), "Taken")
+	eq(#FlagRules.expire(f, 99, 20), 0)
+	FlagRules.drop(f, "c", 100)
+	eq(FlagRules.expire(f, 120, 20)[1], "Red"); eq(f.Red.Status, "Home")
+end)
+test("Teams", function()
+	eq(MatchRules.pickTeam(1, 2), "Red"); eq(MatchRules.pickTeam(2, 1), "Blue"); eq(MatchRules.pickTeam(1, 1), "Red")
+	eq(MatchRules.surplus(5, 2), 1); eq(MatchRules.surplus(2, 6), -2); eq(MatchRules.surplus(3, 2), 0)
+end)
+test("Sieger", function()
+	eq(MatchRules.winner(3, 1, 3, false), "Red"); eq(MatchRules.winner(2, 1, 3, false), nil)
+	eq(MatchRules.winner(1, 2, 3, true), "Blue"); eq(MatchRules.winner(1, 1, 3, true), "Draw")
+end)
+test("Abstimmung", function()
+	eq(MatchRules.voteWinner({ "A", "B" }, { x = "B", y = "B", z = "A" }, function() return 1 end), "B")
+	eq(MatchRules.voteWinner({ "A", "B" }, {}, function(n) return n end), "B")
+	eq(MatchRules.voteWinner({ "A", "B" }, { x = "weg" }, function() return 1 end), "A")
+end)
+test("Feuerrate", function()
+	local s, ok = { Next = 0 }, 0
+	for i = 0, 999 do if ShotRules.allow(s, i / 1000, 0.1) then ok += 1 end end
+	assert(ok >= 10 and ok <= 12, ok)
+	eq(ShotRules.allow(s, 50, 0.1), true)
+end)
+test("Treffer pruefen", function()
+	local o, d = v(0, 5, 0), v(0, 0, -1)
+	local function c(hit, body, range) return ShotRules.plausible(o, d, hit, body, range or 100, 2) end
+	eq(c(v(0, 5, -50), v(0, 5, -51)), true)
+	eq(c(v(0, 5, -50), v(0, 5, -80)), false)
+	eq(c(v(0, 5, -150), v(0, 5, -150)), false)
+	eq(c(v(40, 5, -50), v(40, 5, -50)), false)
+	eq(c(v(0, 5, 50), v(0, 5, 50)), false)
+	eq(c(v(0 / 0, 5, -50), v(0, 5, -50)), false)
+	eq(c(v(0, 5, -2), v(0, 4, -2)), true)
+end)
+test("Vektoren pruefen", function()
+	eq(ShotRules.isUnit(v(0, 0, -1)), true); eq(ShotRules.isUnit(v(0, 0, -5)), false)
+	eq(ShotRules.isUnit(v(0 / 0, 0, 1)), false); eq(ShotRules.isFinite(v(math.huge, 0, 0)), false)
+end)
+
+print(`{passed} bestanden, {failed} fehlgeschlagen`)
+if failed > 0 then error("Tests fehlgeschlagen") end

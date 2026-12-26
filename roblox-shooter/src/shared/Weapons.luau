@@ -1,0 +1,86 @@
+-- Waffen und Aufsaetze. Neue Waffe: Eintrag in List und Order ergaenzen, Aussehen in GunModel.
+-- Spread ist in Grad, AimSpread der Faktor darauf beim Zielen, Range ist in Studs, FireRate ist Schuss pro Sekunde.
+export type Loadout = { Weapon: string, Barrel: string, Magazine: string, Sight: string }
+
+local Weapons = {}
+
+Weapons.Default = { Weapon = "Rifle", Barrel = "None", Magazine = "None", Sight = "None" } :: Loadout
+Weapons.Order = { "SMG", "Rifle", "Shotgun", "Sniper" }
+Weapons.Slots = { "Barrel", "Magazine", "Sight" }
+
+Weapons.List = {
+	SMG = { AimSpread = 0.4, Name = "Maschinenpistole", Damage = 15, FireRate = 9, MagSize = 30, ReloadTime = 1.8, Range = 90, Spread = 2.5, AimFov = 55, Pellets = 1, Auto = true },
+	Rifle = { AimSpread = 0.2, Name = "Sturmgewehr", Damage = 20, FireRate = 6, MagSize = 24, ReloadTime = 2.2, Range = 250, Spread = 1.2, AimFov = 50, Pellets = 1, Auto = true },
+	-- 20 Schaden pro Schuss und Gegner, egal wie viele Kugeln treffen
+	Shotgun = { AimSpread = 0.7, Name = "Schrotflinte", Damage = 20, FireRate = 4, MagSize = 10, ReloadTime = 2.5, Range = 60, Spread = 6, AimFov = 60, Pellets = 8, Auto = true },
+	Sniper = { AimSpread = 0, Name = "Scharfschützengewehr", Damage = 30, FireRate = 1.6, MagSize = 6, ReloadTime = 2.8, Range = 700, Spread = 2, AimFov = 25, Pellets = 1, Auto = false },
+}
+
+-- Werte sind Faktoren auf die Waffe. Schaden ist absichtlich nicht dabei.
+Weapons.Attachments = {
+	Barrel = {
+		None = { Name = "Standard" },
+		Silencer = { Name = "Schalldämpfer", Volume = 0.2, Range = 0.85 },
+		LongBarrel = { Name = "Langer Lauf", Range = 1.3 },
+	},
+	Magazine = {
+		None = { Name = "Standard" },
+		BigMag = { Name = "Großes Magazin", MagSize = 1.5, ReloadTime = 1.25 },
+		QuickMag = { Name = "Schnellmagazin", ReloadTime = 0.65 },
+	},
+	Sight = {
+		None = { Name = "Standard" },
+		Scope = { Name = "Visier", AimFov = 0.6 },
+	},
+} :: { [string]: { [string]: { [string]: any } } }
+
+Weapons.AttachmentOrder = {
+	Barrel = { "None", "Silencer", "LongBarrel" },
+	Magazine = { "None", "BigMag", "QuickMag" },
+	Sight = { "None", "Scope" },
+} :: { [string]: { string } }
+
+-- Macht aus beliebigen Daten vom Client eine gueltige Auswahl.
+function Weapons.sanitize(raw: any): Loadout
+	local out: any = table.clone(Weapons.Default)
+	if type(raw) ~= "table" then
+		return out
+	end
+	if type(raw.Weapon) == "string" and (Weapons.List :: any)[raw.Weapon] then
+		out.Weapon = raw.Weapon
+	end
+	for _, slot in Weapons.Slots do
+		local id = raw[slot]
+		if type(id) == "string" and Weapons.Attachments[slot][id] then
+			out[slot] = id
+		end
+	end
+	return out
+end
+
+-- Rechnet Waffe plus Aufsaetze zu fertigen Werten zusammen.
+function Weapons.resolve(loadout: Loadout)
+	local stats: any = table.clone((Weapons.List :: any)[loadout.Weapon])
+	stats.Volume = 1
+	for _, slot in Weapons.Slots do
+		for key, value in Weapons.Attachments[slot][(loadout :: any)[slot]] do
+			if key ~= "Name" then
+				stats[key] *= value
+			end
+		end
+	end
+	stats.MagSize = math.floor(stats.MagSize)
+	stats.Interval = 1 / stats.FireRate
+	return stats
+end
+
+function Weapons.encode(l: Loadout): string
+	return table.concat({ l.Weapon, l.Barrel, l.Magazine, l.Sight }, "|")
+end
+
+function Weapons.decode(text: string): Loadout
+	local p = string.split(text, "|")
+	return Weapons.sanitize({ Weapon = p[1], Barrel = p[2], Magazine = p[3], Sight = p[4] })
+end
+
+return Weapons

@@ -1,0 +1,41 @@
+{
+  "name": "Flaggen-Shooter",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": { "$path": "src/shared" },
+      "State": { "$className": "Configuration" },
+      "Remotes": {
+        "$className": "Folder",
+        "Shoot": { "$className": "RemoteEvent" },
+        "Reload": { "$className": "RemoteEvent" },
+        "SetLoadout": { "$className": "RemoteEvent" },
+        "Vote": { "$className": "RemoteEvent" },
+        "Equip": { "$className": "RemoteEvent" },
+        "AmmoSync": { "$className": "RemoteEvent" },
+        "ShotFx": { "$className": "RemoteEvent" },
+        "HitMarker": { "$className": "RemoteEvent" },
+        "Feed": { "$className": "RemoteEvent" }
+      }
+    },
+    "ServerScriptService": { "Server": { "$path": "src/server" } },
+    "ServerStorage": { "Maps": { "$path": "maps" } },
+    "StarterPlayer": {
+      "$properties": { "CameraMode": "LockFirstPerson", "CharacterWalkSpeed": 20 },
+      "StarterPlayerScripts": { "Client": { "$path": "src/client" } }
+    },
+    "Players": { "$properties": { "CharacterAutoLoads": false } },
+    "Teams": {
+      "Red": { "$className": "Team", "$properties": { "TeamColor": { "BrickColor": 21 }, "AutoAssignable": false } },
+      "Blue": { "$className": "Team", "$properties": { "TeamColor": { "BrickColor": 23 }, "AutoAssignable": false } }
+    },
+    "Lighting": {
+      "$properties": { "ClockTime": 14, "Brightness": 2.5, "GlobalShadows": true, "Ambient": [0.45, 0.45, 0.5], "OutdoorAmbient": [0.55, 0.55, 0.6] }
+    },
+    "Workspace": {
+      "$properties": { "StreamingEnabled": false, "FallenPartsDestroyHeight": -500 },
+      "Map": { "$className": "Folder" },
+      "Flags": { "$className": "Folder" }
+    }
+  }
+}
