@@ -26,17 +26,30 @@ Rot gegen Blau: Hol die gegnerische Flagge und bring sie in deine Basis. Der Nam
 ### Neue Map
 Eine Map in `ServerStorage > Maps` kopieren, umbenennen (ohne Komma) und umbauen. Sie braucht je ein Teil namens `RedFlag` und `BlueFlag` sowie SpawnLocations in den Teamfarben. In der Abstimmung erscheint sie von selbst.
 
-## Grafik
-| Wunsch | Umsetzung in Roblox |
+## Eigene Texturen einbauen (am PC)
+Ohne diesen Schritt nutzt das Spiel Robloxs eingebaute Materialien. Die Vorschaubilder zeigen schon die eigenen Texturen.
+
+1. Den Ordner `texturen` herunterladen.
+2. In Studio den **Material Manager** öffnen und für jede Zeile eine Variante anlegen:
+
+| Name | Basismaterial |
 |---|---|
-| Procedural Noise | Helligkeit der Bodenplatten, Wind im Nebel (Perlin) |
-| Normal und Roughness Maps | eingebaute PBR-Materialien (Ziegel, Asphalt, Metall ...), keine eigenen Texturen |
-| Ambient Occlusion | weiche Kontaktschatten am Boden, dazu das Umgebungslicht der Engine |
-| Weiche Schatten | Lighting "Realistic" mit ShadowSoftness |
-| Planare Spiegelung | gespiegelte Kopie der Map unter den Wasserbecken, ohne Spieler |
-| Fresnel Rim Light | Licht hinter jedem Spieler in Teamfarbe, nur bei freier Sicht |
-| Volumetrischer Nebel | angenähert: Atmosphere, Sonnenstrahlen und Bodennebel aus Partikeln |
-| Emissive Bloom | Neon-Teile (Lampen, Leuchtbänder, Waffen) mit Bloom |
+| Beton | Concrete |
+| Lackmetall | CorrodedMetal |
+| Metall | Metal |
+| Asphalt | Asphalt |
+| Stoff | Fabric |
+
+3. Die Bilder `_color`, `_normal`, `_roughness` und `_metalness` der Variante zuweisen, Studio lädt sie dabei hoch. Studs per Tile: 10.
+4. Die Variante als Ersatz (Override) für ihr Basismaterial setzen.
+
+Alternative: Die IDs der hochgeladenen Bilder in `texturen/ids.json` eintragen, dann werden sie beim Bauen fest eingesetzt:
+`{"Beton": {"color": 1, "normal": 2, "roughness": 3, "metalness": 4}}`
+
+## Grafik
+- **Effekte:** Realistic-Licht mit Umgebungsverdeckung, weiche Schatten, Dunst, Bodennebel, Bloom, Kontaktschatten, Pfützen mit gespiegelter Map (ohne Spieler), Lichtkante in Teamfarbe.
+- **Waffen:** Rückstoß, Laufwackeln, Nachladen mit Magazinbewegung, Mündungsfeuer, Hülsen, Einschläge, Zielfernrohr.
+- **Falls es ruckelt:** `Graphics` in der Config einzeln abschalten.
 
 In eigenen Maps wirken diese Namen: `Pool` (Wasser), `Lamp` (Licht), `Slab` (Fläche für den Bodennebel).
 
@@ -49,4 +62,6 @@ rojo build -o Flaggen-Shooter.rbxl               # Datei bauen (Rojo 7.7.0)
 luau tests/run.luau                              # Regeln testen
 python3 tests/test_maps.py                       # Maps testen
 python3 tests/sim.py luau                        # Server über ganze Runden simulieren
+python3 tests/client_sim.py luau                 # Spieler-Seite ausführen, PC und Handy
+python3 tools/build_textures.py                  # Texturen neu erzeugen (numpy, pillow)
 ```

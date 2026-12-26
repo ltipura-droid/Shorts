@@ -3,12 +3,13 @@ import collections, math, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tools"))
 import build_maps
 
-IGNORE = {"Floor", "Slab", "Pool", "Sidewalk", "Plaza", "Line"}
+IGNORE = {"Floor", "Slab", "Pool", "Rim", "Sidewalk", "Plaza", "Line"}
 
 
 def box(p):
     w, h, d = p["size"]
-    if p["yaw"] % 180 == 90: w, d = d, w
+    a = math.radians(p["yaw"]); c, s = abs(math.cos(a)), abs(math.sin(a))
+    w, d = w * c + d * s, w * s + d * c  # umschliessender Kasten bei schraegen Teilen
     x, y, z = p["pos"]
     return x - w / 2, x + w / 2, y - h / 2, y + h / 2, z - d / 2, z + d / 2
 
@@ -19,7 +20,7 @@ def blocked(solids, x, z, r=1.5):
 
 for build in build_maps.MAPS:
     m = build()
-    solids = [box(p) for p in m.parts if p["name"] not in IGNORE and not p.get("spawn") and not p["name"].endswith("Flag")
+    solids = [box(p) for p in m.parts if p["name"] not in IGNORE and not p.get("spawn") and not p.get("detail") and not p["name"].endswith("Flag")
               and box(p)[2] < 5 and box(p)[3] > 1]
     flags = {p["name"]: p["pos"] for p in m.parts if p["name"].endswith("Flag")}
     spawns = [p for p in m.parts if p.get("spawn")]
@@ -41,6 +42,10 @@ for build in build_maps.MAPS:
         for n in ((cx + 1, cz), (cx - 1, cz), (cx, cz + 1), (cx, cz - 1)):
             if n not in seen and abs(n[0]) < 200 and abs(n[1]) < 200 and not blocked(solids, n[0] * 2, n[1] * 2):
                 seen.add(n); q.append(n)
+    if '--karte' in sys.argv:
+        print(m.name)
+        for cz in range(-76, 2, 2):
+            print(''.join('#' if blocked(solids, cx * 2, cz * 2) else '.' if (cx, cz) in seen else '?' for cx in range(-56, 57)))
     assert goal in seen, (m.name, "kein Weg")
     assert all((round(s["pos"][0] / 2), round(s["pos"][2] / 2)) in seen for s in spawns)
     # Boden lueckenlos: Platten und Becken ergeben genau die Flaeche der Platte darunter

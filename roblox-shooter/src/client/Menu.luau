@@ -23,7 +23,7 @@ function Menu.start()
 		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(800, 470),
 		BackgroundColor3 = Ui.Dark, BackgroundTransparency = 0.05, Visible = false,
 	}, gui)
-	Ui.round(panel, 16)
+	Ui.round(panel, 4)
 	Ui.label({ Text = Texts.Loadout, TextSize = 32, Position = UDim2.fromOffset(0, 12), Size = UDim2.new(1, 0, 0, 36) }, panel)
 
 	local buttons: { { button: any, slot: string, id: string } } = {}
@@ -68,7 +68,7 @@ function Menu.start()
 	-- Modal gibt in der Ich-Perspektive den Mauszeiger frei
 	local close = Ui.button({
 		Text = Texts.Close, Modal = true, AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 0, 408), Size = UDim2.fromOffset(180, 46), BackgroundColor3 = Color3.fromRGB(70, 180, 110),
+		Position = UDim2.new(0.5, 0, 0, 408), Size = UDim2.fromOffset(180, 46), BackgroundColor3 = Color3.fromRGB(82, 104, 66),
 	}, panel)
 
 	local function toggle(show: boolean)

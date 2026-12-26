@@ -1,11 +1,11 @@
 -- Kleine Helfer, damit alle Oberflaechen gleich aussehen.
 local Ui = {}
 
-Ui.Red = Color3.fromRGB(235, 75, 75)
-Ui.Blue = Color3.fromRGB(70, 130, 250)
-Ui.Dark = Color3.fromRGB(28, 30, 44)
-Ui.Panel = Color3.fromRGB(44, 47, 68)
-Ui.Accent = Color3.fromRGB(255, 200, 60)
+Ui.Red = Color3.fromRGB(200, 72, 62)
+Ui.Blue = Color3.fromRGB(74, 124, 178)
+Ui.Dark = Color3.fromRGB(16, 18, 19)
+Ui.Panel = Color3.fromRGB(46, 50, 50)
+Ui.Accent = Color3.fromRGB(226, 178, 84)
 Ui.White = Color3.new(1, 1, 1)
 
 function Ui.make(className: string, props: { [string]: any }, parent: Instance?): any
@@ -40,10 +40,10 @@ end
 function Ui.label(props: { [string]: any }, parent: Instance): any
 	local label = Ui.make("TextLabel", {
 		BackgroundTransparency = 1,
-		Font = Enum.Font.FredokaOne,
+		Font = Enum.Font.GothamBold,
 		TextColor3 = Ui.White,
 		TextSize = 22,
-		TextStrokeTransparency = 0.6,
+		TextStrokeTransparency = 0.8,
 	}, nil)
 	for key, value in props do
 		label[key] = value
@@ -55,7 +55,7 @@ end
 function Ui.button(props: { [string]: any }, parent: Instance): any
 	local button = Ui.make("TextButton", {
 		BackgroundColor3 = Ui.Panel,
-		Font = Enum.Font.FredokaOne,
+		Font = Enum.Font.GothamBold,
 		TextColor3 = Ui.White,
 		TextSize = 20,
 		AutoButtonColor = true,
@@ -63,7 +63,7 @@ function Ui.button(props: { [string]: any }, parent: Instance): any
 	for key, value in props do
 		button[key] = value
 	end
-	Ui.round(button, 10)
+	Ui.round(button, 3)
 	button.Parent = parent
 	return button
 end

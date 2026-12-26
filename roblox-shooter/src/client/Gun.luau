@@ -19,7 +19,10 @@ local Gun = {
 	Stats = nil :: any,
 	Reloading = false,
 	MenuOpen = false,
-	OnShot = nil :: (() -> ())?,
+	Weapon = "",
+	Aiming = false,
+	Scoped = false, -- Zielfernrohr fuellt das Bild
+	Bloom = 0, -- 0 bis 1, wie weit das Fadenkreuz gerade aufgeht
 }
 
 local HIP_FOV = 75
@@ -35,6 +38,15 @@ local semiFired = false -- halbautomatisch: ein Druck, ein Schuss
 local aiming = false
 local nextShot = 0
 local kick = 0
+local recoil = 0 -- Grad, die die Kamera noch steigen muss
+local recovery = 0 -- Grad, die sie danach wieder sinkt
+local aimBlend = 0 -- 0 Huefte, 1 im Visier
+local walkTime = 0
+local sway = Vector2.zero
+local lastLook = Vector3.zAxis
+local reloadStart = 0
+local sightHeight = 0.4
+local restOffsets: { [BasePart]: CFrame } = {} -- Lage jedes Teils zur Waffe, fuer Nachlade-Bewegung
 
 local function alive(): boolean
 	local character = player.Character
@@ -72,6 +84,31 @@ local function tracer(from: Vector3, to: Vector3)
 	Debris:AddItem(beam, 0.06)
 end
 
+-- Staub und ein kurzlebiger Einschlag an der getroffenen Stelle
+local function impact(point: Vector3, normal: Vector3?)
+	local spot = Instance.new("Part")
+	spot.Anchored, spot.CanCollide, spot.CanQuery, spot.CanTouch, spot.CastShadow = true, false, false, false, false
+	spot.Size = Vector3.new(0.18, 0.18, 0.02)
+	spot.Color = Color3.fromRGB(25, 24, 22)
+	spot.Material = Enum.Material.Slate
+	spot.Transparency = if normal then 0.1 else 1
+	spot.CFrame = if normal then CFrame.lookAt(point, point + normal) else CFrame.new(point)
+	local dust = Instance.new("ParticleEmitter")
+	dust.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	dust.Color = ColorSequence.new(Color3.fromRGB(150, 142, 128))
+	dust.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.25), NumberSequenceKeypoint.new(1, 1.3) })
+	dust.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.45), NumberSequenceKeypoint.new(1, 1) })
+	dust.Lifetime = NumberRange.new(0.3, 0.7)
+	dust.Speed = NumberRange.new(1, 4)
+	dust.SpreadAngle = Vector2.new(35, 35)
+	dust.EmissionDirection = Enum.NormalId.Front
+	dust.Enabled = false
+	dust.Parent = spot
+	spot.Parent = effects
+	dust:Emit(5)
+	Debris:AddItem(spot, if normal then 8 else 1)
+end
+
 -- Muendungsfeuer. Mit Schalldaempfer bleibt es dunkel.
 local function flash(muzzle: Instance, volume: number)
 	if volume < 0.5 then
@@ -83,6 +120,19 @@ local function flash(muzzle: Instance, volume: number)
 	light.Range = 12
 	light.Parent = muzzle
 	Debris:AddItem(light, 0.05)
+	if muzzle:IsA("BasePart") then
+		local fire = Instance.new("Part")
+		fire.Anchored, fire.CanCollide, fire.CanQuery, fire.CanTouch, fire.CastShadow = true, false, false, false, false
+		fire.Shape = Enum.PartType.Ball
+		fire.Material = Enum.Material.Neon
+		fire.Color = Color3.fromRGB(255, 205, 120)
+		fire.Transparency = 0.25
+		local size = 0.22 + math.random() * 0.16
+		fire.Size = Vector3.new(size, size, size)
+		fire.CFrame = muzzle.CFrame * CFrame.new(0, 0, -0.12)
+		fire.Parent = effects
+		Debris:AddItem(fire, 0.035)
+	end
 end
 
 local function playerFromPart(part: Instance): Player?
@@ -97,9 +147,27 @@ local function playerFromPart(part: Instance): Player?
 	return nil
 end
 
+local function ejectCasing()
+	local port = if viewModel then viewModel:FindFirstChild("Port") else nil
+	if not port or not port:IsA("BasePart") then
+		return
+	end
+	local casing = Instance.new("Part")
+	casing.CanCollide, casing.CanQuery, casing.CanTouch, casing.CastShadow = false, false, false, false
+	casing.Size = Vector3.new(0.05, 0.05, 0.13)
+	casing.Color = Color3.fromRGB(190, 150, 70)
+	casing.Material = Enum.Material.Metal
+	casing.CFrame = port.CFrame
+	casing.Parent = effects
+	casing.AssemblyLinearVelocity = camera.CFrame.RightVector * (5 + math.random() * 3) + Vector3.new(0, 5, 0)
+	casing.AssemblyAngularVelocity = Vector3.new(math.random(-20, 20), math.random(-20, 20), 0)
+	Debris:AddItem(casing, 0.8)
+end
+
 local function reload()
 	if canAct() and not Gun.Reloading and Gun.Ammo < Gun.Stats.MagSize then
 		Gun.Reloading = true
+		reloadStart = os.clock()
 		Remotes.Reload:FireServer()
 	end
 end
@@ -131,18 +199,20 @@ local function shoot()
 		local victim = if result then playerFromPart(result.Instance) else nil
 		if victim then
 			table.insert(hits, { victim, point })
+		elseif result then
+			impact(point, result.Normal)
 		end
 	end
-	if viewModel then
+	if viewModel and not Gun.Scoped then
 		flash((viewModel :: any).Muzzle, stats.Volume)
 	end
 	Gun.Ammo -= 1
 	kick = 1
 	playSound(Config.Sounds.Shot, 0.5 * stats.Volume, camera, 100)
 	Remotes.Shoot:FireServer(origin, look, ends, hits)
-	if Gun.OnShot then
-		Gun.OnShot()
-	end
+	recoil += stats.Recoil * (if aiming then 0.7 else 1)
+	Gun.Bloom = math.min(1, Gun.Bloom + 0.35)
+	ejectCasing()
 end
 
 local function setTrigger(down: boolean)
@@ -172,6 +242,7 @@ local function buildTouchButtons()
 		end)
 	end
 	-- Zwei Feuer-Knoepfe: links schiessen und gleichzeitig rechts umschauen geht damit auch
+	-- Groessen in Pixeln, Ui.screen passt sie an das Geraet an
 	button(Texts.Fire, UDim2.new(1, -120, 1, -270), 110, setTrigger)
 	button(Texts.Fire, UDim2.new(0, 130, 0.42, 0), 90, setTrigger)
 	button(Texts.Aim, UDim2.new(1, -250, 1, -210), 80, function(down)
@@ -188,6 +259,43 @@ local function buildTouchButtons()
 		gui.Enabled = State:GetAttribute("Phase") == "Playing"
 	end)
 	gui.Enabled = State:GetAttribute("Phase") == "Playing"
+end
+
+-- Haelt die Waffe vor die Kamera: Laufwackeln, Nachziehen beim Drehen, Zielen, Nachladen
+local function poseViewModel(model: Model, dt: number)
+	local calm = 1 - aimBlend * 0.88
+	local character = player.Character
+	local humanoid = if character then character:FindFirstChildOfClass("Humanoid") else nil
+	local moving = if humanoid then humanoid.MoveDirection.Magnitude else 0
+	walkTime += dt * (1.6 + moving * 9)
+	local amount = (0.012 + moving * 0.045) * calm
+	local bob = CFrame.new(math.cos(walkTime) * amount, -math.abs(math.sin(walkTime)) * amount, 0)
+
+	local turned = camera.CFrame:VectorToObjectSpace(lastLook)
+	lastLook = camera.CFrame.LookVector
+	local target = Vector2.new(math.clamp(turned.X, -0.12, 0.12), math.clamp(turned.Y, -0.12, 0.12)) * calm
+	sway = sway:Lerp(target, math.min(1, dt * 10))
+
+	-- Nachladen: Waffe kippt, Magazin faehrt heraus und wieder hinein
+	local progress = if Gun.Reloading then math.clamp((os.clock() - reloadStart) / Gun.Stats.ReloadTime, 0, 1) else 0
+	local tilt = math.sin(progress * math.pi)
+	local magOut = if progress > 0.15 and progress < 0.75 then math.sin((progress - 0.15) / 0.6 * math.pi) else 0
+
+	local hip = CFrame.new(0.6, -0.72, -1.6) * CFrame.Angles(0, math.rad(2.5), 0)
+	local ads = CFrame.new(0, -sightHeight, -1.3)
+	local pose = camera.CFrame
+		* hip:Lerp(ads, aimBlend) * bob
+		* CFrame.Angles(sway.Y * 0.8, -sway.X * 0.8, -sway.X * 0.6)
+		* CFrame.new(0, 0, kick * 0.16)
+		* CFrame.Angles(math.rad(kick * 2.5 * calm + tilt * 22), math.rad(tilt * 18), math.rad(tilt * 26))
+	for part, offset in restOffsets do
+		if part.Name == "Mag" then
+			offset = CFrame.new(0, -1.1 * magOut, 0) * offset
+		elseif part.Name == "LeftGlove" or part.Name == "LeftArm" then
+			offset = CFrame.new(0, -0.9 * magOut, 0.6 * tilt) * offset
+		end
+		part.CFrame = pose * offset
+	end
 end
 
 local function update(dt: number)
@@ -207,20 +315,33 @@ local function update(dt: number)
 		end
 	end
 
-	local zoom = if aiming and active then Gun.Stats.AimFov else HIP_FOV
-	camera.FieldOfView += (zoom - camera.FieldOfView) * math.min(1, dt * 14)
+	aimBlend += ((if aiming and active and not Gun.Reloading then 1 else 0) - aimBlend) * math.min(1, dt * 14)
+	Gun.Aiming = aimBlend > 0.5
+	Gun.Scoped = Gun.Weapon == "Sniper" and aimBlend > 0.9
+	Gun.Bloom = math.max(0, Gun.Bloom - dt * 3)
+	local aimFov = if Gun.Stats then Gun.Stats.AimFov else HIP_FOV
+	camera.FieldOfView = HIP_FOV + (aimFov - HIP_FOV) * aimBlend
 	UserInputService.MouseDeltaSensitivity = camera.FieldOfView / HIP_FOV
+
+	-- Rueckstoss: Kamera steigt schnell und sinkt langsam etwas zurueck
+	if active then
+		local up = recoil * math.min(1, dt * 25)
+		recoil -= up
+		recovery = math.min(recovery + up * 0.6, 6)
+		local down = recovery * math.min(1, dt * 5)
+		recovery -= down
+		camera.CFrame *= CFrame.Angles(math.rad(up - down), math.rad(up * (math.random() - 0.5) * 0.7), 0)
+	else
+		recoil, recovery = 0, 0
+	end
 
 	kick = math.max(0, kick - dt * 8)
 	if viewModel then
-		if alive() then
-			local offset = if aiming then CFrame.new(0, -0.62, -1.6) else CFrame.new(0.75, -0.75, -1.7)
-			local dip = if Gun.Reloading then CFrame.Angles(math.rad(-35), 0, math.rad(20)) else CFrame.identity
-			viewModel:PivotTo(camera.CFrame * offset * CFrame.new(0, 0, kick * 0.2) * CFrame.Angles(math.rad(kick * 3), 0, 0) * dip)
-			viewModel.Parent = camera
-		else
-			viewModel.Parent = nil
+		local living = alive()
+		if living then
+			poseViewModel(viewModel, dt)
 		end
+		viewModel.Parent = if living and not Gun.Scoped then camera else nil
 	end
 end
 
@@ -235,9 +356,15 @@ function Gun.start()
 			viewModel:Destroy()
 		end
 		local model = GunModel.build(loadout)
+		local red = player.Team ~= nil and player.Team.Name == "Red"
+		GunModel.addArms(model, if red then Color3.fromRGB(112, 62, 50) else Color3.fromRGB(56, 72, 92))
+		sightHeight = GunModel.sightHeight(loadout)
+		Gun.Weapon = loadout.Weapon
+		table.clear(restOffsets)
 		for _, part in model:GetChildren() do
 			if part:IsA("BasePart") then
 				part.Anchored = true
+				restOffsets[part] = (model.PrimaryPart :: BasePart).CFrame:ToObjectSpace(part.CFrame)
 			end
 		end
 		viewModel = model
@@ -253,6 +380,7 @@ function Gun.start()
 		if muzzle and muzzle:IsA("BasePart") then
 			for _, point in points do
 				tracer(muzzle.Position, point)
+				impact(point, nil)
 			end
 			flash(muzzle, volume)
 			-- Mit Schalldaempfer ist der Schuss leiser und nur aus der Naehe zu hoeren

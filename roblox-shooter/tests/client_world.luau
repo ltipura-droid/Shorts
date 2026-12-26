@@ -1,0 +1,427 @@
+local MODE = ...
+local TOUCH = MODE == "handy"
+local SOURCES, MAPS, now, queue, failures = {}, {}, 1000, {}, 0
+local realType = typeof
+local function fail(...) failures += 1; print("FEHLER", ...) end
+local function resume(co, ...)
+	local ok, err = coroutine.resume(co, ...)
+	if not ok then fail(err, "\n" .. debug.traceback(co)) end
+end
+local task = {}
+function task.wait(s) table.insert(queue, { now + (s or 0.03), coroutine.running() }); return coroutine.yield() end
+function task.delay(s, f, ...) assert(type(f) == "function"); table.insert(queue, { now + s, coroutine.create(f), ... }) end
+function task.spawn(f, ...) resume(coroutine.create(f), ...) end
+local os = { clock = function() return now end }
+
+-- Rechentypen ---------------------------------------------------------------
+local types = {}
+local function class(name) local m = {}; types[m] = name; return m end
+local V3, V2, CF = class("Vector3"), class("Vector2"), class("CFrame")
+local function num(...) for _, v in { ... } do assert(type(v) == "number" and v == v, "Zahl erwartet, bekam " .. tostring(v)) end end
+local function v3(x, y, z) x, y, z = x or 0, y or 0, z or 0; num(x, y, z); return setmetatable({ X = x, Y = y, Z = z }, V3) end
+local function dot(a, b) return a.X * b.X + a.Y * b.Y + a.Z * b.Z end
+local function cross(a, b) return v3(a.Y * b.Z - a.Z * b.Y, a.Z * b.X - a.X * b.Z, a.X * b.Y - a.Y * b.X) end
+V3.__index = function(v, k)
+	if k == "Magnitude" then return math.sqrt(dot(v, v)) elseif k == "Unit" then return v / v.Magnitude
+	elseif k == "Lerp" then return function(a, b, t) return a + (b - a) * t end end
+	error("Vector3 hat kein " .. tostring(k))
+end
+V3.__add = function(a, b) return v3(a.X + b.X, a.Y + b.Y, a.Z + b.Z) end
+V3.__sub = function(a, b) return v3(a.X - b.X, a.Y - b.Y, a.Z - b.Z) end
+V3.__unm = function(a) return v3(-a.X, -a.Y, -a.Z) end
+V3.__mul = function(a, b) if type(a) == "number" then a, b = b, a end return v3(a.X * b, a.Y * b, a.Z * b) end
+V3.__div = function(a, b) return v3(a.X / b, a.Y / b, a.Z / b) end
+local Vector3 = { new = v3, zero = v3(), zAxis = v3(0, 0, 1) }
+local function v2(x, y) num(x, y); return setmetatable({ X = x, Y = y }, V2) end
+V2.__index = { Lerp = function(a, b, t) return v2(a.X + (b.X - a.X) * t, a.Y + (b.Y - a.Y) * t) end }
+V2.__mul = function(a, b) return v2(a.X * b, a.Y * b) end
+local Vector2 = { new = v2, zero = v2(0, 0) }
+
+local function cf(p, r) return setmetatable({ p = p, r = r }, CF) end -- r: 9 Zahlen zeilenweise
+local ID = { 1, 0, 0, 0, 1, 0, 0, 0, 1 }
+local function rot(r, v) return v3(r[1] * v.X + r[2] * v.Y + r[3] * v.Z, r[4] * v.X + r[5] * v.Y + r[6] * v.Z, r[7] * v.X + r[8] * v.Y + r[9] * v.Z) end
+local function mul(a, b)
+	local o = {}
+	for i = 0, 2 do for j = 1, 3 do o[i * 3 + j] = a[i * 3 + 1] * b[j] + a[i * 3 + 2] * b[3 + j] + a[i * 3 + 3] * b[6 + j] end end
+	return o
+end
+local function transpose(r) return { r[1], r[4], r[7], r[2], r[5], r[8], r[3], r[6], r[9] } end
+local cfm = {}
+function cfm.GetComponents(c) return c.p.X, c.p.Y, c.p.Z, table.unpack(c.r) end
+function cfm.ToObjectSpace(a, b) local t = transpose(a.r); return cf(rot(t, b.p - a.p), mul(t, b.r)) end
+function cfm.VectorToObjectSpace(a, v) return rot(transpose(a.r), v) end
+function cfm.Lerp(a, b, t) return cf(a.p:Lerp(b.p, t), if t < 0.5 then a.r else b.r) end
+CF.__index = function(c, k)
+	if cfm[k] then return cfm[k] end
+	local r = c.r
+	if k == "Position" then return c.p elseif k == "Rotation" then return cf(v3(), r)
+	elseif k == "RightVector" then return v3(r[1], r[4], r[7]) elseif k == "UpVector" then return v3(r[2], r[5], r[8])
+	elseif k == "LookVector" then return v3(-r[3], -r[6], -r[9]) end
+	error("CFrame hat kein " .. tostring(k))
+end
+CF.__mul = function(a, b) if getmetatable(b) == V3 then return a.p + rot(a.r, b) end return cf(a.p + rot(a.r, b.p), mul(a.r, b.r)) end
+CF.__add = function(a, v) return cf(a.p + v, a.r) end
+local function lookAlong(p, d)
+	local back = -(d.Unit)
+	local right = cross(v3(0, 1, 0), back)
+	right = if right.Magnitude < 1e-4 then v3(1, 0, 0) else right.Unit
+	local up = cross(back, right)
+	return cf(p, { right.X, up.X, back.X, right.Y, up.Y, back.Y, right.Z, up.Z, back.Z })
+end
+local CFrame = {
+	identity = cf(v3(), ID),
+	new = function(x, y, z, ...) if getmetatable(x) == V3 then return cf(x, ID) end return cf(v3(x, y, z), if ... then { ... } else ID) end,
+	Angles = function(x, y, z)
+		num(x, y, z)
+		local cx, sx, cy, sy, cz, sz = math.cos(x), math.sin(x), math.cos(y), math.sin(y), math.cos(z), math.sin(z)
+		return cf(v3(), mul(mul({ 1, 0, 0, 0, cx, -sx, 0, sx, cx }, { cy, 0, sy, 0, 1, 0, -sy, 0, cy }), { cz, -sz, 0, sz, cz, 0, 0, 0, 1 }))
+	end,
+	lookAt = function(a, b) return lookAlong(a, b - a) end,
+	lookAlong = lookAlong,
+}
+local function simple(name, ...)
+	local m, names = class(name), { ... }
+	m.__index = function(_, k) error(name .. " hat kein " .. tostring(k)) end
+	return function(...)
+		local o = {}
+		for i, n in names do o[n] = select(i, ...); if o[n] == nil then error(name .. ": Wert fehlt") end end
+		return setmetatable(o, m)
+	end, m
+end
+local c3 = simple("Color3", "R", "G", "B")
+local colorMeta = getmetatable(c3(0, 0, 0))
+colorMeta.__eq = function(a, b) return a.R == b.R and a.G == b.G and a.B == b.B end
+colorMeta.__index = { Lerp = function(a, b, t) return c3(a.R + (b.R - a.R) * t, a.G + (b.G - a.G) * t, a.B + (b.B - a.B) * t) end }
+local Color3 = { new = function(r, g, b) return c3(r or 0, g or 0, b or 0) end, fromRGB = function(r, g, b) return c3(r / 255, g / 255, b / 255) end }
+local udim, ud2 = simple("UDim", "Scale", "Offset"), simple("UDim2", "X", "Y")
+local UDim = { new = udim }
+local UDim2 = {
+	new = function(a, b, c, d) num(a, b, c, d); return ud2(udim(a, b), udim(c, d)) end,
+	fromScale = function(a, b) num(a, b); return ud2(udim(a, 0), udim(b, 0)) end,
+	fromOffset = function(a, b) num(a, b); return ud2(udim(0, a), udim(0, b)) end,
+}
+local NumberSequenceKeypoint = { new = simple("NumberSequenceKeypoint", "Time", "Value") }
+local ns, cs, nr = simple("NumberSequence", "K"), simple("ColorSequence", "K"), simple("NumberRange", "Min", "Max")
+local NumberSequence = { new = function(k) assert(type(k) == "table" and k[1].Time == 0 and k[#k].Time == 1, "Folge muss von 0 bis 1 gehen"); return ns(k) end }
+local ColorSequence = { new = cs }
+local NumberRange = { new = function(a, b) assert(a <= (b or a)); return nr(a, b or a) end }
+local enumMeta = class("EnumItem")
+local Enum = setmetatable({}, { __index = function(_, e)
+	local items = API.enums[e] or error("Enum fehlt: " .. e)
+	return setmetatable({}, { __index = function(_, i)
+		if not items[i] then error(`Enum.{e}.{i} gibt es nicht`) end
+		return setmetatable({ Name = i, Enum = e, Value = 200 }, enumMeta)
+	end })
+end })
+enumMeta.__eq = function(a, b) return a.Name == b.Name and a.Enum == b.Enum end
+
+-- Objekte ---------------------------------------------------------------------
+local function signal()
+	local s = { list = {} }
+	function s:Connect(f) assert(type(f) == "function"); table.insert(s.list, f) end
+	function s:Fire(...) for _, f in s.list do task.spawn(f, ...) end end
+	return s
+end
+local function lookup(className, kind, key)
+	while className do
+		local c = API.classes[className] or error("Klasse fehlt: " .. className)
+		if c[kind][key] then return c[kind][key] end
+		className = c.parent
+	end
+	return nil
+end
+local INST, methods = class("Instance"), {}
+local function isA(name, want) while name do if name == want then return true end; name = API.classes[name].parent end return false end
+local DEFAULT = { number = 0, boolean = false, string = "", ContentId = "" }
+INST.__index = function(o, k)
+	local p = rawget(o, "p")
+	if k == "Position" and isA(p.ClassName, "BasePart") then return o.CFrame.Position end
+	if p.values[k] ~= nil then return p.values[k] end
+	if k == "ClassName" then return p.ClassName elseif k == "Parent" then return p.Parent end
+	if methods[k] and lookup(p.ClassName, "funcs", k) then return methods[k] end
+	for _, c in p.kids do if c.Name == k then return c end end
+	local t = lookup(p.ClassName, "props", k)
+	if not t then error(`{p.ClassName} "{p.values.Name}" hat kein {tostring(k)}`, 2) end
+	if string.find(t, "Signal") or string.find(t, "Event") or string.find(t, "Connection") then p.values[k] = signal(); return p.values[k] end
+	if t == "CFrame" then return CFrame.identity elseif t == "Vector3" then return v3() end
+	return DEFAULT[t]
+end
+local MATCH = { number = "number", boolean = "boolean", string = "string", ContentId = "string" }
+INST.__newindex = function(o, k, v)
+	local p = rawget(o, "p")
+	if p.dead and k ~= "Parent" then error(`{p.values.Name} ist schon zerstoert ({k})`, 2) end
+	if k == "Parent" then
+		if p.dead and v then error("Parent eines zerstoerten Objekts", 2) end
+		if p.Parent then local ks = p.Parent.p.kids; table.remove(ks, table.find(ks, o)) end
+		p.Parent = v
+		if v then table.insert(v.p.kids, o) end
+		return
+	end
+	local t = lookup(p.ClassName, "props", k) or error(`{p.ClassName} hat keine Eigenschaft {k}`, 2)
+	local got = types[getmetatable(v)] or type(v)
+	if v ~= nil then
+		local want = MATCH[t] or t
+		if got == "EnumItem" then got = "Enum" .. v.Enum end
+		if got ~= "Instance" and got ~= want then error(`{p.ClassName}.{k}: {want} erwartet, bekam {got}`, 2) end
+		if got == "number" and v ~= v then error(k .. " ist NaN", 2) end
+	end
+	if k == "Position" and isA(p.ClassName, "BasePart") then p.values.CFrame = cf(v, o.CFrame.r) else p.values[k] = v end
+end
+local function new(className, name, parent)
+	assert(API.classes[className], "Klasse fehlt: " .. tostring(className))
+	local o = setmetatable({ p = { ClassName = className, kids = {}, attr = {}, values = { Name = name or className } } }, INST)
+	if parent then o.Parent = parent end
+	return o
+end
+local Instance = { new = function(c) return new(c) end }
+function methods:IsA(c) return isA(self.ClassName, c) end
+function methods:GetChildren() return table.clone(self.p.kids) end
+function methods:GetDescendants() local r = {}; local function go(o) for _, c in o.p.kids do table.insert(r, c); go(c) end end; go(self); return r end
+function methods:FindFirstChild(n) for _, c in self.p.kids do if c.Name == n then return c end end return nil end
+function methods:WaitForChild(n) return assert(self:FindFirstChild(n), "WaitForChild haengt: " .. n) end
+function methods:FindFirstChildOfClass(n) for _, c in self.p.kids do if c.ClassName == n then return c end end return nil end
+function methods:FindFirstAncestorOfClass(n) local o = self.Parent; while o do if o.ClassName == n then return o end; o = o.Parent end return nil end
+function methods:Destroy() for _, c in self:GetChildren() do c:Destroy() end; self.Parent = nil; self.p.dead = true end
+function methods:ClearAllChildren() for _, c in self:GetChildren() do c:Destroy() end end
+function methods:Clone()
+	local o = new(self.ClassName); o.p.values = table.clone(self.p.values)
+	for _, c in self.p.kids do c:Clone().Parent = o end
+	return o
+end
+function methods:SetAttribute(k, v) self.p.attr[k] = v; if self.p["on" .. k] then self.p["on" .. k]:Fire() end end
+function methods:GetAttribute(k) return self.p.attr[k] end
+function methods:GetAttributeChangedSignal(k) self.p["on" .. k] = self.p["on" .. k] or signal(); return self.p["on" .. k] end
+function methods:GetPropertyChangedSignal() return signal() end
+function methods:GetServerTimeNow() return now end
+function methods:Play() end
+function methods:Emit(n) num(n) end
+function methods:SetCoreGuiEnabled() end
+local sent = {}
+function methods:FireServer(...) table.insert(sent, { self.Name, ... }) end
+
+local services = {}
+local game = { GetService = function(_, n) if not services[n] then services[n] = new(n, n) end return services[n] end }
+local workspace, Players, RS = game:GetService("Workspace"), game:GetService("Players"), game:GetService("ReplicatedStorage")
+local Run, Input = game:GetService("RunService"), game:GetService("UserInputService")
+new("Folder", "Map", workspace); new("Folder", "Flags", workspace)
+local camera = new("Camera", "Camera", workspace)
+camera.p.values.ViewportSize = v2(1280, 720); camera.p.values.FieldOfView = 70
+workspace.p.values.CurrentCamera = camera
+Input.p.values.TouchEnabled = TOUCH; Input.p.values.KeyboardEnabled = not TOUCH
+local bound = {}
+function methods:BindToRenderStep(_, priority, f) num(priority); table.insert(bound, f) end
+local State, Shared, Remotes = new("Configuration", "State", RS), new("Folder", "Shared", RS), new("Folder", "Remotes", RS)
+for _, n in { "Shoot", "Reload", "SetLoadout", "Vote", "Equip", "AmmoSync", "ShotFx", "HitMarker", "Feed" } do new("RemoteEvent", n, Remotes) end
+function methods:GetPlayers() return self:GetChildren() end
+function methods:GetPlayerFromCharacter(m) for _, p in Players:GetChildren() do if p.Character == m then return p end end return nil end
+function methods:AddItem(o, s) num(s); task.delay(s, function() if not o.p.dead then o:Destroy() end end) end
+local rayHit = nil
+function methods:Raycast(from, offset, params)
+	assert(getmetatable(from) == V3 and getmetatable(offset) == V3 and params)
+	return rayHit
+end
+local function makePlayer(name, team, color)
+	local p = new("Player", name, Players)
+	p.Team = team; p.p.values.DisplayName = name
+	p.p.values.TeamColor = { Color = color }
+	return p
+end
+local function spawnCharacter(p, at)
+	local m = new("Model", p.Name, workspace)
+	for _, n in { "Head", "HumanoidRootPart", "UpperTorso" } do new("Part", n, m).CFrame = CFrame.new(at) end
+	new("Humanoid", "Humanoid", m).Health = 100
+	new("Highlight", "TeamOutline", m)
+	p.Character = m
+	return m
+end
+local red, blue = new("Team", "Red"), new("Team", "Blue")
+local me, foe = makePlayer("Ich", red, Color3.new(1, 0, 0)), makePlayer("Gegner", blue, Color3.new(0, 0, 1))
+new("PlayerGui", "PlayerGui", me)
+Players.p.values.LocalPlayer = me
+local RaycastParams = { new = function() return new("RaycastParams") end }
+API.classes.RaycastParams = { parent = nil, props = { FilterType = "EnumRaycastFilterType", FilterDescendantsInstances = "table", Name = "string" }, funcs = {} }
+local function typeofSim(v) return types[getmetatable(v)] or realType(v) end
+--@SKRIPTE
+local Client, cache = new("Folder", "Client"), {}
+for name, s in SOURCES do new("ModuleScript", name, if s[1] == "client" then Client else Shared) end
+local function load(inst)
+	if cache[inst.Name] == nil then
+		cache[inst.Name] = SOURCES[inst.Name][2](inst, game, workspace, Instance, Enum, task, os, typeofSim, load, print,
+			Vector3, Vector2, CFrame, Color3, UDim, UDim2, NumberSequence, NumberSequenceKeypoint, NumberRange, ColorSequence, RaycastParams) or true
+	end
+	return cache[inst.Name]
+end
+local function eq(what, a, b) if a ~= b then fail(`{what}: erwartet {b}, bekam {a}`) end end
+local function near(what, a, b) if math.abs(a - b) > 0.02 then fail(`{what}: erwartet {b}, bekam {a}`) end end
+local function frames(seconds, dt)
+	dt = dt or 1 / 60
+	for _ = 1, math.ceil(seconds / dt) do
+		now += dt
+		for i = #queue, 1, -1 do
+			local e = queue[i]
+			if e[1] <= now then table.remove(queue, i); resume(e[2], table.unpack(e, 3)) end
+		end
+		for _, f in bound do task.spawn(f, dt) end
+		Run.RenderStepped:Fire(dt); Run.Heartbeat:Fire(dt)
+	end
+end
+local function phase(name, seconds) State:SetAttribute("EndsAt", now + seconds); State:SetAttribute("Phase", name) end
+local function fire(remote, ...) Remotes[remote].OnClientEvent:Fire(...) end
+local function press(kind, key, down)
+	local input = { UserInputType = Enum.UserInputType[kind], KeyCode = Enum.KeyCode[key or "Z"] }
+	Input[if down then "InputBegan" else "InputEnded"]:Fire(input, false)
+end
+local function count(remote) local n = 0; for _, m in sent do if m[1] == remote then n += 1 end end return n end
+local function gui(name) return me.PlayerGui:FindFirstChild(name) end
+local function find(root, text) for _, o in root:GetDescendants() do if (o:IsA("TextLabel") or o:IsA("TextButton")) and o.Text == text then return o end end return nil end
+
+task.spawn(load, Client.Main)
+local Gun, Weapons, ShotRules, GunModel = load(Client.Gun), load(Shared.Weapons), load(Shared.ShotRules), load(Shared.GunModel)
+frames(0.2)
+if MODE == "waffen" then -- gibt die Waffen im Kameraraum aus, fuer tools/vorschau
+	spawnCharacter(me, v3(0, 5, 0)); camera.CFrame = CFrame.identity; phase("Playing", 9)
+	for _, text in { "SMG|Silencer|BigMag|Scope", "Rifle|None|None|None", "Shotgun|None|None|None", "Sniper|LongBarrel|None|None" } do
+		fire("Equip", text, 9); frames(1)
+		for _, o in camera.Gun:GetChildren() do
+			if o.Transparency < 1 then
+				print(table.concat({ "TEIL", text, if o.Shape == nil then "Block" else o.Shape.Name, o.Material.Name, o.Color.R, o.Color.G, o.Color.B,
+					o.Size.X, o.Size.Y, o.Size.Z, o.CFrame:GetComponents() }, " "))
+			end
+		end
+	end
+	return
+end
+-- Abstimmung
+State:SetAttribute("Options", "Arena,Depot,Stadt"); for i = 1, 3 do State:SetAttribute("Votes_" .. i, i) end
+phase("Voting", 15); frames(0.1)
+local button = find(gui("Vote"), "Depot\n2 Stimmen")
+if button then button.Activated:Fire() else fail("Abstimmungsknopf fehlt") end
+eq("Stimme gesendet", sent[#sent][2], "Depot")
+
+-- Jede Map einmal aufbauen
+for mapName, rows in MAPS do
+	local map = new("Model", mapName)
+	for _, r in rows do
+		local p = new(r[2], r[1], map)
+		p.Material = Enum.Material[r[3]]; p.Transparency = r[4]
+		p.CFrame = CFrame.new(table.unpack(r, 5, 16)); p.Size = v3(r[17], r[18], r[19]); p.Color = Color3.new(1, 1, 1)
+	end
+	map.Parent = workspace.Map
+	workspace.Map.ChildAdded:Fire(map); frames(2, 0.1)
+	local scenery = workspace:FindFirstChild("Scenery")
+	if not scenery then fail("keine Kulisse in " .. mapName); continue end
+	local mirrored, shadows, fog = 0, 0, 0
+	for _, o in scenery:GetChildren() do
+		if o.Name == "ContactShadow" then
+			shadows += 1
+			near("Schatten liegt flach", math.abs(o.CFrame.UpVector.Y), 1)
+		elseif o.Name == "Fog" then fog += 1
+		else
+			mirrored += 1
+			if o.Position.Y > 1 then fail("Spiegelbild ueber dem Boden: " .. o.Name) end
+			if o.CanCollide or o.CanQuery then fail("Spiegelbild ist fest") end
+		end
+	end
+	print(`  {mapName}: {mirrored} gespiegelt, {shadows} Kontaktschatten`)
+	eq("Nebel", fog, 1)
+	if TOUCH then eq("Handy spart", mirrored + shadows, 0) else assert(mirrored > 20 and shadows > 10) end
+	workspace.Map.ChildRemoved:Fire(map); map:Destroy()
+	eq("Kulisse weg", workspace:FindFirstChild("Scenery"), nil)
+end
+
+-- Runde
+State:SetAttribute("FlagRed", "Home"); State:SetAttribute("FlagBlue", "Carried")
+local myChar, foeChar = spawnCharacter(me, v3(0, 5, 0)), spawnCharacter(foe, v3(0, 5, -40))
+camera.CFrame = CFrame.new(0, 5, 0)
+phase("Playing", 480); frames(0.2)
+eq("Flaggentext", find(gui("Hud"), "gestohlen!") ~= nil, true)
+eq("ohne Waffe kein Schuss", count("Shoot"), 0)
+local target = { Position = v3(0, 5, -40), Normal = v3(0, 0, 1), Instance = foeChar.Head }
+for _, id in Weapons.Order do
+	for _, b in Weapons.AttachmentOrder.Barrel do for _, m in Weapons.AttachmentOrder.Magazine do for _, s in Weapons.AttachmentOrder.Sight do
+		local l = { Weapon = id, Barrel = b, Magazine = m, Sight = s }
+		local stats = Weapons.resolve(l)
+		fire("Equip", Weapons.encode(l), stats.MagSize); frames(0.05)
+		local model = camera:FindFirstChild("Gun")
+		if not model then fail("Waffe nicht sichtbar: " .. id); continue end
+		-- Aus der Huefte schiessen
+		camera.CFrame = CFrame.new(0, 5, 0); rayHit = target
+		local before = count("Shoot")
+		press("MouseButton1", nil, true); frames(1); press("MouseButton1", nil, false)
+		local shots = count("Shoot") - before
+		eq(id .. " Munition", Gun.Ammo, stats.MagSize - shots)
+		local expected = if stats.Auto then math.min(stats.MagSize, stats.FireRate) else 1
+		if math.abs(shots - expected) > 1 then fail(`{id}: {shots} Schuesse statt {expected}`) end
+		local msg = sent[#sent]
+		if msg[1] ~= "Shoot" then msg = sent[#sent - 1] end
+		eq("Kugeln", #msg[4], stats.Pellets); eq("Treffer", msg[5][1][1], foe)
+		eq("Blickrichtung", ShotRules.isUnit(msg[3]), true)
+		-- Nachladen
+		press("Keyboard", "R", true); frames(stats.ReloadTime * 0.5)
+		eq("laedt", Gun.Reloading, true)
+		fire("AmmoSync", stats.MagSize); frames(0.1); eq("geladen", Gun.Reloading, false)
+		-- Zielen: Visier muss genau in der Bildmitte sein
+		press("MouseButton2", nil, true); frames(1)
+		near("Zoom", camera.FieldOfView, stats.AimFov)
+		eq("Zielfernrohr", Gun.Scoped, id == "Sniper")
+		if id ~= "Sniper" then
+			local name = if s == "Scope" then "Dot" else "FrontPost"
+			local part = model:FindFirstChild(name)
+			local at = camera.CFrame:ToObjectSpace(part.CFrame).Position
+			local top = if name == "Dot" then at.Y else at.Y + part.Size.Y / 2
+			if math.abs(at.X) > 0.02 or math.abs(top) > 0.03 or at.Z > -0.5 then fail(`{id} Visier schief: {at.X} {top} {at.Z}`) end
+		end
+		press("MouseButton2", nil, false); frames(0.6)
+	end end end
+end
+-- Wand treffen, leeres Magazin laedt von selbst
+rayHit = { Position = v3(0, 0, -10), Normal = v3(0, 1, 0), Instance = new("Part", "Floor", workspace.Map) }
+fire("Equip", "Shotgun|None|None|None", 1); press("MouseButton1", nil, true)
+local reloads = count("Reload"); frames(1); press("MouseButton1", nil, false); eq("laedt selbst nach", count("Reload"), reloads + 1)
+fire("AmmoSync", 10)
+-- Rueckstoss klingt ab
+camera.CFrame = CFrame.new(0, 5, 0); fire("Equip", "Sniper|None|None|None", 6)
+press("MouseButton1", nil, true); frames(0.1); press("MouseButton1", nil, false)
+local up = camera.CFrame.LookVector.Y; frames(2)
+if up < 0.02 or camera.CFrame.LookVector.Y >= up or camera.CFrame.LookVector.Y < 0 then fail("Rueckstoss", up, camera.CFrame.LookVector.Y) end
+-- Andere Spieler
+GunModel.build(Weapons.Default).Parent = foeChar
+fire("ShotFx", foe, { v3(0, 0, 10), v3(1, 0, 10) }, 1); fire("ShotFx", foe, { v3(0, 0, 10) }, 0.2)
+fire("HitMarker", false); fire("HitMarker", true)
+for _, k in { "Killed", "Taken", "Returned", "Dropped", "Expired" } do fire("Feed", k, "Ben", "Red") end; fire("Feed", "Captured", "Ben", "Blue")
+rayHit = nil; frames(0.2)
+local rim = foeChar.HumanoidRootPart:FindFirstChild("Rim")
+eq("Lichtkante bei freier Sicht", rim ~= nil and rim.Light.Enabled, true)
+rayHit = { Position = v3(), Normal = v3(0, 1, 0), Instance = myChar.Head }; frames(0.2)
+eq("keine Lichtkante durch Waende", rim.Light.Enabled, false)
+-- Schaden zeigt roten Rand
+local function edge() local lowest = 1; for _, f in gui("Damage"):GetChildren() do lowest = math.min(lowest, f.BackgroundTransparency) end return lowest end
+eq("kein Rand", edge(), 1); myChar.Humanoid.Health = 60; frames(0.05); assert(edge() < 0.7, "roter Rand fehlt"); frames(3); eq("Rand weg", edge(), 1)
+-- Menue: Maus frei, kein Schuss, Auswahl wird gesendet
+press("Keyboard", "B", true); eq("Menue offen", Gun.MenuOpen, true)
+local n = count("Shoot"); press("MouseButton1", nil, true); frames(0.5); press("MouseButton1", nil, false); eq("kein Schuss im Menue", count("Shoot"), n)
+for _, text in { "Schrotflinte", "Schalldämpfer", "Großes Magazin", "Visier" } do
+	local b; for _, o in gui("Loadout"):GetDescendants() do if o.ClassName == "TextButton" and o.Text == text then b = o end end
+	if b then b.Activated:Fire() else fail("Knopf fehlt: " .. text) end
+end
+eq("Auswahl", Weapons.encode(sent[#sent][2]), "Shotgun|Silencer|BigMag|Scope")
+find(gui("Loadout"), "Fertig").Activated:Fire(); eq("Menue zu", Gun.MenuOpen, false)
+-- Handy
+eq("Handy-Knoepfe", gui("TouchButtons") ~= nil, TOUCH)
+if TOUCH then
+	fire("Equip", "SMG|None|None|None", 30); n = count("Shoot"); frames(0.1)
+	local b, t = find(gui("TouchButtons"), "Feuer"), { UserInputType = Enum.UserInputType.Touch, KeyCode = Enum.KeyCode.Z }
+	b.InputBegan:Fire(t); frames(0.5); b.InputEnded:Fire(t); assert(count("Shoot") > n + 2, "Feuerknopf"); n = count("Shoot"); frames(0.5); eq("losgelassen", count("Shoot"), n)
+	find(gui("TouchButtons"), "Zielen").InputBegan:Fire(t); frames(0.5); eq("Zielen", Gun.Aiming, true)
+end
+-- Tod, Wiedereinstieg, Ergebnis
+myChar.Humanoid.Health = 0; me:SetAttribute("RespawnAt", now + 5); frames(0.1)
+eq("Waffe weg", camera:FindFirstChild("Gun"), nil); eq("Wartezeit", find(gui("Hud"), "Wieder dabei in 5") ~= nil, true)
+myChar:Destroy(); me.Character = nil; frames(0.1); spawnCharacter(me, v3(0, 5, 0)); me:SetAttribute("RespawnAt", nil); fire("Equip", "Rifle|None|None|None", 24); frames(0.1)
+eq("Waffe wieder da", camera:FindFirstChild("Gun") ~= nil, true)
+State:SetAttribute("Winner", "Red"); phase("Result", 8); frames(0.1); eq("Sieger", find(gui("Hud"), "Team Rot gewinnt!") ~= nil, true)
+State:SetAttribute("Winner", "Draw"); frames(0.1); eq("Unentschieden", find(gui("Hud"), "Unentschieden!") ~= nil, true)
+me.Character:Destroy(); me.Character = nil; phase("Voting", 15); frames(20)
+eq("Effekte aufgeraeumt", #workspace.Effects:GetChildren(), 0)
+print(`Client {if TOUCH then "Handy" else "PC"}: ` .. (if failures == 0 then "ok" else failures .. " Fehler"))
+if failures > 0 then error("Client-Test fehlgeschlagen") end

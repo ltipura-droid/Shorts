@@ -34,6 +34,7 @@ local C = {}
 C.__index = C
 C.__mul = function(a, b) return setmetatable({ Position = a.Position + b.Position }, C) end
 local CFrame = { new = function(x, y, z) return setmetatable({ Position = if type(x) == "table" then x else vec(x, y, z) }, C) end }
+CFrame.Angles = function() return CFrame.new(0, 0, 0) end
 local anyval = setmetatable({}, { __index = function() return function(...) return { Lerp = function(c) return c end } end end })
 local Enum = setmetatable({}, { __index = function(_, a) return setmetatable({}, { __index = function(_, b) return a .. "." .. b end }) end })
 
@@ -186,14 +187,14 @@ local function shoot(a, b, point)
 end
 
 services.ServerStorage.Maps.Stadt:Clone().Parent = services.ServerStorage.Maps
-services.ServerStorage.Maps:GetChildren()[3].Name = "Öde Wüste"
+services.ServerStorage.Maps:GetChildren()[4].Name = "Öde Wüste"
 task.spawn(load, server.Main)
 eq("ohne Spieler", phase(), "Waiting")
 local a, b, c, d = join("Ana"), join("Ben"), join("Cem"), join("Dea")
 wait(1.1)
 eq("Abstimmung", phase(), "Voting")
 remotes.Vote.OnServerEvent:Fire(a, "Stadt"); remotes.Vote.OnServerEvent:Fire(b, "Quatsch"); remotes.Vote.OnServerEvent:Fire(c, 7)
-eq("Stimmen", State:GetAttribute("Votes_2"), 1)
+eq("Stimmen", State:GetAttribute("Votes_3"), 1)
 wait(16)
 eq("Runde", phase(), "Playing"); eq("Map", workspace.Map:GetChildren()[1].Name, "Stadt")
 eq("Teams", a.Team ~= b.Team, true); eq("Waffe da", a.Character:FindFirstChild("Gun") ~= nil, true)

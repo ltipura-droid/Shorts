@@ -30,8 +30,8 @@ Ein Team-Shooter für Roblox, ähnlich wie Capture the Flag. Mehrere Maps, spät
 - Alle Waffen sind von Anfang an frei. Nach dem Wiedereinstieg 3 Sekunden unverwundbar, bis man selbst schießt.
 - Aufsätze: ein Platz für den Lauf, einer für das Magazin, einer für das Visier. Zum Start Schalldämpfer (Schuss leiser, etwas weniger Reichweite), langer Lauf (mehr Reichweite), großes Magazin (mehr Schuss, längeres Nachladen), Schnellmagazin (schnelleres Nachladen), Visier (stärkerer Zoom).
 - Aufsätze ändern den Schaden nicht. In Version 1 sind alle frei wählbar, Freischalten kann später kommen.
-- Zwei Maps zum Start: kleine Arena und größere Stadt. Abstimmung vor jeder Runde.
-- Bunter Comicstil, kein Blut.
+- Drei Maps: Depot (Militärgelände), kleine Arena und größere Stadt. Abstimmung vor jeder Runde.
+- Kein Blut. Stil seit dem 26.12.: realistischer Militär-Look in Richtung Frontlines statt buntem Comicstil.
 - Anzeige: Punkte, Zeit, HP, Munition, Zustand der Flaggen.
 - PC und Handy.
 

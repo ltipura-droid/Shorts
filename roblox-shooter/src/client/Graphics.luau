@@ -16,7 +16,7 @@ local camera = workspace.CurrentCamera
 local scenery: Folder? = nil
 local fog: ParticleEmitter? = nil
 
-local FLAT = { Floor = true, Slab = true, Pool = true, Line = true, Barrier = true }
+local FLAT = { Rim = true, Floor = true, Slab = true, Pool = true, Line = true, Barrier = true }
 local RIM_DISTANCE = 120
 
 local function ghost(part: BasePart)
@@ -28,7 +28,9 @@ end
 -- Zu sehen ist die Kopie nur durch die Wasserbecken, ueberall sonst verdeckt sie der Boden.
 local function mirror(map: Instance, height: number, parent: Instance)
 	for _, part in map:GetDescendants() do
-		if part:IsA("BasePart") and not FLAT[part.Name] and part.Transparency < 1 then
+		if part:IsA("BasePart") and not FLAT[part.Name] and part.Transparency < 1
+			and string.sub(part.Name, 1, 6) ~= "Detail"
+		then
 			local copy = part:Clone()
 			copy:ClearAllChildren()
 			ghost(copy)
@@ -47,18 +49,23 @@ end
 
 -- Ambient Occlusion am Boden: ineinander liegende, fast durchsichtige Flaechen ergeben einen weichen Rand.
 local function contactShadow(part: BasePart, parent: Instance)
-	local bottom = part.Position.Y - part.Size.Y / 2
-	if FLAT[part.Name] or part.Transparency >= 1 or part.Size.Y < 2 or bottom < -0.1 or bottom > 1 then
+	-- Stehende Zylinder haben ihre Hoehe auf X, alles andere auf Y
+	local size, rotation = part.Size, part.CFrame.Rotation
+	if math.abs(part.CFrame.RightVector.Y) > 0.99 then
+		size, rotation = Vector3.new(size.Z, size.X, size.Z), CFrame.identity
+	end
+	local bottom = part.Position.Y - size.Y / 2
+	if FLAT[part.Name] or string.sub(part.Name, 1, 6) == "Detail" or part.Transparency >= 1 or size.Y < 2 or bottom < -0.1 or bottom > 1 then
 		return
 	end
-	local spread = math.clamp(part.Size.Y * 0.35, 1.5, 4)
+	local spread = math.clamp(size.Y * 0.35, 1.5, 4)
 	local plate = Instance.new("Part")
 	ghost(plate)
 	plate.Name = "ContactShadow"
 	plate.Transparency = 1
-	plate.Size = Vector3.new(part.Size.X + spread * 2, 0.05, part.Size.Z + spread * 2)
+	plate.Size = Vector3.new(size.X + spread * 2, 0.05, size.Z + spread * 2)
 	local ground = if bottom > 0.5 then 0 else bottom
-	plate.CFrame = part.CFrame.Rotation + Vector3.new(part.Position.X, ground + 0.06, part.Position.Z)
+	plate.CFrame = rotation + Vector3.new(part.Position.X, ground + 0.06, part.Position.Z)
 
 	local gui = Instance.new("SurfaceGui")
 	gui.Face = Enum.NormalId.Top
@@ -105,7 +112,7 @@ local function groundFog(slab: BasePart, parent: Instance)
 	emitter.Transparency = NumberSequence.new({
 		NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.4, 0.93), NumberSequenceKeypoint.new(1, 1),
 	})
-	emitter.Color = ColorSequence.new(Color3.fromRGB(235, 225, 225))
+	emitter.Color = ColorSequence.new(Color3.fromRGB(205, 200, 190))
 	emitter.LightInfluence = 1
 	emitter.Parent = area
 	area.Parent = parent
@@ -115,8 +122,8 @@ end
 local function lampLight(lamp: BasePart)
 	local light = Instance.new("PointLight")
 	light.Color = lamp.Color
-	light.Brightness = 1.6
-	light.Range = 24
+	light.Brightness = 1.8
+	light.Range = 30
 	light.Shadows = not lowEnd
 	light.Parent = lamp
 end

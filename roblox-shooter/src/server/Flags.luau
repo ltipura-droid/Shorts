@@ -12,7 +12,7 @@ local Flags = {
 	OnEvent = nil :: ((kind: string, flagTeam: string, player: Player?) -> ())?,
 }
 
-local COLORS = { Red = Color3.fromRGB(230, 60, 60), Blue = Color3.fromRGB(60, 120, 245) }
+local COLORS = { Red = Color3.fromRGB(190, 52, 44), Blue = Color3.fromRGB(48, 98, 160) }
 local TEAMS = { "Red", "Blue" }
 
 local rules: FlagRules.Flags? = nil

@@ -52,6 +52,12 @@ local function attachGun(character: Model, loadout: Weapons.Loadout)
 	if old then
 		old:Destroy()
 	end
+	local owner = character:FindFirstChildOfClass("Humanoid")
+	for _, child in if owner then owner:GetChildren() else {} do
+		if child:IsA("IKControl") then
+			child:Destroy()
+		end
+	end
 	local torso = character:FindFirstChild("UpperTorso") or character:FindFirstChild("Torso")
 	if not torso or not torso:IsA("BasePart") then
 		return
@@ -66,6 +72,22 @@ local function attachGun(character: Model, loadout: Weapons.Loadout)
 		end
 	end
 	gun.Parent = character
+
+	-- Haende greifen die Waffe (nur R15-Figuren haben dafuer passende Gelenke)
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	for _, side in { "Right", "Left" } do
+		local hand = character:FindFirstChild(side .. "Hand")
+		local upper = character:FindFirstChild(side .. "UpperArm")
+		if humanoid and hand and upper then
+			local ik = Instance.new("IKControl")
+			ik.Name = side .. "Grip"
+			ik.Type = Enum.IKControlType.Position
+			ik.ChainRoot = upper
+			ik.EndEffector = hand
+			ik.Target = gun:FindFirstChild("Hold" .. side)
+			ik.Parent = humanoid
+		end
+	end
 end
 
 local function equip(player: Player, fighter: Fighter)

@@ -3,12 +3,14 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local SoundService = game:GetService("SoundService")
+local UserInputService = game:GetService("UserInputService")
 local StarterGui = game:GetService("StarterGui")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local State = ReplicatedStorage:WaitForChild("State")
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local Config = require(Shared:WaitForChild("Config"))
+local Weapons = require(Shared:WaitForChild("Weapons"))
 local Texts = require(Shared:WaitForChild("Texts"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
 local Gun = require(script.Parent:WaitForChild("Gun"))
@@ -36,6 +38,9 @@ function Hud.start()
 	local clickSound = sound(Config.Sounds.Click, 0.5)
 
 	local gui = Ui.screen("Hud", 1)
+	-- Ohne Skalierung, damit die Raender genau bis zum Bildrand gehen
+	local damageGui = Ui.make("ScreenGui", { Name = "Damage", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 0 }, player:WaitForChild("PlayerGui"))
+	local touch = UserInputService.TouchEnabled
 
 	-- Punktestand oben
 	local top = Ui.make("Frame", {
@@ -46,40 +51,83 @@ function Hud.start()
 	for i, team in { "Red", "Blue" } do
 		local box = Ui.make("Frame", {
 			Position = UDim2.fromOffset(if i == 1 then 0 else 220, 0), Size = UDim2.fromOffset(110, 54),
-			BackgroundColor3 = (Ui :: any)[team],
+			BackgroundColor3 = Ui.Dark, BackgroundTransparency = 0.35,
 		}, top)
-		Ui.round(box, 12)
-		scores[team] = Ui.label({ TextSize = 38, Size = UDim2.fromScale(1, 1) }, box)
+		Ui.make("Frame", {
+			Position = UDim2.new(0, 0, 1, -4), Size = UDim2.new(1, 0, 0, 4), BackgroundColor3 = (Ui :: any)[team],
+		}, box)
+		scores[team] = Ui.label({ TextSize = 32, Size = UDim2.fromScale(1, 1) }, box)
 		flags[team] = Ui.label({
-			TextSize = 16, Position = UDim2.fromOffset(-30, 56), Size = UDim2.fromOffset(170, 20),
+			TextSize = 13, Position = UDim2.fromOffset(-30, 58), Size = UDim2.fromOffset(170, 20),
 		}, box)
 	end
-	local clock = Ui.label({ TextSize = 32, Position = UDim2.fromOffset(110, 0), Size = UDim2.fromOffset(110, 54) }, top)
+	Ui.make("Frame", {
+		Position = UDim2.fromOffset(112, 0), Size = UDim2.fromOffset(106, 54), BackgroundColor3 = Ui.Dark, BackgroundTransparency = 0.35,
+	}, top)
+	local clock = Ui.label({ TextSize = 26, Position = UDim2.fromOffset(110, 0), Size = UDim2.fromOffset(110, 54) }, top)
 
 	-- Leben und Munition unten
 	local bar = Ui.make("Frame", {
-		AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, -110, 1, -24), Size = UDim2.fromOffset(200, 30),
-		BackgroundColor3 = Ui.Dark, BackgroundTransparency = 0.2,
+		AnchorPoint = Vector2.new(touch and 0.5 or 0, 1), Position = if touch then UDim2.new(0.5, -120, 1, -24) else UDim2.new(0, 28, 1, -30),
+		Size = UDim2.fromOffset(220, 8), BackgroundColor3 = Ui.Dark, BackgroundTransparency = 0.35,
 	}, gui)
-	Ui.round(bar, 10)
-	local fill = Ui.make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(90, 210, 110) }, bar)
-	Ui.round(fill, 10)
-	local hp = Ui.label({ Size = UDim2.fromScale(1, 1), TextSize = 20 }, bar)
-	local ammo = Ui.label({
-		AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 110, 1, -22), Size = UDim2.fromOffset(200, 34), TextSize = 28,
+	local fill = Ui.make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.White }, bar)
+	local hp = Ui.label({
+		Position = UDim2.fromOffset(0, -34), Size = UDim2.fromOffset(220, 30), TextSize = 26, TextXAlignment = Enum.TextXAlignment.Left,
+	}, bar)
+	local ammo = Ui.make("Frame", {
+		AnchorPoint = Vector2.new(touch and 0.5 or 1, 1), Position = if touch then UDim2.new(0.5, 130, 1, -20) else UDim2.new(1, -28, 1, -22),
+		Size = UDim2.fromOffset(240, 64), BackgroundTransparency = 1,
 	}, gui)
+	local ammoCount = Ui.label({ Size = UDim2.new(1, 0, 0, 42), TextSize = 38, TextXAlignment = Enum.TextXAlignment.Right }, ammo)
+	local weaponName = Ui.label({
+		Position = UDim2.fromOffset(0, 42), Size = UDim2.new(1, 0, 0, 20), TextSize = 14, TextTransparency = 0.25,
+		TextXAlignment = Enum.TextXAlignment.Right,
+	}, ammo)
+
+	-- Roter Rand bei Schaden: vier Flaechen, die nach innen auslaufen
+	local edges: { any } = {}
+	for _, e in {
+		{ UDim2.fromScale(0, 0), UDim2.fromScale(0.22, 1), 0 }, { UDim2.fromScale(0.78, 0), UDim2.fromScale(0.22, 1), 180 },
+		{ UDim2.fromScale(0, 0), UDim2.fromScale(1, 0.25), 90 }, { UDim2.fromScale(0, 0.75), UDim2.fromScale(1, 0.25), 270 },
+	} do
+		local edge = Ui.make("Frame", { Position = e[1], Size = e[2], BackgroundColor3 = Color3.fromRGB(130, 12, 8), BackgroundTransparency = 1, ZIndex = 0 }, damageGui)
+		Ui.make("UIGradient", {
+			Rotation = e[3],
+			Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(1, 1) }),
+		}, edge)
+		table.insert(edges, edge)
+	end
+
+	-- Zielfernrohr: runde Oeffnung, ein sehr dicker Rand deckt den Rest des Bildes ab
+	local scope = Ui.make("Frame", {
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(600, 600),
+		BackgroundTransparency = 1, Visible = false,
+	}, gui)
+	Ui.make("UICorner", { CornerRadius = UDim.new(1, 0) }, scope)
+	Ui.make("UIStroke", { Thickness = 1200, Color = Color3.new(0, 0, 0) }, scope)
+	for _, line in {
+		{ 0, 299, 270, 2 }, { 330, 299, 270, 2 }, { 299, 0, 2, 270 }, { 299, 330, 2, 270 }, { 285, 300, 30, 1 }, { 300, 285, 1, 30 },
+	} do
+		Ui.make("Frame", { Position = UDim2.fromOffset(line[1], line[2]), Size = UDim2.fromOffset(line[3], line[4]), BackgroundColor3 = Color3.new(0, 0, 0) }, scope)
+	end
 
 	-- Fadenkreuz und Trefferzeichen
 	local cross = Ui.make("Frame", {
 		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(26, 26),
 		BackgroundTransparency = 1,
 	}, gui)
-	for _, d in { { 0, 10, 8, 2 }, { 18, 10, 8, 2 }, { 12, 0, 2, 8 }, { 12, 18, 2, 8 } } do
-		Ui.make("Frame", { Position = UDim2.fromOffset(d[1], d[2]), Size = UDim2.fromOffset(d[3], d[4]), BackgroundColor3 = Ui.White }, cross)
+	local ticks: { { any } } = {}
+	for _, d in { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 } } do
+		local tick = Ui.make("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Size = if d[1] == 0 then UDim2.fromOffset(2, 9) else UDim2.fromOffset(9, 2),
+			BackgroundColor3 = Ui.White, BackgroundTransparency = 0.15,
+		}, cross)
+		table.insert(ticks, { tick, d[1], d[2] })
 	end
 	local marker = Ui.label({
 		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(50, 50),
-		Text = "X", TextSize = 34, Visible = false,
+		Text = "×", TextSize = 40, Visible = false,
 	}, gui)
 	local markerUntil = 0
 	Remotes.HitMarker.OnClientEvent:Connect(function(killed: boolean)
@@ -112,7 +160,7 @@ function Hud.start()
 	end)
 
 	local big = Ui.label({
-		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.38), Size = UDim2.fromOffset(900, 80), TextSize = 52,
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.38), Size = UDim2.fromOffset(900, 80), TextSize = 40,
 	}, gui)
 
 	-- Abstimmung
@@ -141,7 +189,7 @@ function Hud.start()
 					for _, other in voteButtons do
 						other.BackgroundColor3 = Ui.Panel
 					end
-					button.BackgroundColor3 = Color3.fromRGB(70, 180, 110)
+					button.BackgroundColor3 = Color3.fromRGB(82, 104, 66)
 					Remotes.Vote:FireServer(id)
 				end)
 			end
@@ -149,7 +197,8 @@ function Hud.start()
 	end
 
 	local lastPhase = nil
-	RunService.RenderStepped:Connect(function()
+	local lastHealth, pain = 0, 0
+	RunService.RenderStepped:Connect(function(dt)
 		local phase = State:GetAttribute("Phase") or "Waiting"
 		if phase ~= lastPhase then
 			lastPhase = phase
@@ -181,12 +230,29 @@ function Hud.start()
 		local health = if humanoid then humanoid.Health else 0
 		local living = inRound and health > 0
 		bar.Visible, ammo.Visible = living, living and Gun.Stats ~= nil
-		cross.Visible = living and not Gun.MenuOpen
+		scope.Visible = living and Gun.Scoped
+		cross.Visible = living and not Gun.MenuOpen and not Gun.Aiming
+		local gap = 9 + Gun.Bloom * 16 + (if Gun.Stats then Gun.Stats.Spread * 2 else 0)
+		for _, t in ticks do
+			t[1].Position = UDim2.new(0.5, t[2] * gap, 0.5, t[3] * gap)
+		end
+		if health < lastHealth then
+			pain = math.min(1, pain + (lastHealth - health) / 40)
+		end
+		lastHealth = health
+		pain = math.max(0, pain - dt * 0.9)
+		-- Unter 35 HP bleibt ein schwacher Rand stehen
+		local red = math.max(pain, if living and health <= 35 then 0.35 else 0)
+		for _, edge in edges do
+			edge.BackgroundTransparency = 1 - red * 0.75
+		end
 		fill.Size = UDim2.fromScale(math.clamp(health / Config.MaxHealth, 0, 1), 1)
-		fill.BackgroundColor3 = if health > 35 then Color3.fromRGB(90, 210, 110) else Ui.Red
-		hp.Text = math.ceil(health) .. " HP"
+		fill.BackgroundColor3 = if health > 35 then Ui.White else Ui.Red
+		hp.Text = tostring(math.ceil(health))
 		if Gun.Stats then
-			ammo.Text = if Gun.Reloading then Texts.Reloading else `{Gun.Ammo} / {Gun.Stats.MagSize}`
+			ammoCount.Text = `{Gun.Ammo} / {Gun.Stats.MagSize}`
+			ammoCount.TextColor3 = if Gun.Ammo <= Gun.Stats.MagSize * 0.25 then Ui.Red else Ui.White
+			weaponName.Text = if Gun.Reloading then Texts.Reloading else (Weapons.List :: any)[Gun.Weapon].Name
 		end
 		marker.Visible = os.clock() < markerUntil
 
