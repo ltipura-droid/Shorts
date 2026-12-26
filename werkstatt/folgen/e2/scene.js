@@ -72,6 +72,6 @@ const shots=[
 {a:wd('i1','With',-.15),s:Z,f(u,t){zi({l:1,d:lerp(.9,.4,u),r:10*u});sitz(fl,t,0,0);fl.arms[1].hand.visible=true;fl.arms[1].rotation.set(0,0,2.55+Math.sin(t*5)*.15);fl.fi[1].forEach((f,i)=>f.rotation.z=(i-1.5)*.2+Math.sin(t*9+i)*.12);const r=t>wd('i1','fingers',.1);fl.em.emissiveIntensity=r?3:.75;for(const c of[fl.em.color,fl.em.emissive])c.set(r?0xff2020:0xffffff);L3(ss(0,1,u),[.6,1.7,2.9],[.65,1.7,2.3],[.62,1.5,-.5],52)}},
 {a:at('j0')-.3,s:Z,f(u,t){zi({b:1,m:1,d:.45,r:11});rl.position.set(-.6,3,-.8);imB(t);bo.mood('happy',.7);bo.put(-1.5,-.1,-1.2);bo.idle(t);bo.legs.forEach(l=>l.visible=false);mo.put(-1.5,lerp(-.6,.75,ss(.05,.6,u)),-2.05,0,1.1);mo.idle(t,.25,0,.15);mo.arms.forEach((a,i)=>a.rotation.set(-.5,0,(i?1:-1)*.75));L3(u,[-1.4,1.9,3],[-1.5,2,2.2],[-1.5,1.95,-1.6],52)}}];
 start({meta:m,shots,red:['leaves','disappear','forever','never','stares','boring','left','not','fingers','person','guarding','alone','monster','gone','lights','around','away'],overlay(t){
- if(t<at('a1')-.1){const o=cl((at('a1')-.1-t)/.2),z=1+.35*Math.exp(-Math.max(0,t-.2)*7);label('IN THIS',540,160,Math.round(125*z),'#fff',o,-.02);label('TOWN!',540,345,Math.round(185*z),'#ffe81a',o,-.02)}
+ 
  if(t>wd('h0','Please',-.05)&&t<en('h0')+.2)label('COME BACK!',540,300,140,'#ffe81a',1,-.03);
  if(t>at('j0')-.2){label("DON'T",540,190,120,'#fff');label('TURN AROUND',540,320,124,'#ff3040')}}});
