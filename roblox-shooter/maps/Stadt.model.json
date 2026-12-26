@@ -2,7 +2,7 @@
  "className": "Model",
  "children": [
   {
-   "name": "Floor",
+   "name": "Slab",
    "className": "Part",
    "properties": {
     "Anchored": true,
@@ -16,7 +16,7 @@
      0.35,
      0.4
     ],
-    "Material": "Asphalt",
+    "Material": "SmoothPlastic",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -44,7 +44,9001 @@
        ]
       ]
      }
-    }
+    },
+    "Transparency": 1,
+    "CastShadow": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.311,
+     0.33,
+     0.377
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -100.0,
+       -0.1,
+       -160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.3,
+     0.318,
+     0.364
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -100.0,
+       -0.1,
+       -140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.303,
+     0.322,
+     0.367
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -100.0,
+       -0.1,
+       -120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.309,
+     0.327,
+     0.374
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -100.0,
+       -0.1,
+       -100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.318,
+     0.337,
+     0.386
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -100.0,
+       -0.1,
+       -80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.321,
+     0.34,
+     0.389
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -100.0,
+       -0.1,
+       -60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.315,
+     0.334,
+     0.382
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -100.0,
+       -0.1,
+       -40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.321,
+     0.341,
+     0.389
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -100.0,
+       -0.1,
+       -20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.326,
+     0.345,
+     0.395
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -100.0,
+       -0.1,
+       0.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.322,
+     0.342,
+     0.391
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -100.0,
+       -0.1,
+       20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.345,
+     0.366,
+     0.418
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -100.0,
+       -0.1,
+       40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.344,
+     0.365,
+     0.417
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -100.0,
+       -0.1,
+       60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Pool",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.16,
+     0.27,
+     0.36
+    ],
+    "Material": "Glass",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -100.0,
+       -0.1,
+       80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false,
+    "Transparency": 0.55,
+    "Reflectance": 0.15
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.334,
+     0.355,
+     0.405
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -100.0,
+       -0.1,
+       100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.314,
+     0.333,
+     0.38
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -100.0,
+       -0.1,
+       120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.291,
+     0.308,
+     0.352
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -100.0,
+       -0.1,
+       140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.304,
+     0.323,
+     0.369
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -100.0,
+       -0.1,
+       160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.294,
+     0.312,
+     0.357
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -80.0,
+       -0.1,
+       -160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.298,
+     0.316,
+     0.361
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -80.0,
+       -0.1,
+       -140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.308,
+     0.326,
+     0.373
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -80.0,
+       -0.1,
+       -120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.32,
+     0.34,
+     0.388
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -80.0,
+       -0.1,
+       -100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.321,
+     0.34,
+     0.389
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -80.0,
+       -0.1,
+       -80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.328,
+     0.348,
+     0.398
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -80.0,
+       -0.1,
+       -60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.307,
+     0.326,
+     0.373
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -80.0,
+       -0.1,
+       -40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.325,
+     0.345,
+     0.394
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -80.0,
+       -0.1,
+       -20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.324,
+     0.344,
+     0.393
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -80.0,
+       -0.1,
+       0.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.338,
+     0.359,
+     0.41
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -80.0,
+       -0.1,
+       20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.344,
+     0.365,
+     0.417
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -80.0,
+       -0.1,
+       40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.343,
+     0.364,
+     0.416
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -80.0,
+       -0.1,
+       60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.348,
+     0.369,
+     0.421
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -80.0,
+       -0.1,
+       80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.345,
+     0.366,
+     0.418
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -80.0,
+       -0.1,
+       100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.305,
+     0.324,
+     0.37
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -80.0,
+       -0.1,
+       120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.294,
+     0.312,
+     0.356
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -80.0,
+       -0.1,
+       140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.31,
+     0.329,
+     0.376
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -80.0,
+       -0.1,
+       160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.293,
+     0.311,
+     0.355
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -60.0,
+       -0.1,
+       -160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.33,
+     0.35,
+     0.4
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -60.0,
+       -0.1,
+       -140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.327,
+     0.346,
+     0.396
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -60.0,
+       -0.1,
+       -120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.311,
+     0.33,
+     0.377
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -60.0,
+       -0.1,
+       -100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.317,
+     0.336,
+     0.384
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -60.0,
+       -0.1,
+       -80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.318,
+     0.338,
+     0.386
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -60.0,
+       -0.1,
+       -60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.318,
+     0.338,
+     0.386
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -60.0,
+       -0.1,
+       -40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.335,
+     0.355,
+     0.406
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -60.0,
+       -0.1,
+       -20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.329,
+     0.349,
+     0.399
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -60.0,
+       -0.1,
+       0.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.359,
+     0.38,
+     0.435
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -60.0,
+       -0.1,
+       20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.354,
+     0.375,
+     0.429
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -60.0,
+       -0.1,
+       40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.344,
+     0.364,
+     0.416
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -60.0,
+       -0.1,
+       60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.328,
+     0.348,
+     0.398
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -60.0,
+       -0.1,
+       80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.328,
+     0.348,
+     0.398
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -60.0,
+       -0.1,
+       100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.332,
+     0.352,
+     0.402
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -60.0,
+       -0.1,
+       120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.323,
+     0.343,
+     0.392
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -60.0,
+       -0.1,
+       140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.325,
+     0.344,
+     0.394
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -60.0,
+       -0.1,
+       160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.297,
+     0.315,
+     0.36
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -40.0,
+       -0.1,
+       -160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.322,
+     0.342,
+     0.39
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -40.0,
+       -0.1,
+       -140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.32,
+     0.339,
+     0.388
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -40.0,
+       -0.1,
+       -120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.311,
+     0.33,
+     0.377
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -40.0,
+       -0.1,
+       -100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.302,
+     0.32,
+     0.366
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -40.0,
+       -0.1,
+       -80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.315,
+     0.334,
+     0.382
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -40.0,
+       -0.1,
+       -60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.321,
+     0.341,
+     0.389
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -40.0,
+       -0.1,
+       -40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.33,
+     0.35,
+     0.4
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -40.0,
+       -0.1,
+       -20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.342,
+     0.363,
+     0.415
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -40.0,
+       -0.1,
+       0.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.357,
+     0.379,
+     0.433
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -40.0,
+       -0.1,
+       20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.362,
+     0.384,
+     0.439
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -40.0,
+       -0.1,
+       40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.34,
+     0.361,
+     0.412
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -40.0,
+       -0.1,
+       60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.321,
+     0.341,
+     0.39
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -40.0,
+       -0.1,
+       80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.323,
+     0.342,
+     0.391
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -40.0,
+       -0.1,
+       100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.331,
+     0.351,
+     0.402
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -40.0,
+       -0.1,
+       120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.337,
+     0.358,
+     0.409
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -40.0,
+       -0.1,
+       140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.331,
+     0.351,
+     0.401
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -40.0,
+       -0.1,
+       160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.3,
+     0.318,
+     0.363
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -20.0,
+       -0.1,
+       -160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.319,
+     0.339,
+     0.387
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -20.0,
+       -0.1,
+       -140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Pool",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.16,
+     0.27,
+     0.36
+    ],
+    "Material": "Glass",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -20.0,
+       -0.1,
+       -120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false,
+    "Transparency": 0.55,
+    "Reflectance": 0.15
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.319,
+     0.338,
+     0.386
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -20.0,
+       -0.1,
+       -100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.304,
+     0.322,
+     0.369
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -20.0,
+       -0.1,
+       -80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.31,
+     0.329,
+     0.376
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -20.0,
+       -0.1,
+       -60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.302,
+     0.32,
+     0.366
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -20.0,
+       -0.1,
+       -40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.314,
+     0.333,
+     0.38
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -20.0,
+       -0.1,
+       -20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.329,
+     0.349,
+     0.399
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -20.0,
+       -0.1,
+       0.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.349,
+     0.37,
+     0.423
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -20.0,
+       -0.1,
+       20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.336,
+     0.356,
+     0.407
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -20.0,
+       -0.1,
+       40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.345,
+     0.366,
+     0.418
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -20.0,
+       -0.1,
+       60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.345,
+     0.366,
+     0.418
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -20.0,
+       -0.1,
+       80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.333,
+     0.354,
+     0.404
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -20.0,
+       -0.1,
+       100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.318,
+     0.337,
+     0.385
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -20.0,
+       -0.1,
+       120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.314,
+     0.333,
+     0.381
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -20.0,
+       -0.1,
+       140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.326,
+     0.346,
+     0.395
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -20.0,
+       -0.1,
+       160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.328,
+     0.348,
+     0.397
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.1,
+       -160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.319,
+     0.338,
+     0.386
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.1,
+       -140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.323,
+     0.343,
+     0.392
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.1,
+       -120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Pool",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.16,
+     0.27,
+     0.36
+    ],
+    "Material": "Glass",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.1,
+       -100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false,
+    "Transparency": 0.55,
+    "Reflectance": 0.15
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.318,
+     0.338,
+     0.386
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.1,
+       -80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.305,
+     0.324,
+     0.37
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.1,
+       -60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Pool",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.16,
+     0.27,
+     0.36
+    ],
+    "Material": "Glass",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.1,
+       -40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false,
+    "Transparency": 0.55,
+    "Reflectance": 0.15
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.29,
+     0.307,
+     0.351
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.1,
+       -20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.289,
+     0.306,
+     0.35
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.1,
+       0.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.322,
+     0.341,
+     0.39
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.1,
+       20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Pool",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.16,
+     0.27,
+     0.36
+    ],
+    "Material": "Glass",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.1,
+       40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false,
+    "Transparency": 0.55,
+    "Reflectance": 0.15
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.325,
+     0.344,
+     0.393
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.1,
+       60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.34,
+     0.36,
+     0.412
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.1,
+       80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Pool",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.16,
+     0.27,
+     0.36
+    ],
+    "Material": "Glass",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.1,
+       100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false,
+    "Transparency": 0.55,
+    "Reflectance": 0.15
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.302,
+     0.32,
+     0.366
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.1,
+       120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.292,
+     0.31,
+     0.354
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.1,
+       140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.294,
+     0.312,
+     0.357
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.1,
+       160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.332,
+     0.352,
+     0.402
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       20.0,
+       -0.1,
+       -160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.292,
+     0.31,
+     0.355
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       20.0,
+       -0.1,
+       -140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.288,
+     0.305,
+     0.349
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       20.0,
+       -0.1,
+       -120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.313,
+     0.331,
+     0.379
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       20.0,
+       -0.1,
+       -100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.311,
+     0.33,
+     0.377
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       20.0,
+       -0.1,
+       -80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.289,
+     0.306,
+     0.35
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       20.0,
+       -0.1,
+       -60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.283,
+     0.3,
+     0.343
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       20.0,
+       -0.1,
+       -40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.295,
+     0.313,
+     0.357
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       20.0,
+       -0.1,
+       -20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.28,
+     0.297,
+     0.34
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       20.0,
+       -0.1,
+       0.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.284,
+     0.302,
+     0.345
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       20.0,
+       -0.1,
+       20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.302,
+     0.32,
+     0.366
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       20.0,
+       -0.1,
+       40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.308,
+     0.327,
+     0.374
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       20.0,
+       -0.1,
+       60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.345,
+     0.366,
+     0.418
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       20.0,
+       -0.1,
+       80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.34,
+     0.361,
+     0.412
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       20.0,
+       -0.1,
+       100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Pool",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.16,
+     0.27,
+     0.36
+    ],
+    "Material": "Glass",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       20.0,
+       -0.1,
+       120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false,
+    "Transparency": 0.55,
+    "Reflectance": 0.15
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.297,
+     0.315,
+     0.36
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       20.0,
+       -0.1,
+       140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.337,
+     0.358,
+     0.409
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       20.0,
+       -0.1,
+       160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.326,
+     0.346,
+     0.395
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       40.0,
+       -0.1,
+       -160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.292,
+     0.31,
+     0.354
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       40.0,
+       -0.1,
+       -140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.298,
+     0.316,
+     0.362
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       40.0,
+       -0.1,
+       -120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.288,
+     0.305,
+     0.349
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       40.0,
+       -0.1,
+       -100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.289,
+     0.306,
+     0.35
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       40.0,
+       -0.1,
+       -80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.302,
+     0.32,
+     0.365
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       40.0,
+       -0.1,
+       -60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.311,
+     0.33,
+     0.377
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       40.0,
+       -0.1,
+       -40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.302,
+     0.321,
+     0.366
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       40.0,
+       -0.1,
+       -20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.28,
+     0.297,
+     0.339
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       40.0,
+       -0.1,
+       0.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.284,
+     0.301,
+     0.344
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       40.0,
+       -0.1,
+       20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.278,
+     0.295,
+     0.337
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       40.0,
+       -0.1,
+       40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.283,
+     0.3,
+     0.343
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       40.0,
+       -0.1,
+       60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.304,
+     0.322,
+     0.368
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       40.0,
+       -0.1,
+       80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.315,
+     0.334,
+     0.382
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       40.0,
+       -0.1,
+       100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.3,
+     0.319,
+     0.364
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       40.0,
+       -0.1,
+       120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.301,
+     0.319,
+     0.365
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       40.0,
+       -0.1,
+       140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.343,
+     0.364,
+     0.416
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       40.0,
+       -0.1,
+       160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.325,
+     0.345,
+     0.394
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       60.0,
+       -0.1,
+       -160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.3,
+     0.318,
+     0.363
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       60.0,
+       -0.1,
+       -140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.307,
+     0.326,
+     0.372
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       60.0,
+       -0.1,
+       -120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.309,
+     0.328,
+     0.374
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       60.0,
+       -0.1,
+       -100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.299,
+     0.317,
+     0.362
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       60.0,
+       -0.1,
+       -80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.306,
+     0.324,
+     0.371
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       60.0,
+       -0.1,
+       -60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.31,
+     0.329,
+     0.376
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       60.0,
+       -0.1,
+       -40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.306,
+     0.324,
+     0.371
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       60.0,
+       -0.1,
+       -20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.279,
+     0.296,
+     0.338
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       60.0,
+       -0.1,
+       0.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.301,
+     0.319,
+     0.365
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       60.0,
+       -0.1,
+       20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.298,
+     0.316,
+     0.361
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       60.0,
+       -0.1,
+       40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.302,
+     0.32,
+     0.366
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       60.0,
+       -0.1,
+       60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.295,
+     0.313,
+     0.358
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       60.0,
+       -0.1,
+       80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.298,
+     0.316,
+     0.361
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       60.0,
+       -0.1,
+       100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.292,
+     0.309,
+     0.353
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       60.0,
+       -0.1,
+       120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.31,
+     0.328,
+     0.375
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       60.0,
+       -0.1,
+       140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.337,
+     0.357,
+     0.409
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       60.0,
+       -0.1,
+       160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.314,
+     0.333,
+     0.381
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       80.0,
+       -0.1,
+       -160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.319,
+     0.338,
+     0.387
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       80.0,
+       -0.1,
+       -140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.323,
+     0.342,
+     0.391
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       80.0,
+       -0.1,
+       -120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.341,
+     0.362,
+     0.413
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       80.0,
+       -0.1,
+       -100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.348,
+     0.369,
+     0.422
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       80.0,
+       -0.1,
+       -80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.34,
+     0.36,
+     0.412
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       80.0,
+       -0.1,
+       -60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.325,
+     0.345,
+     0.394
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       80.0,
+       -0.1,
+       -40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.312,
+     0.331,
+     0.378
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       80.0,
+       -0.1,
+       -20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.291,
+     0.308,
+     0.352
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       80.0,
+       -0.1,
+       0.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.291,
+     0.309,
+     0.353
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       80.0,
+       -0.1,
+       20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.297,
+     0.315,
+     0.36
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       80.0,
+       -0.1,
+       40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.3,
+     0.318,
+     0.363
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       80.0,
+       -0.1,
+       60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.302,
+     0.32,
+     0.366
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       80.0,
+       -0.1,
+       80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.295,
+     0.313,
+     0.358
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       80.0,
+       -0.1,
+       100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.292,
+     0.31,
+     0.354
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       80.0,
+       -0.1,
+       120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.291,
+     0.309,
+     0.353
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       80.0,
+       -0.1,
+       140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.311,
+     0.33,
+     0.377
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       80.0,
+       -0.1,
+       160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.304,
+     0.322,
+     0.368
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       100.0,
+       -0.1,
+       -160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.32,
+     0.34,
+     0.388
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       100.0,
+       -0.1,
+       -140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.317,
+     0.336,
+     0.384
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       100.0,
+       -0.1,
+       -120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.341,
+     0.362,
+     0.414
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       100.0,
+       -0.1,
+       -100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Pool",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.16,
+     0.27,
+     0.36
+    ],
+    "Material": "Glass",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       100.0,
+       -0.1,
+       -80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false,
+    "Transparency": 0.55,
+    "Reflectance": 0.15
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.344,
+     0.365,
+     0.417
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       100.0,
+       -0.1,
+       -60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.328,
+     0.348,
+     0.398
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       100.0,
+       -0.1,
+       -40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.315,
+     0.334,
+     0.382
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       100.0,
+       -0.1,
+       -20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.296,
+     0.314,
+     0.359
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       100.0,
+       -0.1,
+       0.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.296,
+     0.314,
+     0.358
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       100.0,
+       -0.1,
+       20.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.309,
+     0.327,
+     0.374
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       100.0,
+       -0.1,
+       40.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.306,
+     0.324,
+     0.37
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       100.0,
+       -0.1,
+       60.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.297,
+     0.315,
+     0.36
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       100.0,
+       -0.1,
+       80.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.31,
+     0.329,
+     0.376
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       100.0,
+       -0.1,
+       100.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.313,
+     0.332,
+     0.379
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       100.0,
+       -0.1,
+       120.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.287,
+     0.304,
+     0.347
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       100.0,
+       -0.1,
+       140.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
+   }
+  },
+  {
+   "name": "Floor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     20,
+     0.2,
+     20
+    ],
+    "Color": [
+     0.304,
+     0.322,
+     0.368
+    ],
+    "Material": "Asphalt",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       100.0,
+       -0.1,
+       160.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "CastShadow": false,
+    "CanCollide": false
    }
   },
   {
@@ -62,7 +9056,7 @@
      0.45,
      0.4
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Brick",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -108,7 +9102,7 @@
      0.45,
      0.4
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Brick",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -252,7 +9246,7 @@
      0.45,
      0.4
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Brick",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -298,7 +9292,7 @@
      0.45,
      0.4
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Brick",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -2022,7 +11016,7 @@
      0.78,
      0.8
     ],
-    "Material": "Concrete",
+    "Material": "Pavement",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -2068,7 +11062,7 @@
      0.78,
      0.8
     ],
-    "Material": "Concrete",
+    "Material": "Pavement",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -2114,7 +11108,7 @@
      0.72,
      0.45
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Brick",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -2160,7 +11154,7 @@
      0.72,
      0.45
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Brick",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -2206,7 +11200,7 @@
      0.35,
      0.4
     ],
-    "Material": "SmoothPlastic",
+    "Material": "RoofShingles",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -2252,7 +11246,7 @@
      0.35,
      0.4
     ],
-    "Material": "SmoothPlastic",
+    "Material": "RoofShingles",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -2326,7 +11320,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -2372,7 +11367,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -2418,7 +11414,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -2464,7 +11461,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -2510,7 +11508,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -2556,7 +11555,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -2602,7 +11602,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -2648,7 +11649,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -2694,7 +11696,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -2740,7 +11743,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -2786,7 +11790,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -2832,7 +11837,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -2878,7 +11884,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -2924,7 +11931,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -2970,7 +11978,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -3016,7 +12025,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -3062,7 +12072,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -3108,7 +12119,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -3154,7 +12166,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -3200,7 +12213,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -3246,7 +12260,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -3292,7 +12307,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -3338,7 +12354,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -3384,7 +12401,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -3402,7 +12420,7 @@
      0.78,
      0.8
     ],
-    "Material": "Concrete",
+    "Material": "Pavement",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -3448,7 +12466,7 @@
      0.78,
      0.8
     ],
-    "Material": "Concrete",
+    "Material": "Pavement",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -3494,7 +12512,7 @@
      0.8,
      0.9
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Plaster",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -3540,7 +12558,7 @@
      0.8,
      0.9
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Plaster",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -3586,7 +12604,7 @@
      0.35,
      0.4
     ],
-    "Material": "SmoothPlastic",
+    "Material": "RoofShingles",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -3632,7 +12650,7 @@
      0.35,
      0.4
     ],
-    "Material": "SmoothPlastic",
+    "Material": "RoofShingles",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -3706,7 +12724,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -3752,7 +12771,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -3798,7 +12818,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -3844,7 +12865,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -3890,7 +12912,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -3936,7 +12959,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -3982,7 +13006,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -4028,7 +13053,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -4074,7 +13100,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -4120,7 +13147,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -4166,7 +13194,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -4212,7 +13241,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -4258,7 +13288,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -4304,7 +13335,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -4350,7 +13382,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -4396,7 +13429,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -4414,7 +13448,7 @@
      0.78,
      0.8
     ],
-    "Material": "Concrete",
+    "Material": "Pavement",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -4460,7 +13494,7 @@
      0.78,
      0.8
     ],
-    "Material": "Concrete",
+    "Material": "Pavement",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -4506,7 +13540,7 @@
      0.6,
      0.68
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Brick",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -4552,7 +13586,7 @@
      0.6,
      0.68
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Brick",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -4598,7 +13632,7 @@
      0.35,
      0.4
     ],
-    "Material": "SmoothPlastic",
+    "Material": "RoofShingles",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -4644,7 +13678,7 @@
      0.35,
      0.4
     ],
-    "Material": "SmoothPlastic",
+    "Material": "RoofShingles",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -4718,7 +13752,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -4764,7 +13799,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -4810,7 +13846,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -4856,7 +13893,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -4902,7 +13940,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -4948,7 +13987,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -4994,7 +14034,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -5040,7 +14081,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -5086,7 +14128,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -5132,7 +14175,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -5178,7 +14222,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -5224,7 +14269,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -5270,7 +14316,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -5316,7 +14363,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -5362,7 +14410,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -5408,7 +14457,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -5454,7 +14504,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -5500,7 +14551,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -5546,7 +14598,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -5592,7 +14645,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -5638,7 +14692,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -5684,7 +14739,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -5730,7 +14786,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -5776,7 +14833,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -5794,7 +14852,7 @@
      0.78,
      0.8
     ],
-    "Material": "Concrete",
+    "Material": "Pavement",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -5840,7 +14898,7 @@
      0.78,
      0.8
     ],
-    "Material": "Concrete",
+    "Material": "Pavement",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -5886,7 +14944,7 @@
      0.85,
      0.55
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Plaster",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -5932,7 +14990,7 @@
      0.85,
      0.55
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Plaster",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -5978,7 +15036,7 @@
      0.35,
      0.4
     ],
-    "Material": "SmoothPlastic",
+    "Material": "RoofShingles",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -6024,7 +15082,7 @@
      0.35,
      0.4
     ],
-    "Material": "SmoothPlastic",
+    "Material": "RoofShingles",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -6098,7 +15156,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -6144,7 +15203,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -6190,7 +15250,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -6236,7 +15297,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -6282,7 +15344,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -6328,7 +15391,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -6374,7 +15438,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -6420,7 +15485,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -6466,7 +15532,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -6512,7 +15579,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -6558,7 +15626,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -6604,7 +15673,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -6622,7 +15692,7 @@
      0.88,
      0.6
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Limestone",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -6668,7 +15738,7 @@
      0.88,
      0.6
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Limestone",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -6714,7 +15784,7 @@
      0.78,
      0.8
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Concrete",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -6760,7 +15830,7 @@
      0.78,
      0.8
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Concrete",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -6898,7 +15968,7 @@
      0.78,
      0.8
     ],
-    "Material": "Concrete",
+    "Material": "Cobblestone",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -7018,7 +16088,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -7082,7 +16153,7 @@
      0.72,
      0.45
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Metal",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -7128,7 +16199,7 @@
      0.72,
      0.45
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Metal",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -7202,7 +16273,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -7248,7 +16320,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -7266,7 +16339,7 @@
      0.8,
      0.9
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Metal",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -7312,7 +16385,7 @@
      0.8,
      0.9
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Metal",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -7386,7 +16459,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -7432,7 +16506,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -7450,7 +16525,7 @@
      0.6,
      0.68
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Metal",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -7496,7 +16571,7 @@
      0.6,
      0.68
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Metal",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -7570,7 +16645,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -7616,7 +16692,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -7634,7 +16711,7 @@
      0.85,
      0.55
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Metal",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -7680,7 +16757,7 @@
      0.85,
      0.55
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Metal",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -7754,7 +16831,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -7800,7 +16878,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -7818,7 +16897,7 @@
      0.88,
      0.6
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Metal",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -7864,7 +16943,7 @@
      0.88,
      0.6
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Metal",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -7938,7 +17017,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -7984,7 +17064,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -8002,7 +17083,7 @@
      0.72,
      0.45
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Metal",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -8048,7 +17129,7 @@
      0.72,
      0.45
     ],
-    "Material": "SmoothPlastic",
+    "Material": "Metal",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -8122,7 +17203,8 @@
        ]
       ]
      }
-    }
+    },
+    "Reflectance": 0.25
    }
   },
   {
@@ -8149,6 +17231,1111 @@
        -12,
        4.8,
        28
+      ],
+      "orientation": [
+       [
+        -1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        -1.0
+       ]
+      ]
+     }
+    },
+    "Reflectance": 0.25
+   }
+  },
+  {
+   "name": "LampPost",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     11,
+     0.6
+    ],
+    "Color": [
+     0.2,
+     0.2,
+     0.25
+    ],
+    "Material": "Metal",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -18,
+       5.5,
+       -100
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "LampPost",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     11,
+     0.6
+    ],
+    "Color": [
+     0.2,
+     0.2,
+     0.25
+    ],
+    "Material": "Metal",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       18,
+       5.5,
+       100
+      ],
+      "orientation": [
+       [
+        -1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        -1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "Lamp",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     1.8,
+     1.2,
+     1.8
+    ],
+    "Color": [
+     1,
+     0.8,
+     0.45
+    ],
+    "Material": "Neon",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -18,
+       11.6,
+       -100
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "Lamp",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     1.8,
+     1.2,
+     1.8
+    ],
+    "Color": [
+     1,
+     0.8,
+     0.45
+    ],
+    "Material": "Neon",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       18,
+       11.6,
+       100
+      ],
+      "orientation": [
+       [
+        -1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        -1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "LampPost",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     11,
+     0.6
+    ],
+    "Color": [
+     0.2,
+     0.2,
+     0.25
+    ],
+    "Material": "Metal",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       18,
+       5.5,
+       -76
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "LampPost",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     11,
+     0.6
+    ],
+    "Color": [
+     0.2,
+     0.2,
+     0.25
+    ],
+    "Material": "Metal",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -18,
+       5.5,
+       76
+      ],
+      "orientation": [
+       [
+        -1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        -1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "Lamp",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     1.8,
+     1.2,
+     1.8
+    ],
+    "Color": [
+     1,
+     0.8,
+     0.45
+    ],
+    "Material": "Neon",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       18,
+       11.6,
+       -76
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "Lamp",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     1.8,
+     1.2,
+     1.8
+    ],
+    "Color": [
+     1,
+     0.8,
+     0.45
+    ],
+    "Material": "Neon",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -18,
+       11.6,
+       76
+      ],
+      "orientation": [
+       [
+        -1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        -1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "LampPost",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     11,
+     0.6
+    ],
+    "Color": [
+     0.2,
+     0.2,
+     0.25
+    ],
+    "Material": "Metal",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       14,
+       5.5,
+       -14
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "LampPost",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     11,
+     0.6
+    ],
+    "Color": [
+     0.2,
+     0.2,
+     0.25
+    ],
+    "Material": "Metal",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -14,
+       5.5,
+       14
+      ],
+      "orientation": [
+       [
+        -1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        -1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "Lamp",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     1.8,
+     1.2,
+     1.8
+    ],
+    "Color": [
+     1,
+     0.8,
+     0.45
+    ],
+    "Material": "Neon",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       14,
+       11.6,
+       -14
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "Lamp",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     1.8,
+     1.2,
+     1.8
+    ],
+    "Color": [
+     1,
+     0.8,
+     0.45
+    ],
+    "Material": "Neon",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -14,
+       11.6,
+       14
+      ],
+      "orientation": [
+       [
+        -1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        -1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "LampPost",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     11,
+     0.6
+    ],
+    "Color": [
+     0.2,
+     0.2,
+     0.25
+    ],
+    "Material": "Metal",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -44,
+       5.5,
+       -122
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "LampPost",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     11,
+     0.6
+    ],
+    "Color": [
+     0.2,
+     0.2,
+     0.25
+    ],
+    "Material": "Metal",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       44,
+       5.5,
+       122
+      ],
+      "orientation": [
+       [
+        -1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        -1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "Lamp",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     1.8,
+     1.2,
+     1.8
+    ],
+    "Color": [
+     1,
+     0.8,
+     0.45
+    ],
+    "Material": "Neon",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -44,
+       11.6,
+       -122
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "Lamp",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     1.8,
+     1.2,
+     1.8
+    ],
+    "Color": [
+     1,
+     0.8,
+     0.45
+    ],
+    "Material": "Neon",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       44,
+       11.6,
+       122
+      ],
+      "orientation": [
+       [
+        -1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        -1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "LampPost",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     11,
+     0.6
+    ],
+    "Color": [
+     0.2,
+     0.2,
+     0.25
+    ],
+    "Material": "Metal",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       94,
+       5.5,
+       -122
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "LampPost",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     11,
+     0.6
+    ],
+    "Color": [
+     0.2,
+     0.2,
+     0.25
+    ],
+    "Material": "Metal",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -94,
+       5.5,
+       122
+      ],
+      "orientation": [
+       [
+        -1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        -1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "Lamp",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     1.8,
+     1.2,
+     1.8
+    ],
+    "Color": [
+     1,
+     0.8,
+     0.45
+    ],
+    "Material": "Neon",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       94,
+       11.6,
+       -122
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "Lamp",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     1.8,
+     1.2,
+     1.8
+    ],
+    "Color": [
+     1,
+     0.8,
+     0.45
+    ],
+    "Material": "Neon",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -94,
+       11.6,
+       122
+      ],
+      "orientation": [
+       [
+        -1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        -1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "LampPost",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     11,
+     0.6
+    ],
+    "Color": [
+     0.2,
+     0.2,
+     0.25
+    ],
+    "Material": "Metal",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -62,
+       5.5,
+       -14
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "LampPost",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     11,
+     0.6
+    ],
+    "Color": [
+     0.2,
+     0.2,
+     0.25
+    ],
+    "Material": "Metal",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       62,
+       5.5,
+       14
+      ],
+      "orientation": [
+       [
+        -1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        -1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "Lamp",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     1.8,
+     1.2,
+     1.8
+    ],
+    "Color": [
+     1,
+     0.8,
+     0.45
+    ],
+    "Material": "Neon",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -62,
+       11.6,
+       -14
+      ],
+      "orientation": [
+       [
+        1.0,
+        0,
+        0.0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        -0.0,
+        0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "Lamp",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     1.8,
+     1.2,
+     1.8
+    ],
+    "Color": [
+     1,
+     0.8,
+     0.45
+    ],
+    "Material": "Neon",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       62,
+       11.6,
+       14
       ],
       "orientation": [
        [
@@ -8278,7 +18465,7 @@
      0.75,
      0.35
     ],
-    "Material": "Grass",
+    "Material": "LeafyGrass",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -8324,7 +18511,7 @@
      0.75,
      0.35
     ],
-    "Material": "Grass",
+    "Material": "LeafyGrass",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -8462,7 +18649,7 @@
      0.75,
      0.35
     ],
-    "Material": "Grass",
+    "Material": "LeafyGrass",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -8508,7 +18695,7 @@
      0.75,
      0.35
     ],
-    "Material": "Grass",
+    "Material": "LeafyGrass",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -8646,7 +18833,7 @@
      0.75,
      0.35
     ],
-    "Material": "Grass",
+    "Material": "LeafyGrass",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -8692,7 +18879,7 @@
      0.75,
      0.35
     ],
-    "Material": "Grass",
+    "Material": "LeafyGrass",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -8830,7 +19017,7 @@
      0.75,
      0.35
     ],
-    "Material": "Grass",
+    "Material": "LeafyGrass",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -8876,7 +19063,7 @@
      0.75,
      0.35
     ],
-    "Material": "Grass",
+    "Material": "LeafyGrass",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -9014,7 +19201,7 @@
      0.75,
      0.35
     ],
-    "Material": "Grass",
+    "Material": "LeafyGrass",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -9060,7 +19247,7 @@
      0.75,
      0.35
     ],
-    "Material": "Grass",
+    "Material": "LeafyGrass",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -9198,7 +19385,7 @@
      0.75,
      0.35
     ],
-    "Material": "Grass",
+    "Material": "LeafyGrass",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {
@@ -9244,7 +19431,7 @@
      0.75,
      0.35
     ],
-    "Material": "Grass",
+    "Material": "LeafyGrass",
     "TopSurface": "Smooth",
     "BottomSurface": "Smooth",
     "CFrame": {

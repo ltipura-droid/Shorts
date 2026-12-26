@@ -3,7 +3,7 @@ import collections, math, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tools"))
 import build_maps
 
-IGNORE = {"Floor", "Sidewalk", "Plaza", "Line"}
+IGNORE = {"Floor", "Slab", "Pool", "Sidewalk", "Plaza", "Line"}
 
 
 def box(p):
@@ -43,6 +43,12 @@ for build in build_maps.MAPS:
                 seen.add(n); q.append(n)
     assert goal in seen, (m.name, "kein Weg")
     assert all((round(s["pos"][0] / 2), round(s["pos"][2] / 2)) in seen for s in spawns)
+    # Boden lueckenlos: Platten und Becken ergeben genau die Flaeche der Platte darunter
+    area = lambda p: p["size"][0] * p["size"][2]
+    slab = [p for p in m.parts if p["name"] == "Slab"]
+    pools = [p for p in m.parts if p["name"] == "Pool"]
+    assert len(slab) == 1 and pools
+    assert area(slab[0]) == sum(area(p) for p in m.parts if p["name"] in ("Floor", "Pool"))
     # Rampen enden buendig an einem gleich hohen Teil
     for r in (p for p in m.parts if p["cls"] == "WedgePart"):
         a = math.radians(r["yaw"]); d = r["size"][2] / 2 + 0.5

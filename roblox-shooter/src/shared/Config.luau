@@ -13,6 +13,14 @@ return {
 	KillHeight = -50, -- wer tiefer faellt, ist raus
 	WalkSpeed = 20,
 
+	-- Grafik. Auf dem Handy sind Spiegelung und Kontaktschatten immer aus, damit es fluessig bleibt.
+	Graphics = {
+		Reflections = true, -- gespiegelte Map unter den Wasserbecken
+		ContactShadows = true, -- weiche dunkle Raender am Boden (Ambient Occlusion)
+		GroundFog = true,
+		RimLight = true, -- Lichtkante an Spielern in Teamfarbe
+	},
+
 	Sounds = {
 		Shot = "rbxasset://sounds/snap.mp3",
 		Hit = "rbxasset://sounds/electronicpingshort.wav",

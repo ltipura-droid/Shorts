@@ -34,7 +34,7 @@ local C = {}
 C.__index = C
 C.__mul = function(a, b) return setmetatable({ Position = a.Position + b.Position }, C) end
 local CFrame = { new = function(x, y, z) return setmetatable({ Position = if type(x) == "table" then x else vec(x, y, z) }, C) end }
-local anyval = setmetatable({}, { __index = function() return function(...) return { ... } end end })
+local anyval = setmetatable({}, { __index = function() return function(...) return { Lerp = function(c) return c end } end end })
 local Enum = setmetatable({}, { __index = function(_, a) return setmetatable({}, { __index = function(_, b) return a .. "." .. b end }) end })
 
 local function signal()

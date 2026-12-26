@@ -20,7 +20,7 @@ function GunModel.build(loadout: any): Model
 		p.Size = size
 		p.CFrame = CFrame.new(position)
 		p.Color = color
-		p.Material = Enum.Material.SmoothPlastic
+		p.Material = if color == DARK then Enum.Material.Metal else Enum.Material.SmoothPlastic
 		p.CanCollide, p.CanQuery, p.CanTouch, p.Massless = false, false, false, true
 		p.CastShadow = false
 		p.Parent = model
@@ -31,6 +31,8 @@ function GunModel.build(loadout: any): Model
 	local barrel = (LENGTH[loadout.Weapon] or 2) * (if loadout.Barrel == "LongBarrel" then 1.35 else 1)
 	local body = part("Body", Vector3.new(0.35, 0.5, 1.6), Vector3.zero, color)
 	model.PrimaryPart = body
+	local glow = part("Glow", Vector3.new(0.37, 0.06, 1.2), Vector3.new(0, 0.1, 0), color:Lerp(Color3.new(1, 1, 1), 0.35))
+	glow.Material = Enum.Material.Neon
 	part("Grip", Vector3.new(0.3, 0.7, 0.35), Vector3.new(0, -0.5, 0.45), DARK)
 	part("Stock", Vector3.new(0.3, 0.4, 0.7), Vector3.new(0, -0.08, 1.1), DARK)
 	part("Barrel", Vector3.new(0.18, 0.18, barrel), Vector3.new(0, 0.08, -0.8 - barrel / 2), DARK)

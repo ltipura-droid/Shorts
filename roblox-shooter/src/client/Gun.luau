@@ -72,6 +72,19 @@ local function tracer(from: Vector3, to: Vector3)
 	Debris:AddItem(beam, 0.06)
 end
 
+-- Muendungsfeuer. Mit Schalldaempfer bleibt es dunkel.
+local function flash(muzzle: Instance, volume: number)
+	if volume < 0.5 then
+		return
+	end
+	local light = Instance.new("PointLight")
+	light.Color = Color3.fromRGB(255, 200, 110)
+	light.Brightness = 4
+	light.Range = 12
+	light.Parent = muzzle
+	Debris:AddItem(light, 0.05)
+end
+
 local function playerFromPart(part: Instance): Player?
 	local model = part:FindFirstAncestorOfClass("Model")
 	while model do
@@ -119,6 +132,9 @@ local function shoot()
 		if victim then
 			table.insert(hits, { victim, point })
 		end
+	end
+	if viewModel then
+		flash((viewModel :: any).Muzzle, stats.Volume)
 	end
 	Gun.Ammo -= 1
 	kick = 1
@@ -238,6 +254,7 @@ function Gun.start()
 			for _, point in points do
 				tracer(muzzle.Position, point)
 			end
+			flash(muzzle, volume)
 			-- Mit Schalldaempfer ist der Schuss leiser und nur aus der Naehe zu hoeren
 			playSound(Config.Sounds.Shot, 0.7 * volume, muzzle, 300 * volume)
 		end
