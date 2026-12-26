@@ -1,8 +1,9 @@
 import numpy as np,soundfile as sf,json
-exec(open('e2/lines.py').read());sr=24000;pos=.2;V=[];ML=[]
+exec(open('e2/lines.py').read());sr=24000;E0='e2';pos=.2;V=[];ML=[]
 for n,cp,sp,p,wh in L:
     p*=.9
-    a,_=sf.read(f'e2/lines/{n}.wav');H=240;e_=np.array([np.sqrt((a[k:k+H]**2).mean()) for k in range(0,len(a)-H,H)]);on=e_>max(.008,e_.max()*.045);ix=np.where(on)[0];i0=max(0,ix[0]-5);i1=min(len(e_),ix[-1]+12);a=a[i0*H:i1*H].copy();on=on[i0:i1];a[:120]*=np.linspace(0,1,120);a[-1200:]*=np.linspace(1,0,1200);a*=(.066 if wh else .09)/np.sqrt((a**2)[np.repeat(on,H)[:len(a)]].mean())
+    if n=='a0':p=json.load(open(E0+'/hook.json'))['p'] #HOOK
+    a,_=sf.read(f'e2/lines/{n}.wav');H=240;e_=np.array([np.sqrt((a[k:k+H]**2).mean()) for k in range(0,len(a)-H,H)]);on=e_>max(.008,e_.max()*.045);ix=np.where(on)[0];i0=max(0,ix[0]-5);i1=min(len(e_),ix[-1]+12);a=a[i0*H:i1*H].copy();on=on[i0:i1];a[:120]*=np.linspace(0,1,120);a[-1200:]*=np.linspace(1,0,1200);a*=(.066 if wh else .108 if n=='a0' else .09)/np.sqrt((a**2)[np.repeat(on,H)[:len(a)]].mean())
     w=cp.split();q=np.array([len(x)+1.5+(3 if x[-1] in'.,:!?' else 0) for x in w],float);c=np.r_[0,np.cumsum(q)/q.sum()];v=np.cumsum(on)/on.sum();t=[pos+np.searchsorted(v,min(z,1)-1e-9)*H/sr for z in c]
     d=len(a)/sr;ML.append(dict(id=n,s=pos,e=pos+d,words=[[x,round(t[k],3),round(t[k+1],3)] for k,x in enumerate(w)]));V.append((pos,a,wh));pos+=d+p
 B={l['id']:l for l in ML};s=lambda i:B[i]['s'];e=lambda i:B[i]['e'];W=lambda i,w:next(x[1] for x in B[i]['words'] if x[0].startswith(w));dur=pos
@@ -25,4 +26,5 @@ for t in np.arange(s('e2'),s('h1')-.2,.85):
     for d,g in((0,.2),(.22,.13)):x=T(.25);add(fx,t+d,np.sin(2*np.pi*52*x)*np.exp(-x*16),g)
 x=T(1.5);sc=sum(np.sin(2*np.pi*f*x+2*np.sin(2*np.pi*7*x)) for f in(622,659,698,932))*np.exp(-x*2.5)*np.minimum(1,x*60);add(fx,W('e2','But')-.05,sc,.026);add(fx,W('i1','With')-.05,sc,.026);add(fx,s('j0')-.3,sc,.02)
 x=T(.9);add(fx,s('e1')+.3,np.convolve(r.standard_normal(len(x)),np.ones(12)/12,'same')*np.sin(np.pi*x/.9)**2,.12)
+x=T(.7);add(fx,.2,np.sin(2*np.pi*(60*x+20*(1-np.exp(-x*12))/12))*np.exp(-x*7)*np.minimum(1,x*300),.42)
 m=(v+mu*.027*du+fx)*2.25;m[-int(.6*sr):]*=np.linspace(1,0,int(.6*sr));y=np.where(abs(m)>.6,np.sign(m)*(.6+.28*np.tanh((abs(m)-.6)/.28)),m);sf.write('e2/mix.wav',y,sr);print('dur',round(dur,1))

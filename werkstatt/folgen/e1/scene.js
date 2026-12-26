@@ -68,7 +68,7 @@ let auf=null;const shots=[
 {a:at('i0')-.12,s:V,f(u,t){kel(t,{e:1});ve.put(0,0,4);ve.idle(t,.1);ve.mood('sad',.74);ve.setn('0');L3(u,[0,2.2,7.6],[0,2.2,7.1],[0,2.4,4],52)}}];
 const tag=()=>{H.background.set(0x5cbcff);H.fog.color.set(0x5cbcff);H.hemi.intensity=1.7;H.hemi.color.set(0xeaf5ff);H.sun.intensity=2.2;H.sun.color.set(0xfff0d0);bu.visible=pu.visible=true;hm.setn('3')};shots.filter(s=>s.s==H&&s.a<at('e1')-.2).forEach(s=>{const f=s.f;s.f=(u,t)=>{tag();f(u,t)}});
 start({meta:m,shots,red:['lies','zero','disappear','one','lied','No','hates','never','secret','stopped','disappeared','zero','Nobody','takes','locked','three','lie'],overlay(t,s,i){
- if(t<at('a1')-.1)label('IN THIS TOWN...',540,300,118,'#fff',cl((t+.1)/.12)*cl((at('a1')-.1-t)/.2),-.02);
+ if(t<at('a1')-.1){const o=cl((at('a1')-.1-t)/.2),z=1+.35*Math.exp(-Math.max(0,t-.2)*7);label('IN THIS',540,160,Math.round(125*z),'#fff',o,-.02);label('TOWN!',540,345,Math.round(185*z),'#ffe81a',o,-.02)}
  const T1=(a,b,x,z=110,c='#ffe81a',y=380)=>{if(t>a&&t<b)label(x,540,y,z,c,cl((t-a)/.12),-.02)};
  T1(at('b1'),at('c0')-.12,'1 LIE LEFT',150,'#ffb020',215);T1(at('g2'),en('g2')+.2,'TRUTH OR LIE?',120,'#fff',215);
  if(t>at('i0')-.12){label('WHAT WOULD',540,180,104,'#fff');label('YOU DO?',540,300,128,'#ffe81a')}}});
