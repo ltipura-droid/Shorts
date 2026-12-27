@@ -2,6 +2,7 @@
 -- Fehlt sie, liefert kit() nil und GunModel baut die einfache Waffe aus Einzelteilen.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Rest = require(script.Parent.GunRest) :: any
+local Uniform = require(script.Parent.Uniform)
 
 local GunMesh = {}
 local v = Vector3.new
@@ -146,23 +147,15 @@ function GunMesh.build(kit: Kit, loadout: any): Model
 end
 
 -- Arme der eigenen Ansicht. Sie sind schon passend um jede Waffe gelegt.
-function GunMesh.addArms(kit: Kit, model: Model, weapon: string, team: string)
-	local cloth = kit.Parts.Stoff_Blau
+function GunMesh.addArms(kit: Kit, model: Model, weapon: string, team: string, look: any?)
+	local cloth = if type(look) == "string" then Uniform.sample("Aermel_" .. look) else nil
+	if not cloth and team == "Blue" then
+		cloth = kit.Parts.Stoff_Blau
+	end
 	for _, side in { "RightHand", "LeftHand" } do
 		local arm = take(kit, model, weapon .. "_" .. side, Rest[weapon].Row, side)
-		if arm and team == "Blue" and cloth then
-			for _, look in cloth:GetChildren() do
-				if look:IsA("SurfaceAppearance") then
-					local old = arm:FindFirstChildOfClass("SurfaceAppearance")
-					if old then
-						old:Destroy()
-					end
-					look:Clone().Parent = arm
-				end
-			end
-			if arm:IsA("MeshPart") and cloth:IsA("MeshPart") and cloth.TextureID ~= "" then
-				arm.TextureID = cloth.TextureID
-			end
+		if arm then
+			Uniform.wear(arm, cloth)
 		end
 	end
 end

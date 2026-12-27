@@ -281,10 +281,10 @@ local function rand(n: number): number
 end
 
 -- Haende und Arme fuer die eigene Ansicht. Alles namens "LeftHand" bewegt sich beim Nachladen.
-function GunModel.addArms(model: Model, cloth: Color3, weapon: string, team: string)
+function GunModel.addArms(model: Model, cloth: Color3, weapon: string, team: string, look: any?)
 	local kit = GunMesh.kit()
 	if kit then
-		GunMesh.addArms(kit, model, weapon, team)
+		GunMesh.addArms(kit, model, weapon, team, look)
 		return
 	end
 	local fabric = Enum.Material.Fabric

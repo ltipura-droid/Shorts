@@ -223,6 +223,14 @@ function methods:PivotTo(at)
 	local first = nil
 	for _, o in self:GetDescendants() do if o:IsA("BasePart") then first = first or o.CFrame:Inverse(); o.CFrame = at * (first * o.CFrame) end end
 end
+function methods:GetBoundingBox()
+	local at, low, high = self.PrimaryPart.CFrame, v3(1e9, 1e9, 1e9), v3(-1e9, -1e9, -1e9)
+	for _, o in self:GetDescendants() do if o:IsA("BasePart") then
+		local p, s = at:PointToObjectSpace(o.Position), o.Size / 2
+		low = v3(math.min(low.X, p.X - s.X), math.min(low.Y, p.Y - s.Y), math.min(low.Z, p.Z - s.Z)); high = v3(math.max(high.X, p.X + s.X), math.max(high.Y, p.Y + s.Y), math.max(high.Z, p.Z + s.Z))
+	end end
+	return at * CFrame.new((low + high) / 2), high - low
+end
 function methods:Play() end
 function methods:Emit(n) num(n) end
 function methods:SetCoreGuiEnabled() end
@@ -241,7 +249,7 @@ Input.p.values.TouchEnabled = TOUCH; Input.p.values.KeyboardEnabled = not TOUCH
 local bound = {}
 function methods:BindToRenderStep(_, priority, f) num(priority); table.insert(bound, f) end
 local State, Shared, Remotes = new("Configuration", "State", RS), new("Folder", "Shared", RS), new("Folder", "Remotes", RS)
-for _, n in { "Shoot", "Reload", "SetLoadout", "Vote", "Hurt", "Equip", "AmmoSync", "ShotFx", "HitMarker", "Feed" } do new("RemoteEvent", n, Remotes) end
+for _, n in { "Play", "Buy", "SetLook", "Shoot", "Reload", "SetLoadout", "Vote", "Hurt", "Equip", "AmmoSync", "ShotFx", "HitMarker", "Feed" } do new("RemoteEvent", n, Remotes) end
 function methods:GetPlayers() return self:GetChildren() end
 function methods:GetPlayerFromCharacter(m) for _, p in Players:GetChildren() do if p.Character == m then return p end end return nil end
 function methods:AddItem(o, s) num(s); task.delay(s, function() if not o.p.dead then o:Destroy() end end) end
@@ -257,7 +265,7 @@ end
 local function makePlayer(name, team, color)
 	local p = new("Player", name, Players)
 	p.Team = team; p.p.values.DisplayName = name
-	p.p.values.TeamColor = { Color = color }
+	p.p.values.TeamColor = { Color = color }; p.p.values.UserId = #Players:GetPlayers()
 	return p
 end
 -- Masse einer R15-Figur: x, y, z der Mitte (y ab Huefte), Breite, Hoehe, Tiefe
@@ -362,6 +370,33 @@ local function dump(id, o)
 	print(table.concat({ "TEIL", id, if o.ClassName == "MeshPart" then "Mesh:" .. o.MeshId elseif o.Shape == nil then "Block" else o.Shape.Name, if o.Material then o.Material.Name else "Plastic", (o.Color or Color3.new(1, 1, 1)).R, (o.Color or Color3.new(1, 1, 1)).G, (o.Color or Color3.new(1, 1, 1)).B,
 		o.Size.X, o.Size.Y, o.Size.Z, o.CFrame:GetComponents() }, " "))
 end
+if MODE == "menue" then -- gibt jede Menueseite aus (Oberflaeche und Raum dahinter), fuer tools/vorschau/menue.js
+	importGuns(); importModel("SoldatRot"); phase("Playing", 201)
+	for k, n in { Coins = 640, Flags = 23, Kills = 187, Wins = 12, Owned = "Standard,Wald,Nacht", Look = "Wald" } do me:SetAttribute(k, n) end; me.DisplayName = "Dein Name"; me.Name = "Dein Name"; me.UserId = 1; foe.Name = "Gast"
+	State:SetAttribute("Board_Flags", "11:64:Spieler_A|12:51:Spieler_B|13:47:Spieler_C|14:31:Spieler_D|15:19:Spieler_E|16:14:Spieler_F|17:8:Spieler_G|18:3:Spieler_H")
+	local function button(name) for _, o in gui("Menu"):GetDescendants() do if o.ClassName == "TextButton" and (o.Text == name or (o.Text == "" and find(o, name))) then local p = o; while p.ClassName ~= "ScreenGui" and p.p.values.Visible ~= false do p = p.Parent end; if p.ClassName == "ScreenGui" then return o end end end end
+	local room = workspace.Showroom; local back = CFrame.new(0, 300, 6000):Inverse()
+	local function shape(id, o) print(table.concat({ "TEIL", id, if o.ClassName == "MeshPart" then "Mesh:" .. o.MeshId else if o.Shape then o.Shape.Name else "Block", if o.Material then o.Material.Name else "Plastic", (o.Color or Color3.new(1, 1, 1)).R, (o.Color or Color3.new(1, 1, 1)).G, (o.Color or Color3.new(1, 1, 1)).B, o.Size.X, o.Size.Y, o.Size.Z, (back * o.CFrame):GetComponents() }, " ")) end
+	local W, H = 1280, 720; camera.p.values.ViewportSize = v2(W, H)
+	for _, view in { { "Start" }, { "Waffen" }, { "Aussehen" }, { "Shop", "Tiger" }, { "Rangliste" } } do
+		local id = view[1]; button(id).Activated:Fire(); if view[2] then button(view[2]).Activated:Fire() end; frames(3)
+		print(table.concat({ "KAMERA", id, camera.FieldOfView, (back * camera.CFrame):GetComponents() }, " ")); print("MUSTER\t" .. id .. "\t" .. room.Doll:GetAttribute("Look"))
+		for _, o in room:GetDescendants() do if o:IsA("BasePart") and o.ClassName ~= "Bone" and (o.Transparency or 0) < 1 and o.Parent.Name ~= "Soldier" then shape(id, o) end end
+		for _, b in room.Doll.Soldier:GetDescendants() do if b:IsA("Bone") and b.Name ~= "Armature" then print(table.concat({ "KNOCHEN", id, b.Name, (back * b.WorldCFrame * TWIST:Inverse()):GetComponents() }, " ")) end end
+		for _, l in room:GetDescendants() do if l.ClassName == "SpotLight" or l.ClassName == "PointLight" then local c = back * l.Parent.CFrame; local p, d = c.Position, c.LookVector; print(table.concat({ "LICHT", id, p.X, p.Y, p.Z, d.X, d.Y, d.Z, l.Color.R, l.Color.G, l.Color.B, l.Brightness, l.p.values.Angle or 0 }, " ")) end end
+		local function walk(o, x, y, w, h)
+			for _, c in o:GetChildren() do if c:IsA("GuiObject") and c.p.values.Visible ~= false then
+				local q = c.p.values; local s, p, a = c.Size, c.Position, c.AnchorPoint; local cw, ch = s.X.Scale * w + s.X.Offset, s.Y.Scale * h + s.Y.Offset
+				local cx = x + (if p then p.X.Scale * w + p.X.Offset else 0) - (if a then a.X else 0) * cw; local cy = y + (if p then p.Y.Scale * h + p.Y.Offset else 0) - (if a then a.Y else 0) * ch
+				local bg, fg, corner, fade = c.BackgroundColor3, q.TextColor3, c:FindFirstChildOfClass("UICorner"), c:FindFirstChildOfClass("UIGradient")
+				print(table.concat({ "GUI", id, cx, cy, cw, ch, if bg then `{bg.R},{bg.G},{bg.B}` else "-", c.p.values.BackgroundTransparency or 0, if fg then `{fg.R},{fg.G},{fg.B}` else "-", q.TextSize or 0, if q.TextXAlignment then q.TextXAlignment.Name else "Center", if corner then corner.CornerRadius.Offset else 0, if fade then 1 else 0, if q.TextWrapped then 1 else 0, q.Text or "" }, "\t"))
+				walk(c, cx, cy, cw, ch)
+			end end
+		end
+		walk(gui("Menu"), 0, 0, W, H)
+	end
+	return
+end
 if MODE == "waffen" then -- gibt die Waffen im Kameraraum aus, fuer tools/vorschau
 	spawnCharacter(me, v3(0, 5, 0)); camera.CFrame = CFrame.identity; phase("Playing", 9); importGuns()
 	for _, text in { "M4|None|None|None", "M4|Silencer|BigMag|Scope", "AK|None|None|None", "Shotgun|None|None|None", "Sniper|None|None|None", "Deagle|None|None|None", "Deagle|Silencer|BigMag|Scope" } do
@@ -423,6 +458,58 @@ if MODE == "waffen" then -- gibt die Waffen im Kameraraum aus, fuer tools/vorsch
 	end
 	return
 end
+-- Hauptmenue beim Betreten
+local function tap(name) for _, o in gui("Menu"):GetDescendants() do if o.ClassName == "TextButton" and o.Text == name then local p, shown = o, true; while p.ClassName ~= "ScreenGui" do shown = shown and p.p.values.Visible ~= false; p = p.Parent end; if shown then o.Activated:Fire(); return end end end fail("Knopf fehlt oder unsichtbar: " .. name) end
+local function sees(text) for _, o in gui("Menu"):GetDescendants() do if (o.ClassName == "TextLabel" or o.ClassName == "TextButton") and o.Text == text then local p, shown = o, true; while p.ClassName ~= "ScreenGui" do shown = shown and p.p.values.Visible ~= false; p = p.Parent end; if shown then return true end end end return false end
+local function card(name) for _, o in gui("Menu"):GetDescendants() do if o.ClassName == "TextLabel" and o.Text == name and o.Parent.ClassName == "TextButton" and o.Parent.Parent.Parent.p.values.Visible ~= false then return o.Parent end end error("Karte fehlt: " .. name) end
+do
+	local Showroom = load(Client.Showroom); local room = workspace:FindFirstChild("Showroom")
+	eq("Menue beim Start offen", Gun.MenuOpen, true); assert(room and room:FindFirstChild("Doll"), "eigener Soldat fehlt"); eq("Soldat ohne Import", room.Doll:FindFirstChild("Gear") ~= nil, true)
+	eq("Kamera im Raum", camera.CameraType.Name, "Scriptable"); eq("HUD aus", gui("Hud").Enabled, false)
+	me:SetAttribute("Coins", 320); me:SetAttribute("Flags", 7); me:SetAttribute("Kills", 41); me:SetAttribute("Wins", 3); me:SetAttribute("Owned", "Standard"); me:SetAttribute("Look", "Standard")
+	eq("Muenzen im Menue", sees("320 Münzen"), true); eq("Statistik im Menue", sees("41"), true)
+	-- Soldat oder Waffe muss links neben der Tafel ins Bild passen, auf jedem Bildschirm
+	for _, size in { v2(1280, 720), v2(1920, 1080), v2(844, 390), v2(1024, 768), v2(2560, 1080) } do
+		camera.p.values.ViewportSize = size
+		for _, name in { "Start", "Waffen", "Shop" } do
+			tap(name); frames(2)
+			local aspect, tall = size.X / size.Y, math.tan(math.rad(camera.FieldOfView / 2))
+			local free = 1 - 2 * (if name == "Start" then 0 else 600 / (720 * aspect)) -- rechte Kante des freien Bereichs, -1 bis 1
+			for _, o in (if name == "Waffen" then room.Gun else room.Doll):GetChildren() do
+				if o:IsA("BasePart") then
+					local p = camera.CFrame:PointToObjectSpace(o.Position); local x, y = p.X / -p.Z / tall / aspect, p.Y / -p.Z / tall
+					if p.Z > 0 or x < -1 or x > free or math.abs(y) > 0.95 then fail(`{name} {size.X}x{size.Y}: {o.Name} nicht im Bild ({x}, {y}, frei bis {free})`) end
+				end
+			end
+		end
+	end
+	camera.p.values.ViewportSize = v2(1280, 720)
+	tap("Waffen"); tap("AWM"); frames(0.1); eq("Waffe gewaehlt", sent[#sent][2].Weapon, "Sniper"); tap("AK-47")
+	-- Shop: anprobieren, zu teuer, kaufen
+	tap("Shop"); eq("nichts gewaehlt", sees("Tippe eine Uniform an"), true)
+	card("Tiger").Activated:Fire(); frames(0.1); eq("anprobiert", room.Doll:GetAttribute("Look"), "Tiger"); eq("zu teuer", sees("Dir fehlen noch 880 Münzen"), true)
+	local n = #sent; tap("Dir fehlen noch 880 Münzen"); eq("kein Kauf ohne Geld", #sent, n)
+	card("Wald").Activated:Fire(); tap("Kaufen für 150 Münzen"); eq("Kauf", sent[#sent][1] .. sent[#sent][2], "BuyWald")
+	me:SetAttribute("Coins", 170); me:SetAttribute("Owned", "Standard,Wald"); me:SetAttribute("Look", "Wald"); eq("gekauft", sees("Angezogen"), true)
+	tap("Aussehen"); card("Einsatz").Activated:Fire(); eq("anziehen", sent[#sent][1] .. sent[#sent][2], "SetLookStandard")
+	card("Nacht").Activated:Fire(); frames(0.1); eq("nur anprobiert", sent[#sent][1], "SetLook"); eq("Anprobe", room.Doll:GetAttribute("Look"), "Nacht")
+	-- Rangliste
+	State:SetAttribute("Board_Flags", "77:12:Profi_1|78:5:Zweiter"); tap("Rangliste"); eq("Rangliste", sees("Profi_1") and sees("Ich") and sees("Du: 7 Flaggen"), true); tap("Siege"); eq("Siege", sees("Du: 3 Siege"), true)
+	-- Drehen
+	tap("Start"); local t = { UserInputType = Enum.UserInputType.Touch, Position = v3(100, 0, 0), KeyCode = Enum.KeyCode.Z }
+	for _, o in gui("Menu"):GetChildren() do if o.ClassName == "Frame" then o.InputBegan:Fire(t) end end
+	t.Position = v3(200, 0, 0); Input.InputChanged:Fire(t); near("gedreht", Showroom.Yaw, 1); Input.InputEnded:Fire(t); t.Position = v3(300, 0, 0); Input.InputChanged:Fire(t); near("losgelassen", Showroom.Yaw, 1)
+	-- Mit importierten Modellen: durchgehender Soldat mit gekauftem Muster
+	local soldier = importModel("SoldatRot"); new("SurfaceAppearance", "alt", soldier.SoldatRot)
+	local kit = new("Model", "Uniformen", RS); for _, id in { "Soldat_Wald_Rot", "Soldat_Wald_Blau", "Aermel_Wald" } do new("SurfaceAppearance", id, new("MeshPart", id, kit)) end
+	frames(0.1); local body = room.Doll:FindFirstChild("Soldier"); assert(body, "Soldatenmodell fehlt im Menue"); eq("Muster", body.SoldatRot:FindFirstChildOfClass("SurfaceAppearance").Name, "Soldat_Wald_Rot"); eq("keine Einzelteile", room.Doll:FindFirstChild("Gear"), nil)
+	soldier:Destroy(); kit:Destroy()
+	State:SetAttribute("Options", "Arena,Depot,Stadt"); for i = 1, 3 do State:SetAttribute("Votes_" .. i, i) end
+	phase("Voting", 12); frames(0.4); eq("Abstimmung verdeckt", gui("Vote").Enabled, false); eq("Status", sees("Map-Abstimmung, noch 12 s"), true)
+	press("Keyboard", "M", true); eq("vor dem Spielen bleibt das Menue", Gun.MenuOpen, true)
+	tap("Spielen"); frames(0.1); eq("Einstieg gemeldet", count("Play"), 1); eq("Menue zu", Gun.MenuOpen, false); eq("Abstimmung sichtbar", gui("Vote").Enabled, true); eq("Raum als Hintergrund", camera.CameraType.Name, "Scriptable")
+end
+
 -- Abstimmung
 State:SetAttribute("Options", "Arena,Depot,Stadt"); for i = 1, 3 do State:SetAttribute("Votes_" .. i, i) end
 phase("Voting", 15); frames(0.1)
@@ -466,6 +553,7 @@ State:SetAttribute("FlagRed", "Home"); State:SetAttribute("FlagBlue", "Carried")
 local myChar, foeChar = spawnCharacter(me, v3(0, 5, 0)), spawnCharacter(foe, v3(0, 5, -40))
 camera.CFrame = CFrame.new(0, 5, 0)
 phase("Playing", 480); frames(0.2)
+eq("Raum weg", workspace:FindFirstChild("Showroom"), nil); eq("Kamera zurueck", camera.CameraType.Name, "Custom")
 eq("Flaggentext", find(gui("Hud"), "gestohlen!") ~= nil, true)
 eq("ohne Waffe kein Schuss", count("Shoot"), 0)
 local target = { Position = v3(0, 5, -40), Normal = v3(0, 0, 1), Instance = foeChar.Head }
@@ -590,11 +678,12 @@ eq("kein Rand", edge(), 1); myChar.Humanoid.Health = 60; frames(0.05); assert(ed
 press("Keyboard", "B", true); eq("Menue offen", Gun.MenuOpen, true)
 local n = count("Shoot"); press("MouseButton1", nil, true); frames(0.5); press("MouseButton1", nil, false); eq("kein Schuss im Menue", count("Shoot"), n)
 for _, text in { "Pumpgun", "Schalldämpfer", "Großes Magazin", "Visier" } do
-	local b; for _, o in gui("Loadout"):GetDescendants() do if o.ClassName == "TextButton" and o.Text == text then b = o end end
-	if b then b.Activated:Fire() else fail("Knopf fehlt: " .. text) end
+	tap(text)
 end
 eq("Auswahl", Weapons.encode(sent[#sent][2]), "Shotgun|Silencer|BigMag|Scope")
-find(gui("Loadout"), "Fertig").Activated:Fire(); eq("Menue zu", Gun.MenuOpen, false)
+frames(0.1); eq("eigene Waffe versteckt", camera:FindFirstChild("Gun"), nil); eq("Kamera im Menue", camera.CameraType.Name, "Scriptable")
+tap("Start"); tap("Weiterspielen"); frames(0.1); eq("Menue zu", Gun.MenuOpen, false); eq("nur einmal eingestiegen", count("Play"), 1); eq("Waffe zurueck", camera:FindFirstChild("Gun") ~= nil, true)
+tap("Menü" .. (if TOUCH then "" else " [M]")); eq("Knopf oeffnet", Gun.MenuOpen, true); press("Keyboard", "M", true); eq("M schliesst", Gun.MenuOpen, false); frames(0.1)
 -- Handy
 eq("Handy-Knoepfe", gui("TouchButtons") ~= nil, TOUCH)
 if TOUCH then

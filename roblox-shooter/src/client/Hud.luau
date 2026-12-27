@@ -216,11 +216,12 @@ function Hud.start()
 		local phase = State:GetAttribute("Phase") or "Waiting"
 		if phase ~= lastPhase then
 			lastPhase = phase
-			voteGui.Enabled = phase == "Voting"
 			if phase == "Voting" then
 				buildVote()
 			end
 		end
+		gui.Enabled, damageGui.Enabled = not Gun.MenuOpen, not Gun.MenuOpen
+		voteGui.Enabled = phase == "Voting" and not Gun.MenuOpen
 		local seconds = math.ceil(timeLeft())
 		if phase == "Voting" then
 			voteTime.Text = tostring(seconds)

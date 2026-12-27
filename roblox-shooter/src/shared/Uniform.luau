@@ -1,5 +1,7 @@
 -- Macht aus der Roblox-Figur einen Menschen in Uniform. Die eckigen Koerperteile bleiben unsichtbar als
 -- Trefferflaeche erhalten, sichtbar sind runde Formen, die daran haengen.
+local Catalog = require(script.Parent.Catalog)
+
 local Uniform = {}
 
 local rgb = Color3.fromRGB
@@ -13,13 +15,15 @@ local TEAM = {
 	Blue = { Cloth = rgb(136, 150, 160), Band = rgb(40, 108, 196) },
 }
 
-function Uniform.colors(team: string)
-	return TEAM[team] or TEAM.Red
+function Uniform.colors(team: string, look: any?)
+	local own = TEAM[team] or TEAM.Red
+	local bought = if type(look) == "string" then Catalog.Looks[look] else nil
+	return { Cloth = if bought and bought.Cloth then rgb(table.unpack(bought.Cloth)) else own.Cloth, Band = own.Band }
 end
 
 -- Einheitlicher Koerper fuer alle: gleiche Groesse heisst gleiche Trefferflaeche.
-function Uniform.description(team: string): HumanoidDescription
-	local cloth = Uniform.colors(team).Cloth
+function Uniform.description(team: string, look: any?): HumanoidDescription
+	local cloth = Uniform.colors(team, look).Cloth
 	local d = Instance.new("HumanoidDescription")
 	d.HeadColor = SKIN
 	d.TorsoColor, d.LeftArmColor, d.RightArmColor = cloth, cloth, cloth
@@ -40,12 +44,43 @@ function Uniform.model(team: string): Instance?
 	return game:GetService("ReplicatedStorage"):FindFirstChild(if team == "Blue" then "SoldatBlau" else "SoldatRot", true)
 end
 
-function Uniform.dress(character: Model, team: string)
+-- Zieht einem importierten Teil ein anderes Muster an: die Oberflaeche kommt von einem Wuerfel mit diesem Namen.
+-- (Texturen lassen sich im laufenden Spiel nicht austauschen, ganze SurfaceAppearances schon.)
+function Uniform.wear(part: BasePart, sample: Instance?)
+	if not sample or not sample:IsA("BasePart") then
+		return
+	end
+	for _, surface in sample:GetChildren() do
+		if surface:IsA("SurfaceAppearance") then
+			local old = part:FindFirstChildOfClass("SurfaceAppearance")
+			if old then
+				old:Destroy()
+			end
+			surface:Clone().Parent = part
+		end
+	end
+	if part:IsA("MeshPart") and sample:IsA("MeshPart") and sample.TextureID ~= "" then
+		part.TextureID = sample.TextureID
+	end
+end
+
+-- Muster aus modelle/Uniformen.glb. Ohne Import: nil, dann bleibt die normale Uniform.
+function Uniform.sample(name: string): BasePart?
+	local source = game:GetService("ReplicatedStorage"):FindFirstChild("Uniformen", true)
+	for _, item in if source then source:GetDescendants() else {} do
+		if item.Name == name and item:IsA("BasePart") then
+			return item
+		end
+	end
+	return nil
+end
+
+function Uniform.dress(character: Model, team: string, look: any?)
 	local torso = character:FindFirstChild("UpperTorso")
 	if not torso or not torso:IsA("BasePart") then
 		return -- alte R6-Figur: bleibt, wie sie ist
 	end
-	local colors = Uniform.colors(team)
+	local colors = Uniform.colors(team, look)
 	local cloth = colors.Cloth
 	local worn = cloth:Lerp(rgb(196, 190, 174), 0.4)
 	local gear = Instance.new("Model")
@@ -65,6 +100,7 @@ function Uniform.dress(character: Model, team: string)
 		end
 	end
 
+	character:SetAttribute("Look", look)
 	character:SetAttribute("Dressed", true)
 	if Uniform.model(team) then
 		return -- jeder Client zeigt dafuer das Modell (Client/Soldier)

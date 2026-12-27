@@ -8,6 +8,7 @@ from scipy.ndimage import gaussian_filter, map_coordinates, maximum_filter, dist
 from scipy.spatial import cKDTree
 from makehuman import *
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); OUT = ROOT + '/modelle'; os.makedirs(OUT, exist_ok=True)
+import uniformen
 SIZE = 2048; rng = np.random.default_rng(4)
 LIMBS = ['LowerTorso', 'UpperTorso', 'Head', 'LeftUpperArm', 'LeftLowerArm', 'LeftHand', 'RightUpperArm', 'RightLowerArm', 'RightHand',
          'LeftUpperLeg', 'LeftLowerLeg', 'LeftFoot', 'RightUpperLeg', 'RightLowerLeg', 'RightFoot']
@@ -301,14 +302,15 @@ G = src['jacke'].mean(2); striped = src['jacke'][..., 0] > src['jacke'][..., 1] 
 det = np.clip(G / np.maximum(gaussian_filter(G, 14), .02), .55, 1.35); det[gaussian_filter(striped.astype(float), 9) > .12] = 1
 nx, ny = src['n'][..., 0] * 2 - 1, src['n'][..., 1] * 2 - 1; flat = src['n'].sum(2) < .5; nx[flat] = 0; ny[flat] = 0; crease = np.clip(1 + .55 * (ny * .8 - nx * .5), .6, 1.4)
 warp = np.stack([noise(9, 91), noise(9, 92), noise(9, 93)], -1) * .05
-sq = np.array([1, 1.7, 1])  # Tarnflecken sind breiter als hoch
-def blobs(scale, seed):
-    r = np.random.default_rng(seed); vol = r.random((48, 48, 48)); c = ((pos + warp) * sq * scale + 60) % 48; a = map_coordinates(vol, np.moveaxis(c, -1, 0).astype('f4'), order=3, mode='grid-wrap')
-    vol2 = r.random((48, 48, 48)); c = ((pos + warp) * sq * scale * 2.3 + 60) % 48; return a * .72 + .28 * map_coordinates(vol2, np.moveaxis(c, -1, 0).astype('f4'), order=1, mode='grid-wrap')
+SQ = np.array([1, 1.7, 1])  # Tarnflecken sind breiter als hoch
+def blobs(scale, seed, art='flecken'):
+    at, sq_ = uniformen.raster(pos, warp, art); sq = SQ if sq_ is None else sq_
+    r = np.random.default_rng(seed); vol = r.random((48, 48, 48)); c = (at * sq * scale + 60) % 48; a = map_coordinates(vol, np.moveaxis(c, -1, 0).astype('f4'), order=3, mode='grid-wrap')
+    vol2 = r.random((48, 48, 48)); c = (at * sq * scale * 2.3 + 60) % 48; return a * .72 + .28 * map_coordinates(vol2, np.moveaxis(c, -1, 0).astype('f4'), order=1, mode='grid-wrap')
 rgb = lambda *c: np.array(c) / 255
-def camo(pal):
+def camo(pal, art='flecken'):
     c = np.ones(pos.shape) * pal[0]
-    for col, scale, seed, cut in ((pal[1], 7, 11, .56), (pal[2], 9, 12, .61), (pal[3], 12, 13, .655), (pal[4], 17, 14, .7)): k = np.clip((blobs(scale, seed) - cut) * 45, 0, 1)[..., None]; c = c * (1 - k) + col * k
+    for col, scale, seed, cut in ((pal[1], 7, 11, .56), (pal[2], 9, 12, .61), (pal[3], 12, 13, .655), (pal[4], 17, 14, .7)): k = np.clip((blobs(scale, seed, art) - cut) * 45, 0, 1)[..., None]; c = c * (1 - k) + col * k
     return c
 TEAMS = {'Rot': dict(dark=.86, camo=[rgb(178, 157, 124), rgb(148, 122, 90), rgb(120, 112, 80), rgb(201, 184, 152), rgb(92, 70, 50)], gear=rgb(140, 119, 88), scarf=rgb(150, 62, 48), badge=rgb(146, 34, 28)),
          'Blau': dict(dark=.78, camo=[rgb(134, 142, 140), rgb(104, 114, 112), rgb(84, 92, 84), rgb(166, 172, 168), rgb(58, 64, 66)], gear=rgb(92, 98, 92), scarf=rgb(52, 84, 122), badge=rgb(34, 78, 142))}
@@ -322,7 +324,7 @@ fine = rng.random((SIZE, SIZE)); weave = 1 + .07 * (fine - .5) + .035 * np.sin(n
 dirt = np.clip((noise(6, 31, 4) - .47) * 3.2, 0, 1); low_dirt = np.clip((.55 - pos[..., 1]) / .55, 0, 1); shade = np.clip(.34 + .8 * ao ** .75, 0, 1.06)
 edgew = np.clip((noise(38, 41, 2) - .5) * 1.6, 0, 1)
 def texture(team):
-    c = np.ones(pos.shape) * team['gear']; cm = camo(team['camo'])
+    c = np.ones(pos.shape) * team['gear']; cm = camo(team['camo'], team.get('art', 'flecken'))
     cl = M('jacke'); c[cl] = (cm * team['dark'] * (det * crease)[..., None])[cl]
     bands = .5 + .5 * np.cos(pos[..., 1] * 2 * math.pi / .038); molle = np.where(bands > .35, 1.0, .74); ticks = np.where((np.abs(np.sin(pos[..., 0] * math.pi / .038)) < .1) & (bands > .35), .8, 1)
     c[M('weste')] = (np.ones(pos.shape) * team['gear'] * (molle * ticks)[..., None])[M('weste')]
@@ -352,6 +354,11 @@ grip = {}
 for n, s in (('Left', 'L'), ('Right', 'R')):
     wr, i, p5 = g('wrist.' + s), g('finger2-1.' + s), g('finger5-1.' + s); fwd = (i + g('finger4-1.' + s)) / 2 - wr; fwd /= np.linalg.norm(fwd); across = i - p5; across -= fwd * across.dot(fwd); across /= np.linalg.norm(across)
     pal = np.cross(fwd, across); th_ = g('finger1-3.' + s) - wr; pal *= np.sign(pal.dot(S(B.joints(posed)[f'finger3-2.{s}____tail']) - wr)); grip[n] = dict(fwd=fwd, across=across, palm=pal, center=wr + fwd * np.linalg.norm(i - wr) * .92 + pal * .035)
+if '--uniformen' in sys.argv:  # nur die Shop-Muster, die Modelle bleiben wie sie sind
+    uniformen.TMP.mkdir(exist_ok=True); (uniformen.TMP / 'Soldat_normal.jpg').write_bytes(nimg)
+    for look, d in uniformen.LOOKS.items():
+        for team, base in TEAMS.items(): (uniformen.TMP / f'Soldat_{look}_{team}.jpg').write_bytes(save(texture({**base, **d}), 88))
+    sys.exit()
 for team, d in TEAMS.items():
     img = save(texture(d)); Image.open(io.BytesIO(img)).save(f'{OUT}/Soldat{team}.jpg', quality=90) if '--bild' in sys.argv else None
     for name, tri in (('Soldat', F),):

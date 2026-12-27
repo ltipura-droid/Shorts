@@ -15,7 +15,8 @@ Rot gegen Blau: Hol die gegnerische Flagge und bring sie in deine Basis. Der Nam
 | Zielen | rechte Maustaste halten | Zielen antippen |
 | Nachladen | R | Laden |
 | Sprinten | Shift halten | Stick ganz nach vorn |
-| Waffen und Aufsätze | B | Knopf oben links |
+| Hauptmenü | M | Knopf oben links |
+| Waffen und Aufsätze | B | Hauptmenü, Reiter Waffen |
 
 ## Anpassen (in Studio)
 - **Zeiten, HP, Punkte, Sounds:** `ReplicatedStorage > Shared > Config`. Wiedereinstieg: `RespawnTime`.
@@ -23,6 +24,13 @@ Rot gegen Blau: Hol die gegnerische Flagge und bring sie in deine Basis. Der Nam
 - **Grafik an/aus:** `Graphics` in derselben Datei. Licht, Nebel und Leuchten: `Lighting` im Explorer
 - **Texte:** `ReplicatedStorage > Shared > Texts`
 - **Maps:** `ServerStorage > Maps`. Zum Ansehen in den Workspace ziehen, danach zurücklegen.
+
+- **Uniformen, Preise und Münzen:** `ReplicatedStorage > Shared > Catalog` (`Reward`: Münzen je Abschuss, Flagge und Sieg)
+
+### Menü, Shop und Rangliste
+- Münzen gibt es nur durchs Spielen. Sie zählen, wenn beide Teams Spieler haben, beim Testen in Studio immer.
+- **Speichern:** Münzen, Uniformen und Rangliste bleiben nur in einem veröffentlichten Spiel erhalten. Zum Testen in Studio zusätzlich **File > Experience Settings > Security > Enable Studio Access to API Services** einschalten. Sonst zeigt das Menü „Fortschritt wird gerade nicht gespeichert“.
+- **Muster einbauen:** `modelle/Uniformen.glb` genauso importieren wie die Soldaten, das Modell muss `Uniformen` heißen. Ohne die Datei tragen die Soldaten immer die normale Uniform.
 
 ### Neue Map
 Eine Map in `ServerStorage > Maps` kopieren, umbenennen (ohne Komma) und umbauen. Sie braucht je ein Teil namens `RedFlag` und `BlueFlag` sowie SpawnLocations in den Teamfarben. In der Abstimmung erscheint sie von selbst.

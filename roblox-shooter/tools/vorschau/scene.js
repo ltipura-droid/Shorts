@@ -11,7 +11,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 const MAP = { Concrete: 'Beton', Limestone: 'Beton', Plaster: 'Beton', Pavement: 'Beton', Cobblestone: 'Beton', Sandstone: 'Beton', Brick: 'Beton',
   CorrodedMetal: 'Lackmetall', Metal: 'Metall', DiamondPlate: 'Metall', Asphalt: 'Asphalt', Fabric: 'Stoff' };
 
-window.draw = async ({ people = [], kids, gun, waffen, team, tex, pos, look, fov, W, H }) => {
+window.draw = async ({ people = [], kids, room, gun, waffen, team, tex, pos, look, fov, W, H }) => {
   const air = gun || fov ? 0.0038 : 0.0008;
   const scene = new T.Scene(), haze = new T.Color(0.62, 0.63, 0.61);
   const sky = Object.assign(document.createElement('canvas'), { width: 1024, height: 512 }), sx = sky.getContext('2d');
@@ -36,6 +36,14 @@ window.draw = async ({ people = [], kids, gun, waffen, team, tex, pos, look, fov
   sun.position.set(150, 130, -90); sun.castShadow = true; sun.shadow.mapSize.set(8192, 8192); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.08; sun.shadow.radius = 3;
   Object.assign(sun.shadow.camera, { left: -190, right: 190, top: 190, bottom: -190, far: 600 }); scene.add(sun);
 
+  if (room) { // Halle hinter dem Hauptmenue: kaum Tageslicht, Strahler aus Showroom.luau
+    scene.fog = null; scene.background = new T.Color(0x2a2d2e); scene.children.filter(x => x.isHemisphereLight).forEach(x => x.intensity = 0.35); sun.intensity = 0.5; scene.environmentIntensity = 0.28;
+    for (const l of room) {
+      if (!l[10]) { const q = new T.PointLight(new T.Color().setRGB(l[6], l[7], l[8], T.SRGBColorSpace), l[9] * 45, 34, 1.6); q.position.set(l[0], l[1] - 0.4, l[2]); scene.add(q); continue; }
+      const s = new T.SpotLight(new T.Color().setRGB(l[6], l[7], l[8], T.SRGBColorSpace), l[9] * 95, 40, l[10] / 2 * Math.PI / 180, 0.6, 1.7);
+      s.position.set(l[0], l[1], l[2]); s.target.position.set(l[0] + l[3], l[1] + l[4], l[2] + l[5]); s.castShadow = l[9] >= 3.2; s.shadow.mapSize.set(2048, 2048); s.shadow.bias = -0.0005; s.shadow.normalBias = 0.03; scene.add(s, s.target);
+    }
+  }
   const loaded = {};
   for (const [k, url] of Object.entries(tex)) {
     const t = await new T.TextureLoader().loadAsync(url);
@@ -114,7 +122,7 @@ window.draw = async ({ people = [], kids, gun, waffen, team, tex, pos, look, fov
     const g = shape(false, p.shape, p.size); uv(g, ...p.size, 2.2, m);
     const mesh = add(cam, g, material(p.material, p.color, false), m, false); mesh.receiveShadow = false;
   }
-  for (const { parts, x, y, z, yaw, glb, bones } of people) {
+  for (const { parts, x, y, z, yaw, glb, bones, skin } of people) {
     const place = new T.Matrix4().makeRotationY(yaw * Math.PI / 180).setPosition(x, y, z);
     if (glb) { // durchgehendes Modell: Knochenlage kommt aus client/Soldier.luau
       const g = await new GLTFLoader().parseAsync(Uint8Array.from(atob(glb), c => c.charCodeAt(0)).buffer, '');
@@ -125,7 +133,8 @@ window.draw = async ({ people = [], kids, gun, waffen, team, tex, pos, look, fov
         return place.clone().multiply(new T.Matrix4().set(c[3], c[4], c[5], c[0], c[6], c[7], c[8], c[1], c[9], c[10], c[11], c[2], 0, 0, 0, 1)).multiply(turn); });
       mesh.skeleton.bones.forEach((b, i) => { b.matrixWorld.copy(world[i]); b.updateMatrixWorld = b.updateWorldMatrix = () => {}; });
       mesh.bindMode = 'detached'; mesh.bindMatrix.identity(); mesh.bindMatrixInverse.identity(); mesh.frustumCulled = false; mesh.castShadow = mesh.receiveShadow = true;
-      mesh.matrixAutoUpdate = false; mesh.matrix.identity(); mesh.material.map.anisotropy = 8; scene.add(mesh);
+      mesh.matrixAutoUpdate = false; mesh.matrix.identity(); if (skin) { const t = await new T.TextureLoader().loadAsync(skin); t.colorSpace = T.SRGBColorSpace; t.flipY = false; mesh.material.map = t; }
+      mesh.material.map.anisotropy = 8; scene.add(mesh);
     }
     for (const p of parts) {
       const c = p.c, m = place.clone().multiply(new T.Matrix4().set(c[3], c[4], c[5], c[0], c[6], c[7], c[8], c[1], c[9], c[10], c[11], c[2], 0, 0, 0, 1));

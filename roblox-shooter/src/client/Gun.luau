@@ -21,6 +21,7 @@ local Gun = {
 	Stats = nil :: any,
 	Reloading = false,
 	MenuOpen = false,
+	Hidden = false, -- Kamera steht im Hauptmenue, keine Waffe im Bild
 	Weapon = "",
 	Aiming = false,
 	Scoped = false, -- Zielfernrohr fuellt das Bild
@@ -392,7 +393,7 @@ local function update(dt: number)
 		if living then
 			poseViewModel(viewModel, dt)
 		end
-		viewModel.Parent = if living and not Gun.Scoped then camera else nil
+		viewModel.Parent = if living and not Gun.Scoped and not Gun.Hidden then camera else nil
 	end
 end
 
@@ -409,7 +410,8 @@ function Gun.start()
 		local model = GunModel.build(loadout)
 		local red = player.Team ~= nil and player.Team.Name == "Red"
 		local team = if red then "Red" else "Blue"
-		GunModel.addArms(model, Uniform.colors(team).Cloth, loadout.Weapon, team)
+		local look = if player.Character then player.Character:GetAttribute("Look") else nil
+		GunModel.addArms(model, Uniform.colors(team, look).Cloth, loadout.Weapon, team, look)
 		hip, ads = GunModel.view(loadout)
 		slideTravel = (GunRest :: any)[loadout.Weapon].Slide
 		lastShot = -10

@@ -5,6 +5,8 @@ local FlagRules = require("../src/shared/FlagRules")
 local MatchRules = require("../src/shared/MatchRules")
 local ShotRules = require("../src/shared/ShotRules")
 
+local Catalog = require("../src/shared/Catalog")
+
 local passed, failed = 0, 0
 local function test(name, fn)
 	local ok, err = pcall(fn)
@@ -13,6 +15,32 @@ end
 local function eq(a, b) if a ~= b then error(`erwartet {b}, bekam {a}`, 2) end end
 local function v(x, y, z) return { X = x, Y = y, Z = z } end
 
+test("Profil: kaputte Daten werden repariert", function()
+	for _, raw in { false, 5, "x", { Coins = -5, Flags = 0 / 0, Kills = "9", Look = "Tiger", Owned = { Quatsch = true, Wald = 1 } } } do
+		local p = Catalog.sanitize(raw)
+		eq(p.Coins, 0); eq(p.Flags, 0); eq(p.Kills, 0); eq(p.Look, "Standard"); eq(Catalog.ownedText(p), "Standard")
+	end
+	local p = Catalog.sanitize({ Coins = 12.7, Look = "Wald", Owned = { Wald = true } })
+	eq(p.Coins, 12); eq(p.Look, "Wald"); eq(Catalog.ownedText(p), "Standard,Wald")
+	eq(Catalog.owns(nil, "Standard"), true); eq(Catalog.owns(nil, "Wald"), false); eq(Catalog.owns("Standard,Wald", "Wald"), true)
+end)
+test("Shop: kaufen, anziehen, verdienen", function()
+	local p = Catalog.sanitize(nil)
+	Catalog.earn(p, "Kills"); Catalog.earn(p, "Flags"); Catalog.earn(p, "Wins"); eq(p.Coins, 110); eq(p.Kills, 1)
+	eq(Catalog.buy(p, "Wald"), false); eq(p.Coins, 110); eq(Catalog.wear(p, "Wald"), false)
+	p.Coins = 150; eq(Catalog.buy(p, "Wald"), true); eq(p.Coins, 0); eq(p.Look, "Wald")
+	p.Coins = 999; eq(Catalog.buy(p, "Wald"), false); eq(p.Coins, 999); eq(Catalog.wear(p, "Standard"), true)
+	for _, id in { "Quatsch", 5, false, {} } do eq(Catalog.buy(p, id), false); eq(Catalog.wear(p, id), false) end
+	for _, id in Catalog.Order do assert(Catalog.Looks[id], id); eq(#Catalog.Looks[id].Colors, 4) end
+end)
+test("Rangliste mischt Speicher und Anwesende", function()
+	local text = Catalog.encodeBoard({ { Id = 1, Name = "Ana", Value = 9 }, { Id = 2, Name = "Ben_1", Value = 4 } })
+	local list = Catalog.board(text, { { Id = 2, Name = "Ben_1", Value = 12 }, { Id = -1, Name = "Player1", Value = 9 }, { Id = 5, Name = "Null", Value = 0 } })
+	eq(#list, 3); eq(list[1].Name, "Ben_1"); eq(list[1].Value, 12); eq(list[2].Name, "Ana"); eq(list[3].Id, -1)
+	eq(#Catalog.board(nil, {}), 0); eq(#Catalog.board("kaputt|1:x:y|", {}), 0)
+	local many = {}; for i = 1, 30 do table.insert(many, { Id = i, Name = "P" .. i, Value = i }) end
+	eq(#Catalog.board("", many), 10); eq(Catalog.board("", many)[1].Value, 30)
+end)
 test("Vorgaben aus dem Konzept", function()
 	eq(Config.MaxHealth, 100); eq(Config.RespawnTime, 5); eq(Config.SpawnProtection, 3)
 	eq(Config.RoundLength, 480); eq(Config.FlagsToWin, 3); eq(Config.FlagReturnTime, 20)

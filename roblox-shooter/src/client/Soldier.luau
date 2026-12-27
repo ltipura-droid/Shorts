@@ -58,7 +58,7 @@ local function bonesOf(model: Instance): ({ [string]: Bone }, { Bone })
 	return found, all
 end
 
-local function build(character: Model, team: string): Body?
+function Soldier.build(character: Model, team: string): Body?
 	local source = Uniform.model(team)
 	if not source then
 		return nil
@@ -80,11 +80,14 @@ local function build(character: Model, team: string): Body?
 		copy.Parent = model
 	end
 	model.Name = "Soldier"
+	local look = character:GetAttribute("Look")
+	local pattern = if type(look) == "string" then Uniform.sample(`Soldat_{look}_{if team == "Blue" then "Blau" else "Rot"}`) else nil
 	for _, item in model:GetDescendants() do
 		if item:IsA("BasePart") then
 			item.Anchored = true
 			item.CanCollide, item.CanQuery, item.CanTouch = false, false, false
 			item.CastShadow = true
+			Uniform.wear(item, pattern)
 		elseif item:IsA("Humanoid") or item:IsA("AnimationController") then
 			item:Destroy()
 		end
@@ -108,7 +111,7 @@ local function build(character: Model, team: string): Body?
 	return { Model = model, Parts = parts, Joints = joints, Character = character }
 end
 
-local function update(body: Body)
+function Soldier.update(body: Body)
 	for _, part in body.Parts do
 		if not part.Parent then
 			return
@@ -117,7 +120,7 @@ local function update(body: Body)
 	local gun = body.Character:FindFirstChild("Gun")
 	local humanoid = body.Character:FindFirstChildOfClass("Humanoid")
 	local grips = nil
-	if gun and humanoid and humanoid.Health > 0 then
+	if gun and (not humanoid or humanoid.Health > 0) then
 		grips = { Left = gun:FindFirstChild("HoldNear") :: BasePart?, Right = gun:FindFirstChild("HoldRight") :: BasePart? }
 	end
 	local pose = Pose.solve(body.Parts, grips)
@@ -157,13 +160,13 @@ function Soldier.start()
 			-- Das eigene Modell waere in der Ich-Ansicht nur im Weg
 			if not body and other ~= player and character and tried[other] ~= character and character:GetAttribute("Dressed") then
 				tried[other] = character
-				body = build(character, if other.Team then other.Team.Name else "Red") :: any
+				body = Soldier.build(character, if other.Team then other.Team.Name else "Red") :: any
 				bodies[other] = body
 			end
 			if body and body.Parts.LowerTorso.Parent then
 				local far = (body.Parts.LowerTorso.Position - eye).Magnitude > FAR
 				if not far or count % 3 == 0 then
-					update(body)
+					Soldier.update(body)
 				end
 			end
 		end

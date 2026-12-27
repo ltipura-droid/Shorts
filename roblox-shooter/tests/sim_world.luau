@@ -103,8 +103,23 @@ function methods:TakeDamage(n)
 end
 
 local services = {}
-for _, n in { "Players", "ReplicatedStorage", "ServerStorage", "Teams", "Workspace" } do services[n] = new("Service", n) end
-local game = { GetService = function(_, n) return services[n] end }
+for _, n in { "Players", "ReplicatedStorage", "ServerStorage", "Teams", "Workspace", "RunService", "DataStoreService" } do services[n] = new("Service", n) end
+local closers, studio, broken, disk = {}, false, false, {}
+local game = { GetService = function(_, n) return services[n] end, BindToClose = function(_, f) table.insert(closers, f) end }
+services.RunService.p.IsStudio = function() return studio end
+local function copy(v) if realType(v) ~= "table" then return v end; local r = {}; for k, x in v do r[k] = copy(x) end return r end
+local function openStore(_, name)
+	disk[name] = disk[name] or {}; local data = disk[name]
+	local function io() task.wait(0.1); if broken then error("Speicher nicht erreichbar") end end
+	return {
+		GetAsync = function(_, k) io(); return copy(data[k]) end, SetAsync = function(_, k, v) io(); assert(v % 1 == 0); data[k] = v end,
+		UpdateAsync = function(_, k, f) io(); data[k] = copy(f(copy(data[k]))) end,
+		GetSortedAsync = function(_, up, n) io(); assert(up == false and n <= 100); return { GetCurrentPage = function()
+			local r = {}; for k, v in data do table.insert(r, { key = k, value = v }) end; table.sort(r, function(a, b) return a.value > b.value end); return r
+		end } end,
+	}
+end
+services.DataStoreService.p.GetDataStore, services.DataStoreService.p.GetOrderedDataStore = openStore, openStore
 local workspace, Players = services.Workspace, services.Players
 new("Folder", "Map", workspace); new("Folder", "Flags", workspace); new("Folder", "Maps", services.ServerStorage)
 local wall = false
@@ -118,7 +133,7 @@ end
 new("Configuration", "State", services.ReplicatedStorage)
 local shared = new("Folder", "Shared", services.ReplicatedStorage)
 local remotes, sent = new("Folder", "Remotes", services.ReplicatedStorage), {}
-for _, n in { "Shoot", "Reload", "SetLoadout", "Vote", "Hurt", "Equip", "AmmoSync", "ShotFx", "HitMarker", "Feed" } do
+for _, n in { "Play", "Buy", "SetLook", "Shoot", "Reload", "SetLoadout", "Vote", "Hurt", "Equip", "AmmoSync", "ShotFx", "HitMarker", "Feed" } do
 	new("RemoteEvent", n, remotes).p.OnServerEvent = signal()
 end
 function methods:FireClient(who, ...) table.insert(sent, { self.Name, who, ... }) end
@@ -132,10 +147,13 @@ Players.p.GetPlayers = function() local r = {}; for _, c in Players.p.kids do ta
 Players.p.GetPlayerFromCharacter = function(_, m) for _, p in Players:GetPlayers() do if p.Character == m then return p end end return nil end
 Players.p.PlayerAdded, Players.p.PlayerRemoving = signal(), signal()
 
-local loads = {}
-local function join(name)
+local loads, ids = {}, {}
+Players.p.GetNameFromUserIdAsync = function(_, id) for n, i in ids do if i == id then return n end end error("unbekannt") end
+local function join(name, menu)
 	local p = new("Player", name, Players)
 	p.p.DisplayName, p.p.CharacterRemoving, p.p.TeamColor = name, signal(), { Color = name }
+	if not ids[name] then local n = 1; for _ in ids do n += 1 end; ids[name] = n end
+	p.p.UserId = ids[name]
 	loads[p] = 0
 	function p.p.LoadCharacterWithHumanoidDescriptionAsync(_, d)
 		assert(d.ClassName == "HumanoidDescription")
@@ -154,6 +172,7 @@ local function join(name)
 		p.p.Character = c
 	end
 	Players.p.PlayerAdded:Fire(p)
+	if not menu then remotes.Play.OnServerEvent:Fire(p) end
 	return p
 end
 local function leave(p)
@@ -172,7 +191,7 @@ local function typeofSim(v)
 end
 --@MODULES
 local server, cache = new("Folder", "Server"), {}
-for name in SOURCES do new("ModuleScript", name, if name == "Combat" or name == "Flags" or name == "Main" then server else shared) end
+for name in SOURCES do new("ModuleScript", name, if name == "Combat" or name == "Flags" or name == "Profiles" or name == "Main" then server else shared) end
 local function load(inst)
 	local name = inst.Name
 	if cache[name] == nil then
@@ -203,6 +222,7 @@ task.spawn(load, server.Main)
 eq("Import eingesammelt", services.ReplicatedStorage:FindFirstChild("SoldatRot") ~= nil and workspace:FindFirstChild("SoldatRot") == nil, true)
 local imported = services.ReplicatedStorage.SoldatRot; imported.Parent = nil -- zuerst ohne Modell spielen
 eq("ohne Spieler", phase(), "Waiting")
+local idle = join("Ina", true); wait(3); eq("im Menue: keine Runde", phase(), "Waiting"); eq("im Menue: kein Team", idle.Team, nil); eq("Startwerte", idle:GetAttribute("Coins"), 0)
 local a, b, c, d = join("Ana"), join("Ben"), join("Cem"), join("Dea")
 wait(1.1)
 eq("Abstimmung", phase(), "Voting")
@@ -211,6 +231,7 @@ eq("Stimmen", State:GetAttribute("Votes_3"), 1)
 wait(16)
 eq("Runde", phase(), "Playing"); eq("Map", workspace.Map:GetChildren()[1].Name, "Stadt")
 eq("Teams", a.Team ~= b.Team, true); eq("Waffe da", a.Character:FindFirstChild("Gun") ~= nil, true)
+eq("im Menue: kein Einstieg", loads[idle], 0); leave(idle)
 eq("Uniform an", a.Character:FindFirstChild("Gear") ~= nil, true)
 put(a, 0, 3, 0); put(b, 0, 3, -50)
 table.clear(sent); shoot(a, b); eq("Schutz haelt", hpOf(b), 100)
@@ -224,7 +245,7 @@ wait(1); shoot(a, c); eq("eigenes Team", hpOf(c), 100)
 wait(1); shoot(a, b, vec(0 / 0, 0, 0)); eq("NaN", hpOf(b), 80)
 remotes.Shoot.OnServerEvent:Fire(a, 1, nil, "x"); remotes.Shoot.OnServerEvent:Fire(a)
 for i = 1, 4 do wait(1); shoot(a, b) end
-eq("ausgeschaltet", hpOf(b), 0); eq("Statistik", a.leaderstats["Abschüsse"].Value, 1)
+eq("ausgeschaltet", hpOf(b), 0); eq("Statistik", a.leaderstats["Abschüsse"].Value, 1); eq("Muenzen", a:GetAttribute("Coins"), 10); eq("Abschuesse gesamt", a:GetAttribute("Kills"), 1)
 eq("keine Punkte fuer Abschuesse", State:GetAttribute("ScoreRed"), 0)
 local before = loads[b]
 wait(4.5); eq("noch draussen", loads[b], before)
@@ -254,10 +275,14 @@ for i = 1, 3 do
 	put(a, 0, 3, 146); wait(0.3); put(a, 0, 3, -146); wait(0.3)
 	eq("Punkt " .. i, State:GetAttribute("ScoreRed"), i)
 end
+eq("Muenzen fuer Flaggen und Sieg", a:GetAttribute("Coins"), 10 + 150 + 50); eq("Verlierer ohne Sieg", b:GetAttribute("Wins"), 0)
+remotes.Buy.OnServerEvent:Fire(a, "Tiger"); eq("zu teuer", a:GetAttribute("Look"), "Standard")
+remotes.SetLook.OnServerEvent:Fire(a, "Wald"); eq("gehoert nicht", a:GetAttribute("Look"), "Standard"); remotes.Buy.OnServerEvent:Fire(a, nil); remotes.Buy.OnServerEvent:Fire(a, { 1 })
+remotes.Buy.OnServerEvent:Fire(a, "Wald"); eq("gekauft", a:GetAttribute("Look"), "Wald"); eq("bezahlt", a:GetAttribute("Coins"), 60); eq("Besitz", a:GetAttribute("Owned"), "Standard,Wald")
 eq("Ergebnis", phase(), "Result"); eq("Sieger", State:GetAttribute("Winner"), "Red")
 wait(7); eq("kein Einstieg nach Rundenende", loads[b], loadsB)
 wait(2); eq("naechste Abstimmung", phase(), "Voting"); eq("Map weg", #workspace.Map:GetChildren(), 0); eq("Flaggen weg", #workspace.Flags:GetChildren(), 0)
-wait(16); eq("zweite Runde", phase(), "Playing"); eq("Punkte zurueck", State:GetAttribute("ScoreRed"), 0)
+wait(16); eq("zweite Runde", phase(), "Playing"); eq("Punkte zurueck", State:GetAttribute("ScoreRed"), 0); eq("neue Uniform getragen", a.Character:GetAttribute("Look"), "Wald")
 imported.Parent = services.ReplicatedStorage; local late = join("Eli"); wait(1); eq("Nachzuegler spielt mit", loads[late], 1)
 if late.Team.Name ~= "Red" then imported.Parent = nil; new("Model", "SoldatBlau", services.ReplicatedStorage); remotes.SetLoadout.OnServerEvent:Fire(late, "AK|None|None|None") end
 eq("kleinere Waffe am Modell", late.Team.Name == "Blue" or late.Character.Gun.p.scaled == 0.8, true)
@@ -265,5 +290,18 @@ eq("mit Modell keine Einzelteile", late.Team.Name == "Blue" or late.Character:Fi
 wait(480); eq("Zeit um", phase(), "Result"); eq("Unentschieden", State:GetAttribute("Winner"), "Draw")
 for _, p in Players:GetPlayers() do leave(p) end
 wait(60); eq("leer", phase(), "Waiting")
+-- Fortschritt bleibt nach dem Verlassen erhalten, auch in der Rangliste
+eq("Rangliste", string.find(State:GetAttribute("Board_Flags"), "1:3:Ana") ~= nil or string.find(State:GetAttribute("Board_Flags"), "%d+:3:Ana") ~= nil, true)
+a = join("Ana", true); wait(1); eq("Muenzen gespeichert", a:GetAttribute("Coins"), 60); eq("Uniform gespeichert", a:GetAttribute("Look"), "Wald"); eq("gesichert", a:GetAttribute("Unsaved"), false)
+-- Allein gibt es keine Muenzen, ausser in Studio
+remotes.Play.OnServerEvent:Fire(a); wait(1.1); remotes.Vote.OnServerEvent:Fire(a, "Stadt"); wait(17); eq("allein in der Runde", phase(), "Playing")
+local home, goal = if a.Team.Name == "Red" then -146 else 146, if a.Team.Name == "Red" then 146 else -146
+local function score() put(a, 0, 3, goal); wait(0.3); put(a, 0, 3, home); wait(0.3) end
+score(); eq("allein keine Muenzen", a:GetAttribute("Coins"), 60); studio = true; score(); eq("in Studio schon", a:GetAttribute("Coins"), 110)
+-- Server faehrt herunter
+local coins = a:GetAttribute("Coins"); for _, f in closers do task.spawn(f) end; wait(1); eq("beim Beenden gespeichert", disk.Profile_v1["Player_" .. a.UserId].Coins, coins); leave(a); wait(30)
+-- Speicher faellt aus: spielbar, aber nichts wird ueberschrieben
+broken = true; a = join("Ana", true); wait(10); eq("Ausfall gemeldet", a:GetAttribute("Unsaved"), true); eq("Ausfall: leer", a:GetAttribute("Coins"), 0)
+broken = false; remotes.SetLook.OnServerEvent:Fire(a, "Standard"); leave(a); wait(2); eq("alter Stand bleibt", disk.Profile_v1["Player_" .. ids.Ana].Coins, coins)
 print(if failures == 0 and warnings == 0 then "Simulation ok" else `{failures} Fehler, {warnings} Warnungen`)
 if failures > 0 then error("Simulation fehlgeschlagen") end

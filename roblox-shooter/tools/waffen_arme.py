@@ -7,6 +7,7 @@ from makehuman import Base, Proxy, quads, normals, DATA
 from backen import *
 R4 = trimesh.transformations.rotation_matrix
 S = 2048
+import uniformen
 AREA = {'aermel': ((.03, .247, .907, .767), (0, 0, 2048, 1216)), 'hand': (None, (4, 1222, 2040, 822))}
 MH = np.array([[0, 0, 1.], [0, 1, 0], [-1, 0, 0]])  # MakeHuman (links, hoch, vorn) -> Waffe (vorn, hoch, rechts)
 def norm(v): v = np.asarray(v, float); return v / np.linalg.norm(v)
@@ -87,19 +88,21 @@ class Arms:
                 p += c[:, None] * move(X, x.p); tot += c
             p /= tot[:, None]; nr = normals(p, x.t); v = self.sheet.src[i]; out.append((p[v], nr[v], self.sheet.U[i], self.sheet.T[i]))
         o = np.cumsum([0] + [len(a[0]) for a in out]); return dict(p=np.concatenate([a[0] for a in out]), n=np.concatenate([a[1] for a in out]), uv=np.concatenate([a[2] for a in out]), t=np.concatenate([a[3] + k for a, k in zip(out, o)]))
-    def textures(self):
+    def textures(self, looks=False):
         s = self.sheet; src = {}
         for k, f in (('d', 'outfit_male_casualsuit05.jpg'), ('n', 'outfit_male_casualsuit05_normal.jpg')):
             im = Image.open(DATA + 'textures/' + f).convert('RGB'); z = im.size; (u0, v0, u1, v1), (x, y, w, h) = AREA['aermel']; a = np.zeros((S, S, 3)); a[y:y + h, x:x + w] = np.asarray(im.crop((int(u0 * z[0]), int(v0 * z[1]), int(u1 * z[0]), int(v1 * z[1]))).resize((w, h), Image.LANCZOS)) / 255; src[k] = a
         sl, hd = s.on('aermel'), s.on('hand'); G = src['d'].mean(2); det = np.clip(G / np.maximum(gaussian_filter(G, 30), .02), .6, 1.35); nx, ny = src['n'][..., 0] * 2 - 1, src['n'][..., 1] * 2 - 1; bad = src['n'].sum(2) < .5; nx[bad] = 0; ny[bad] = 0; nx[~sl] = 0; ny[~sl] = 0
         warp = np.stack([s.noise(9, 91), s.noise(9, 92), s.noise(9, 93)], -1) * .05; yy, xx = np.mgrid[0:S, 0:S]
-        def blobs(scale, seed):
+        def blobs(scale, seed, art):
+            at, sq = uniformen.raster(s.pos, warp, art); sq = 1 if sq is None else sq
             r = np.random.default_rng(seed); out = 0
-            for a, m, o in ((.72, 1, 3), (.28, 2.3, 1)): vol = r.random((48, 48, 48)); out = out + a * map_coordinates(vol, np.moveaxis(((s.pos + warp) * scale * m + 960) % 48, -1, 0), order=o, mode='grid-wrap')
+            for a, m, o in ((.72, 1, 3), (.28, 2.3, 1)): vol = r.random((48, 48, 48)); out = out + a * map_coordinates(vol, np.moveaxis((at * sq * scale * m + 960) % 48, -1, 0), order=o, mode='grid-wrap')
             return out
-        masks = [np.clip((blobs(sc, sd) - cut) * 60, 0, 1)[..., None] for sc, sd, cut in ((8, 11, .55), (10, 12, .6), (13, 13, .64), (18, 14, .69))]
+        masks = lambda art: [np.clip((blobs(sc, sd, art) - cut) * 60, 0, 1)[..., None] for sc, sd, cut in ((8, 11, .55), (10, 12, .6), (13, 13, .64), (18, 14, .69))]
         weave = 1 + .1 * np.sin((xx + yy) * 1.15) * .6 + .05 * (np.random.default_rng(2).random((S, S)) - .5); big, mid, tiny = s.noise(11, 21, 4), s.noise(55, 22, 3), s.noise(300, 23, 2); fine = np.random.default_rng(5).random((S, S))
         rgb = lambda *c: np.array(c) / 255; pal = {'Rot': [rgb(168, 148, 116), rgb(138, 113, 83), rgb(108, 102, 72), rgb(190, 173, 142), rgb(84, 64, 46)], 'Blau': [rgb(118, 126, 125), rgb(88, 98, 97), rgb(70, 78, 72), rgb(148, 155, 151), rgb(48, 54, 56)]}
+        if looks: pal = {k: v['camo'] for k, v in uniformen.LOOKS.items()}
         # Handschuh: Leder innen, Knoechelschutz aussen, Naehte an den Gelenken
         palm = np.zeros((S, S)); pad = np.zeros((S, S)); seam = np.zeros((S, S)); cuff = np.zeros((S, S)); strap = np.zeros((S, S)); left = s.pos[..., 2] < 0
         for sd in 'RL':
@@ -113,7 +116,7 @@ class Arms:
         glove = glove * (.88 + .24 * tiny)[..., None] * (1 - .28 * dirt)[..., None]
         for team, p in pal.items():
             c = np.ones((S, S, 3)) * p[0]
-            for m, col in zip(masks, p[1:]): c = c * (1 - m) + col * m
+            for m, col in zip(masks(uniformen.LOOKS[team]['art'] if team in uniformen.LOOKS else 'flecken'), p[1:]): c = c * (1 - m) + col * m
             worn = np.clip((crease - 1.06) * 3, 0, .35)[..., None]; c = c * (det * crease * weave)[..., None] * .92; c = c * (1 - worn) + (c * 1.25 + .05) * worn; d = (dirt * .3 + np.clip((mid - .6) * 3, 0, 1) * .2)[..., None]; c = c * (1 - d) + rgb(92, 74, 52) * d; c[hd] = glove[hd]; out[team] = jpg(c * shade[..., None])
         h = gaussian_filter(fine, .8) * 1.6; h[hd] += (gaussian_filter(pad, 1.2) * 5 - gaussian_filter(seam, .8) * 4 + tiny * 1.5)[hd]; n = bumps(h, .8) * 2 - 1; n[..., 0] += nx * 1.1; n[..., 1] += ny * 1.1; mr = np.stack([np.ones((S, S)), np.where(hd, .82 - .3 * pad, .93), np.zeros((S, S))], -1)
         return out, dict(nimg=half(unit(n) * .5 + .5), mr=half(mr))

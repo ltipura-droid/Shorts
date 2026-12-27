@@ -1,6 +1,7 @@
 -- Ablauf: Abstimmung -> Runde -> Ergebnis -> von vorn
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local ServerStorage = game:GetService("ServerStorage")
 local Teams = game:GetService("Teams")
 
@@ -12,7 +13,7 @@ local MatchRules = require(Shared.MatchRules)
 local Uniform = require(Shared.Uniform)
 
 -- Studio legt importierte Modelle in den Workspace. Von dort holt sie sich das Spiel selbst.
-for _, name in { "SoldatRot", "SoldatBlau", "Waffen" } do
+for _, name in { "SoldatRot", "SoldatBlau", "Waffen", "Uniformen" } do
 	local model = workspace:FindFirstChild(name)
 	if model then
 		model.Parent = ReplicatedStorage
@@ -20,6 +21,7 @@ for _, name in { "SoldatRot", "SoldatBlau", "Waffen" } do
 end
 local Combat = require(script.Parent.Combat)
 local Flags = require(script.Parent.Flags)
+local Profiles = require(script.Parent.Profiles)
 
 local score = { Red = 0, Blue = 0 }
 local votes: { [Player]: string } = {}
@@ -56,6 +58,24 @@ local function teamOf(name: string): Team
 	return (Teams :: any)[name]
 end
 
+-- Wer noch im Hauptmenue steht, spielt nicht mit
+local function active(): { Player }
+	local list = {}
+	for _, player in Players:GetPlayers() do
+		if player:GetAttribute("Ready") then
+			table.insert(list, player)
+		end
+	end
+	return list
+end
+
+-- Muenzen und Rangliste zaehlen nur, wenn es Gegner gibt. In Studio immer, damit du allein testen kannst.
+local function earn(player: Player, stat: string)
+	if RunService:IsStudio() or (#teamOf("Red"):GetPlayers() > 0 and #teamOf("Blue"):GetPlayers() > 0) then
+		Profiles.earn(player, stat)
+	end
+end
+
 local spawnPlayer: (Player, number) -> ()
 
 local function onDeath(player: Player, character: Model, id: number)
@@ -74,9 +94,10 @@ function spawnPlayer(player: Player, id: number)
 	if not playing or round ~= id or player.Parent ~= Players then
 		return
 	end
+	local look = player:GetAttribute("Look")
 	local ok, err = pcall(function()
 		local team = if player.Team then player.Team.Name else "Red"
-		player:LoadCharacterWithHumanoidDescriptionAsync(Uniform.description(team))
+		player:LoadCharacterWithHumanoidDescriptionAsync(Uniform.description(team, look))
 	end)
 	local character = player.Character
 	if not ok or not character then
@@ -100,7 +121,7 @@ function spawnPlayer(player: Player, id: number)
 	humanoid.WalkSpeed = Config.WalkSpeed
 	humanoid.NameOcclusion = Enum.NameOcclusion.OccludeAll -- keine Namen durch Waende
 	humanoid.BreakJointsOnDeath = false
-	Uniform.dress(character, if player.Team then player.Team.Name else "Red")
+	Uniform.dress(character, if player.Team then player.Team.Name else "Red", look)
 
 	local outline = Instance.new("Highlight")
 	outline.Name = "TeamOutline"
@@ -129,6 +150,15 @@ local function onPlayer(player: Player)
 	player.CharacterRemoving:Connect(function()
 		Flags.drop(player)
 	end)
+	Profiles.load(player)
+end
+
+-- "Spielen" im Hauptmenue: erst jetzt gibt es ein Team und den Einstieg
+local function onPlay(player: Player)
+	if player:GetAttribute("Ready") then
+		return
+	end
+	player:SetAttribute("Ready", true)
 	player.Team = teamOf(MatchRules.pickTeam(#teamOf("Red"):GetPlayers(), #teamOf("Blue"):GetPlayers()))
 	if playing then
 		spawnPlayer(player, round)
@@ -182,7 +212,9 @@ local function playRound(mapName: string): string
 				value.Value = 0
 			end
 		end
-		task.spawn(spawnPlayer, player, round)
+		if player:GetAttribute("Ready") then
+			task.spawn(spawnPlayer, player, round)
+		end
 	end
 
 	local ends = os.clock() + Config.RoundLength
@@ -199,7 +231,7 @@ local function playRound(mapName: string): string
 		end
 		Flags.step()
 		winner = MatchRules.winner(score.Red, score.Blue, Config.FlagsToWin, os.clock() >= ends)
-		if #Players:GetPlayers() == 0 then
+		if #active() == 0 then
 			winner = winner or "Draw"
 		end
 	until winner
@@ -212,6 +244,11 @@ local function finishRound(winner: string)
 	round += 1
 	State:SetAttribute("Winner", winner)
 	setPhase("Result", Config.ResultTime)
+	for _, player in active() do
+		if player.Team and player.Team.Name == winner then
+			earn(player, "Wins")
+		end
+	end
 	task.wait(Config.ResultTime)
 	Flags.clear()
 	for _, player in Players:GetPlayers() do
@@ -227,6 +264,7 @@ end
 
 Combat.OnKill = function(attacker, victim)
 	addStat(attacker, "Abschüsse")
+	earn(attacker, "Kills")
 	Remotes.Feed:FireAllClients("Killed", attacker.DisplayName, victim.DisplayName)
 end
 
@@ -235,6 +273,7 @@ Flags.OnEvent = function(kind, flagTeam, player)
 		local own = player.Team.Name
 		score[own] += 1
 		addStat(player, "Flaggen")
+		earn(player, "Flags")
 		publishScore()
 		Remotes.Feed:FireAllClients(kind, player.DisplayName, own)
 	else
@@ -253,9 +292,12 @@ Players.PlayerRemoving:Connect(function(player)
 	Flags.drop(player)
 	Combat.left(player)
 	votes[player] = nil
+	Profiles.left(player)
 end)
+Remotes.Play.OnServerEvent:Connect(onPlay)
 
 Combat.start()
+Profiles.start()
 publishScore()
 Players.PlayerAdded:Connect(onPlayer)
 for _, player in Players:GetPlayers() do
@@ -263,11 +305,11 @@ for _, player in Players:GetPlayers() do
 end
 
 while true do
-	if #Players:GetPlayers() < Config.MinPlayers then
+	if #active() < Config.MinPlayers then
 		setPhase("Waiting", 0)
 		repeat
 			task.wait(1)
-		until #Players:GetPlayers() >= Config.MinPlayers
+		until #active() >= Config.MinPlayers
 	end
 	finishRound(playRound(vote()))
 end

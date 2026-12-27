@@ -62,6 +62,11 @@ def shrink(m):
 ROW = dict(M4=0, AK=1, Sniper=2, Shotgun=3, Deagle=4, Extra=5)
 RBX = np.array([[0, 0, 1.], [0, 1, 0], [-1, 0, 0]])  # (vorn, hoch, rechts) -> Roblox (rechts, hoch, hinten)
 def main():
+    if '--uniformen' in sys.argv:  # nur die Aermel der Shop-Uniformen
+        import uniformen; from waffen_arme import Arms
+        out, soft = Arms().textures(True); uniformen.TMP.mkdir(exist_ok=True); shrunk = shrink(dict(soft))
+        for k, b in out.items(): (uniformen.TMP / f'Aermel_{k}.jpg').write_bytes(b)
+        (uniformen.TMP / 'Aermel_normal.jpg').write_bytes(shrunk['nimg']); (uniformen.TMP / 'Aermel_mr.jpg').write_bytes(shrunk['mr']); return
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(4) as pool: arms = pool.submit(arms_job, 0); guns = list(pool.map(job, range(6))); arms, (cloth, soft) = arms.result()
     meshes = []; K = 3.5; vec = lambda p: 'v(%.4f, %.4f, %.4f)' % tuple(RBX @ np.asarray(p) * K); lua = []
