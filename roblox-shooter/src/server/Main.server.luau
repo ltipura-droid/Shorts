@@ -10,6 +10,14 @@ local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local Config = require(Shared.Config)
 local MatchRules = require(Shared.MatchRules)
 local Uniform = require(Shared.Uniform)
+
+-- Studio legt importierte Modelle in den Workspace. Von dort holt sie sich das Spiel selbst.
+for _, name in { "SoldatRot", "SoldatBlau" } do
+	local model = workspace:FindFirstChild(name)
+	if model then
+		model.Parent = ReplicatedStorage
+	end
+end
 local Combat = require(script.Parent.Combat)
 local Flags = require(script.Parent.Flags)
 

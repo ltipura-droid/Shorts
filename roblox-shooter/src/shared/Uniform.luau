@@ -35,6 +35,11 @@ local function rand(n: number): number
 	return x - math.floor(x)
 end
 
+-- Importiertes Menschenmodell (modelle/SoldatRot.glb, SoldatBlau.glb). Ohne Import: nil.
+function Uniform.model(team: string): Instance?
+	return game:GetService("ReplicatedStorage"):FindFirstChild(if team == "Blue" then "SoldatBlau" else "SoldatRot", true)
+end
+
 function Uniform.dress(character: Model, team: string)
 	local torso = character:FindFirstChild("UpperTorso")
 	if not torso or not torso:IsA("BasePart") then
@@ -58,6 +63,11 @@ function Uniform.dress(character: Model, team: string)
 				end
 			end
 		end
+	end
+
+	character:SetAttribute("Dressed", true)
+	if Uniform.model(team) then
+		return -- jeder Client zeigt dafuer das Modell (Client/Soldier)
 	end
 
 	local limb: BasePart = torso

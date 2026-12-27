@@ -8,6 +8,7 @@ local Config = require(Shared.Config)
 local Weapons = require(Shared.Weapons)
 local ShotRules = require(Shared.ShotRules)
 local GunModel = require(Shared.GunModel)
+local Uniform = require(Shared.Uniform)
 
 local Combat = {
 	Active = false, -- nur waehrend einer Runde wird geschossen
@@ -63,7 +64,13 @@ local function attachGun(character: Model, loadout: Weapons.Loadout)
 		return
 	end
 	local gun = GunModel.build(loadout)
-	gun:PivotTo(torso.CFrame * GunModel.Carry)
+	local player = Players:GetPlayerFromCharacter(character)
+	if Uniform.model(if player and player.Team then player.Team.Name else "Red") then
+		gun:ScaleTo(GunModel.CloseScale)
+		gun:PivotTo(torso.CFrame * GunModel.CarryClose)
+	else
+		gun:PivotTo(torso.CFrame * GunModel.Carry)
+	end
 	for _, part in gun:GetChildren() do
 		if part:IsA("BasePart") then
 			local weld = Instance.new("WeldConstraint")

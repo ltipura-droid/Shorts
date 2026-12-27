@@ -24,6 +24,8 @@ end
 
 -- Hoehe der Visierlinie ueber der Waffenmitte. Beim Zielen liegt sie genau in der Bildmitte.
 -- Lage der Waffe vor der Brust, von aussen gesehen
+GunModel.CarryClose = CFrame.new(0.3, 0.42, -0.95) * rad(2, 4, 0) -- am Menschenmodell: Schaft an der Schulter
+GunModel.CloseScale = 0.8
 GunModel.Carry = CFrame.new(0.25, 0.15, -1.3) * rad(0, 5, 0)
 
 function GunModel.sightHeight(loadout: any): number

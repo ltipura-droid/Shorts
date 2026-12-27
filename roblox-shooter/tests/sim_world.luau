@@ -96,7 +96,8 @@ function methods:Clone()
 end
 function methods:SetAttribute(k, v) assert(string.match(k, "^[%w_]+$"), "ungueltiger Attributname " .. k); self.p.attr[k] = v end
 function methods:GetAttribute(k) return self.p.attr[k] end
-function methods:PivotTo(cf) self.PrimaryPart.CFrame = cf end
+function methods:PivotTo(cf) if self.PrimaryPart then self.PrimaryPart.CFrame = cf end end
+function methods:ScaleTo(k) assert(self.ClassName == "Model" and k > 0); self.p.scaled = k end
 function methods:TakeDamage(n)
 	if not self.Parent:FindFirstChildOfClass("ForceField") then self.Health = self.Health - n end
 end
@@ -128,6 +129,7 @@ for i, n in { "Red", "Blue" } do
 	t.p.GetPlayers = function() local r = {}; for _, p in Players:GetPlayers() do if p.Team == t then table.insert(r, p) end end return r end
 end
 Players.p.GetPlayers = function() local r = {}; for _, c in Players.p.kids do table.insert(r, c) end return r end
+Players.p.GetPlayerFromCharacter = function(_, m) for _, p in Players:GetPlayers() do if p.Character == m then return p end end return nil end
 Players.p.PlayerAdded, Players.p.PlayerRemoving = signal(), signal()
 
 local loads = {}
@@ -196,7 +198,10 @@ end
 
 services.ServerStorage.Maps.Stadt:Clone().Parent = services.ServerStorage.Maps
 services.ServerStorage.Maps:GetChildren()[4].Name = "Öde Wüste"
+new("Model", "SoldatRot", workspace)
 task.spawn(load, server.Main)
+eq("Import eingesammelt", services.ReplicatedStorage:FindFirstChild("SoldatRot") ~= nil and workspace:FindFirstChild("SoldatRot") == nil, true)
+local imported = services.ReplicatedStorage.SoldatRot; imported.Parent = nil -- zuerst ohne Modell spielen
 eq("ohne Spieler", phase(), "Waiting")
 local a, b, c, d = join("Ana"), join("Ben"), join("Cem"), join("Dea")
 wait(1.1)
@@ -253,7 +258,10 @@ eq("Ergebnis", phase(), "Result"); eq("Sieger", State:GetAttribute("Winner"), "R
 wait(7); eq("kein Einstieg nach Rundenende", loads[b], loadsB)
 wait(2); eq("naechste Abstimmung", phase(), "Voting"); eq("Map weg", #workspace.Map:GetChildren(), 0); eq("Flaggen weg", #workspace.Flags:GetChildren(), 0)
 wait(16); eq("zweite Runde", phase(), "Playing"); eq("Punkte zurueck", State:GetAttribute("ScoreRed"), 0)
-local late = join("Eli"); wait(1); eq("Nachzuegler spielt mit", loads[late], 1)
+imported.Parent = services.ReplicatedStorage; local late = join("Eli"); wait(1); eq("Nachzuegler spielt mit", loads[late], 1)
+if late.Team.Name ~= "Red" then imported.Parent = nil; new("Model", "SoldatBlau", services.ReplicatedStorage); remotes.SetLoadout.OnServerEvent:Fire(late, "Rifle|None|None|None") end
+eq("kleinere Waffe am Modell", late.Team.Name == "Blue" or late.Character.Gun.p.scaled == 0.8, true)
+eq("mit Modell keine Einzelteile", late.Team.Name == "Blue" or late.Character:FindFirstChild("Gear") == nil, true)
 wait(480); eq("Zeit um", phase(), "Result"); eq("Unentschieden", State:GetAttribute("Winner"), "Draw")
 for _, p in Players:GetPlayers() do leave(p) end
 wait(60); eq("leer", phase(), "Waiting")

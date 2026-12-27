@@ -27,6 +27,15 @@ Rot gegen Blau: Hol die gegnerische Flagge und bring sie in deine Basis. Der Nam
 ### Neue Map
 Eine Map in `ServerStorage > Maps` kopieren, umbenennen (ohne Komma) und umbauen. Sie braucht je ein Teil namens `RedFlag` und `BlueFlag` sowie SpawnLocations in den Teamfarben. In der Abstimmung erscheint sie von selbst.
 
+## Echte Soldaten einbauen (am PC, einmalig)
+Ohne diesen Schritt laufen die einfachen Figuren aus Einzelteilen herum. Mit ihm sind andere Spieler ein durchgehendes Menschenmodell.
+1. In Studio **Import 3D** öffnen (Menü „Datei“ oder Reiter „Avatar“) und `modelle/SoldatRot.glb` wählen.
+2. Einstellungen so lassen und **Import** drücken. Danach dasselbe mit `modelle/SoldatBlau.glb`.
+3. Beide Modelle müssen genau `SoldatRot` und `SoldatBlau` heißen. Sie dürfen im Workspace liegen bleiben, das Spiel holt sie sich beim Start.
+4. Zum Ansehen im Reiter **Test** einen lokalen Server mit 2 Spielern starten. Sich selbst sieht man nicht.
+
+Körper, Haut, Jacke, Hose und Schuhe stammen aus MakeHuman (CC0: frei nutzbar, auch kommerziell). Helm, Weste, Taschen und Tarnmuster sind eigene Arbeit.
+
 ## Eigene Texturen einbauen (am PC)
 Ohne diesen Schritt nutzt das Spiel Robloxs eingebaute Materialien. Die Vorschaubilder zeigen schon die eigenen Texturen.
 
@@ -66,5 +75,6 @@ luau tests/run.luau                              # Regeln testen
 python3 tests/test_maps.py                       # Maps testen
 python3 tests/sim.py luau                        # Server über ganze Runden simulieren
 python3 tests/client_sim.py luau                 # Spieler-Seite ausführen, PC und Handy
+MH_DATA=<ara3d-data>/package/assets python3 tools/build_soldat.py  # Soldaten neu bauen (numpy, scipy, trimesh, embreex, xatlas; Daten: npm pack ara3d-data)
 python3 tools/build_textures.py                  # Texturen neu erzeugen (numpy, pillow)
 ```

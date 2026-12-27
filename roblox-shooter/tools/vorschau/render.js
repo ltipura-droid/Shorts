@@ -1,7 +1,7 @@
 // node render.js <Waffenliste oder -> <Zielordner>   (vorher: npm i three@0.170 esbuild)
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const root = path.join(__dirname, '../..'), [, , guns, out] = process.argv;
-const [R, B] = ['SoldatRot', 'SoldatBlau'];
+const [R, B] = ['MenschSoldatRot', 'MenschSoldatBlau'];
 const VIEWS = [
   ['Depot-Spieler', 'Depot', [22, 5.2, -104], [2, 5.2, -40], 'Rifle', [[B, 16, -84, 200], [R, 10, -98, -10]]],
   ['Depot-Container', 'Depot', [62, 5.2, -72], [70, 6, -40], 'Shotgun', [[B, 70, -58, 165]]],
@@ -16,6 +16,7 @@ const VIEWS = [
   ['Gegner-Visier', 'Depot', [22, 5.2, -104], [25.2, 4.5, -87], 'ZIEL-SMG', [[B, 25.2, -87, 11]], 33],
   ['Gegner-Scharfschuetze', 'Depot', [22, 5.2, -104], [31, 4.4, -55], null, [[B, 31, -55, 10.4]], 25, 'fernrohr'],
   ['Mensch-vorn', 'Depot', [23.6, 5, -96.5], [24.3, 3.1, -88], null, [[B, 23, -90, 6], [R, 26, -90, -14]], 45],
+  ['Mensch-ruecken', 'Depot', [23.6, 5, -96.5], [24.3, 3.1, -88], null, [[B, 23, -90, 140], [R, 26, -90, 200]], 45],
   ['Mensch-nah', 'Depot', [23.4, 5.3, -92.6], [23, 4.75, -90], null, [[B, 23, -90, 30]], 45],
   ['Arme-links', 'Depot', [21, 5.45, -103], [22.4, 4.75, -106.4], null, [['Rifle|None|None|None', 22, -104, 0, 5.5]]],
   ['Arme-rechts', 'Depot', [24.6, 6, -104.2], [22.5, 4.7, -105.4], null, [['Rifle|None|None|None', 22, -104, 0, 5.5]]]];
@@ -23,13 +24,16 @@ const VIEWS = [
   const tex = {};
   for (const f of fs.readdirSync(root + '/texturen')) if (f.endsWith('.png')) tex[f.slice(0, -4)] = 'data:image/png;base64,' + fs.readFileSync(`${root}/texturen/${f}`, 'base64');
   const parts = guns === '-' ? [] : fs.readFileSync(guns, 'utf8').split('\n').filter(l => l.startsWith('TEIL')).map(l => { const a = l.split(' '), n = a.slice(4).map(Number); return { id: a[1], shape: a[2], material: a[3], color: n.slice(0, 3), size: n.slice(3, 6), c: n.slice(6, 18) }; });
+  const bones = {}, glb = {};
+  if (guns !== '-') for (const l of fs.readFileSync(guns, 'utf8').split('\n').filter(l => l.startsWith('KNOCHEN'))) { const a = l.split(' '); (bones['Mensch' + a[1]] ??= {})[a[2]] = a.slice(3).map(Number); }
+  for (const id of Object.keys(bones)) glb[id] = fs.readFileSync(`${root}/modelle/${id.slice(6)}.glb`, 'base64');
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   await Promise.all(VIEWS.filter(v => !process.env.NUR || v[0].includes(process.env.NUR)).map(async ([name, map, pos, look, gun, men, fov, hud]) => {
     const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
     page.on('pageerror', e => console.log('FEHLER', e.message)); page.setDefaultTimeout(400000);
     await page.setContent('<body style="margin:0;overflow:hidden"></body>'); await page.addScriptTag({ path: process.env.BUNDLE });
     const kids = JSON.parse(fs.readFileSync(`${root}/maps/${map}.model.json`)).children;
-    await page.evaluate(a => window.draw(a), { kids, tex, pos, look, fov, W: 1600, H: 900, people: men.map(([id, x, z, yaw, y = 0]) => ({ x, y, z, yaw, parts: parts.filter(p => p.id === id) })), gun: gun && parts.filter(p => p.id.startsWith(gun)) });
+    await page.evaluate(a => window.draw(a), { kids, tex, pos, look, fov, W: 1600, H: 900, people: men.map(([id, x, z, yaw, y = 0]) => ({ x, y: glb[id] ? y + 1.5 : y, z, yaw, glb: glb[id], bones: bones[id], parts: parts.filter(p => p.id === id) })), gun: gun && parts.filter(p => p.id.startsWith(gun)) });
     if (hud) await page.evaluate(kind => { // Nachbau aus Hud.luau
       const box = (x, y, w, h, c) => { const d = document.createElement('div'); d.style = `position:fixed;left:${800 + x}px;top:${450 + y}px;width:${w}px;height:${h}px;background:${c}`; document.body.append(d); return d; };
       if (kind === 'kreuz') for (const [x, y, w, h] of [[-22, -1, 9, 2], [13, -1, 9, 2], [-1, -22, 2, 9], [-1, 13, 2, 9]]) box(x, y, w, h, 'rgba(255,255,255,.85)');
