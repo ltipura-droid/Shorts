@@ -3,7 +3,7 @@ ep=sys.argv[1];exec(open(ep+'/lines.py').read());P='../work/sherpa-onnx-whisper-
 r=s.OfflineRecognizer.from_whisper(encoder=P+'encoder.int8.onnx',decoder=P+'decoder.int8.onnx',tokens=P+'tokens.txt',language='en',num_threads=4)
 def n(x):
     x=x.lower()
-    for a,b in(('nine hundred','900'),('five','5'),('three','3'),('zero','0'),('one','1')):x=x.replace(a,b)
+    for a,b in(('nine hundred','900'),('two','2'),('five','5'),('three','3'),('zero','0'),('one','1')):x=x.replace(a,b)
     return re.sub('[^a-z0-9]','',x)
 def asr(a,sr):z=r.create_stream();z.accept_waveform(sr,np.r_[a,np.zeros(sr//2,'f4')]);r.decode_stream(z);return z.result.text
 sc=lambda l,a,sr:(lambda q:(round(difflib.SequenceMatcher(None,n(l[2] or l[1]),n(q)).ratio(),2),q))(asr(a,sr))
