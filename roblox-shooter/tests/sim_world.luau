@@ -25,16 +25,18 @@ end
 local os = { clock = function() return now end }
 
 local V = {}
-V.__index = function(v, k) if k == "Magnitude" then return math.sqrt(v.X ^ 2 + v.Y ^ 2 + v.Z ^ 2) end return nil end
+V.__index = function(v, k) if k == "Magnitude" then return math.sqrt(v.X ^ 2 + v.Y ^ 2 + v.Z ^ 2) end return rawget(V, k) end
 local function vec(x, y, z) return setmetatable({ X = x or 0, Y = y or 0, Z = z or 0 }, V) end
 V.__add = function(a, b) return vec(a.X + b.X, a.Y + b.Y, a.Z + b.Z) end
 V.__sub = function(a, b) return vec(a.X - b.X, a.Y - b.Y, a.Z - b.Z) end
+function V.Lerp(a, b, t) return vec(a.X + (b.X - a.X) * t, a.Y + (b.Y - a.Y) * t, a.Z + (b.Z - a.Z) * t) end
 local Vector3 = { new = vec, zero = vec() }
 local C = {}
 C.__index = C
 C.__mul = function(a, b) return setmetatable({ Position = a.Position + b.Position }, C) end
 local CFrame = { new = function(x, y, z) return setmetatable({ Position = if type(x) == "table" then x else vec(x, y, z) }, C) end }
 CFrame.Angles = function() return CFrame.new(0, 0, 0) end
+CFrame.lookAt = function(from) return CFrame.new(from) end
 CFrame.identity = CFrame.new(0, 0, 0)
 local anyval = setmetatable({}, { __index = function() return function(...) return { Lerp = function(c) return c end } end end })
 local Enum = setmetatable({}, { __index = function(_, a) return setmetatable({}, { __index = function(_, b) return a .. "." .. b end }) end })
@@ -140,7 +142,10 @@ local function join(name)
 		if p.Character then p.p.CharacterRemoving:Fire(p.Character); p.Character:Destroy() end
 		loads[p] += 1
 		local c = new("Model", name, workspace)
-		for _, n in { "HumanoidRootPart", "UpperTorso", "Head" } do new("Part", n, c) end
+		for _, n in { "HumanoidRootPart", "UpperTorso", "Head", "LowerTorso" } do new("Part", n, c) end
+		for _, side in { "Left", "Right" } do
+			for _, n in { "UpperArm", "LowerArm", "Hand", "UpperLeg", "LowerLeg", "Foot" } do new("Part", side .. n, c) end
+		end
 		local z = if p.Team.Name == "Red" then -500 else 500
 		for _, part in c:GetChildren() do part.CFrame = CFrame.new(0, 3, z) end
 		local h = new("Humanoid", "Humanoid", c); h.p.Health = 100; h.p.Died = signal()

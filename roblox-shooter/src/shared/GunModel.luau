@@ -27,7 +27,7 @@ end
 GunModel.Carry = CFrame.new(0.25, 0.15, -1.3) * rad(0, 5, 0)
 
 function GunModel.sightHeight(loadout: any): number
-	return if loadout.Sight == "Scope" or loadout.Weapon == "Sniper" then 0.47 else 0.37
+	return if loadout.Weapon == "Sniper" then 0.47 elseif loadout.Sight == "Scope" then 0.54 else 0.46
 end
 
 local function make(model: Model, name: string, size: Vector3, frame: CFrame, color: Color3, material: Enum.Material?, shape: Enum.PartType?): Part
@@ -203,19 +203,22 @@ function GunModel.build(loadout: any): Model
 		make(model, "Turret", v(0.12, 0.11, 0.11), CFrame.new(0, sight + 0.12, 0) * rad(0, 0, 90), BLACK, metal, Enum.PartType.Cylinder)
 		make(model, "Turret", v(0.12, 0.11, 0.11), CFrame.new(0.12, sight, 0), BLACK, metal, Enum.PartType.Cylinder)
 	elseif loadout.Sight == "Scope" then -- offenes Reflexvisier
-		part("Mount", v(0.14, 0.12, 0.34), v(0, 0.26, 0.05), BLACK, metal)
+		part("Mount", v(0.12, 0.05, 0.3), v(0, 0.23, 0.05), BLACK, metal)
+		part("Mount", v(0.026, 0.16, 0.12), v(0, 0.32, 0.02), BLACK, metal)
+		part("Mount", v(0.17, 0.03, 0.14), v(0, sight - 0.125, -0.02), BLACK, metal)
 		for _, side in { -1, 1 } do
-			part("Frame", v(0.022, 0.22, 0.16), v(side * 0.11, sight - 0.01, -0.02), BLACK, metal)
-			part("Frame", v(0.022, 0.06, 0.16), v(side * 0.095, sight + 0.11, -0.02), BLACK, metal, rad(0, 0, side * 45))
+			part("Frame", v(0.011, 0.22, 0.05), v(side * 0.105, sight - 0.01, -0.02), BLACK, metal)
+			part("Frame", v(0.011, 0.045, 0.05), v(side * 0.092, sight + 0.108, -0.02), BLACK, metal, rad(0, 0, side * 45))
 		end
-		part("Frame", v(0.17, 0.022, 0.16), v(0, sight + 0.125, -0.02), BLACK, metal)
+		part("Frame", v(0.165, 0.011, 0.05), v(0, sight + 0.12, -0.02), BLACK, metal)
 		part("Dot", v(0.01, 0.01, 0.005), v(0, sight, -0.08), Color3.fromRGB(255, 50, 40), Enum.Material.Neon)
 	else -- Kimme und Korn
 		for _, side in { -1, 1 } do
-			part("Rear", v(0.018, 0.15, 0.05), v(side * 0.05, 0.29, 0.45), BLACK, metal)
-			part("FrontWing", v(0.015, sight - 0.17, 0.05), v(side * 0.045, 0.19 + (sight - 0.17) / 2, foreZ - spec.Fore / 2 + 0.08), BLACK, metal)
+			part("Rear", v(0.009, 0.07, 0.03), v(side * 0.042, sight - 0.035, 0.45), BLACK, metal)
+			part("FrontWing", v(0.01, sight - 0.17, 0.03), v(side * 0.05, 0.175 + (sight - 0.17) / 2, foreZ - spec.Fore / 2 + 0.08), BLACK, metal)
 		end
-		part("RearBase", v(0.12, 0.05, 0.08), v(0, 0.22, 0.45), BLACK, metal)
+		part("RearBase", v(0.095, 0.02, 0.05), v(0, sight - 0.075, 0.45), BLACK, metal)
+		part("RearBase", v(0.02, sight - 0.28, 0.05), v(0, 0.2 + (sight - 0.28) / 2, 0.45), BLACK, metal)
 		part("FrontPost", v(0.014, sight - 0.17, 0.02), v(0, 0.17 + (sight - 0.17) / 2, foreZ - spec.Fore / 2 + 0.08), BLACK, metal)
 	end
 

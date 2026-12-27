@@ -241,7 +241,8 @@ local BODY = {
 local function spawnCharacter(p, at)
 	local m = new("Model", p.Name, workspace)
 	for n, d in BODY do
-		local part = new("Part", n, m); part.Size = v3(d[4], d[5], d[6]); part.CFrame = CFrame.new(at + v3(d[1], d[2] - 1.5, d[3]))
+		local part = new("Part", n, m); part.Size = if n == "Head" then v3(1.14, 1.14, 1.14) else v3(d[4] * 0.7, d[5] * 1.05, d[6] * 0.8)
+		part.CFrame = CFrame.new(at + v3(d[1] * 0.7, d[2] * 1.05 - 1.5, d[3])) -- Massstab aus Uniform.description
 	end
 	for _, j in { { "UpperTorso", "Head" }, { "LowerTorso", "UpperTorso" }, { "HumanoidRootPart", "LowerTorso" } } do
 		local motor = new("Motor6D", j[2], m[j[2]]); motor.Part0 = m[j[1]]; motor.Part1 = m[j[2]]
@@ -317,28 +318,22 @@ if MODE == "waffen" then -- gibt die Waffen im Kameraraum aus, fuer tools/vorsch
 		press("MouseButton2", nil, false); frames(0.6)
 	end
 	local function soldier(p, team, id)
-		local c = spawnCharacter(p, v3(0, 4.5, 0))
+		local c = spawnCharacter(p, v3(0, 4.65, 0))
 		local gun = GunModel.build(Weapons.Default)
 		local carry = c.UpperTorso.CFrame * GunModel.Carry
 		for _, o in gun:GetChildren() do o.CFrame = carry * o.CFrame end
 		-- Naeherung an das, was IKControl in Roblox macht: Arme beugen sich zur Waffe
-		for side, x in { Left = -1.5, Right = 1.5 } do
-			local shoulder = c.UpperTorso.CFrame * v3(x * 0.85, 0.55, 0)
+		for side, x in { Left = -1.05, Right = 1.05 } do
+			local shoulder = c.UpperTorso.CFrame * v3(x, 0.5, 0)
 			local hand = gun[if side == "Left" then "HoldNear" else "HoldRight"].Position
-			local elbow = shoulder:Lerp(hand, 0.5) + v3(x * 0.25, -0.65, 0.1)
+			local elbow = shoulder:Lerp(hand, 0.5) + v3(x * 0.3, -0.6, 0.15)
 			for part, ends in { UpperArm = { shoulder, elbow }, LowerArm = { elbow, hand } } do
 				c[side .. part].CFrame = CFrame.lookAt(ends[1]:Lerp(ends[2], 0.5), ends[1]) * CFrame.Angles(-math.pi / 2, 0, 0)
-				c[side .. part].Size = v3(0.85, (ends[1] - ends[2]).Magnitude + 0.2, 0.85)
+				c[side .. part].Size = v3(0.7, (ends[1] - ends[2]).Magnitude, 0.8)
 			end
-			c[side .. "Hand"].CFrame = CFrame.new(hand); c[side .. "Hand"].Size = v3(0.55, 0.45, 0.55)
+			c[side .. "Hand"].CFrame = CFrame.new(hand)
 		end
 		load(Shared.Uniform).dress(c, team)
-		local colors = load(Shared.Uniform).description(team)
-		c.Head.Color = colors.HeadColor; c.UpperTorso.Color = colors.TorsoColor; c.LowerTorso.Color = colors.TorsoColor
-		for _, s in { "Left", "Right" } do
-			for _, l in { "UpperArm", "LowerArm", "Hand" } do c[s .. l].Color = colors.LeftArmColor end
-			for _, l in { "UpperLeg", "LowerLeg", "Foot" } do c[s .. l].Color = colors.LeftLegColor end
-		end
 		gun.Parent = c
 		for _, o in c:GetDescendants() do
 			if o:IsA("BasePart") and o.Name ~= "HumanoidRootPart" and o.Transparency < 1 then
@@ -473,7 +468,8 @@ fire("Hurt", v3(50, 5, 0)); frames(0.05)
 local turned = false; for _, o in gui("Hud"):GetDescendants() do if o.ClassName == "Frame" and o.Visible and math.abs((o.Rotation or 0) - 90) < 0.5 then turned = true end end
 eq("Trefferbogen", turned, true); frames(1.5)
 -- Uniform und Umfallen
-load(Shared.Uniform).dress(foeChar, "Blue"); assert(#foeChar.Gear:GetChildren() > 35, "Uniform unvollstaendig")
+load(Shared.Uniform).dress(foeChar, "Blue"); assert(#foeChar.Gear:GetChildren() > 120, "Uniform unvollstaendig"); eq("eckiger Koerper versteckt", foeChar.Head.Transparency, 1)
+for _, o in foeChar.Gear:GetChildren() do assert(not o.CanQuery and not o.CanCollide, "Ausruestung veraendert die Trefferflaeche") end
 eq("Beschreibung", load(Shared.Uniform).description("Red").ClassName, "HumanoidDescription")
 -- Schaden zeigt roten Rand
 local function edge() local lowest = 1; for _, f in gui("Damage"):GetChildren() do lowest = math.min(lowest, f.BackgroundTransparency) end return lowest end

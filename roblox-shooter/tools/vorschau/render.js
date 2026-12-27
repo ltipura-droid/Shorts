@@ -15,6 +15,8 @@ const VIEWS = [
   ['Gegner-Zielen', 'Depot', [22, 5.2, -104], [24.3, 4.6, -92], 'ZIEL-Rifle', [[B, 24.3, -92, 11]], 50],
   ['Gegner-Visier', 'Depot', [22, 5.2, -104], [25.2, 4.5, -87], 'ZIEL-SMG', [[B, 25.2, -87, 11]], 33],
   ['Gegner-Scharfschuetze', 'Depot', [22, 5.2, -104], [31, 4.4, -55], null, [[B, 31, -55, 10.4]], 25, 'fernrohr'],
+  ['Mensch-vorn', 'Depot', [23.6, 5, -96.5], [24.3, 3.1, -88], null, [[B, 23, -90, 6], [R, 26, -90, -14]], 45],
+  ['Mensch-nah', 'Depot', [23.4, 5.3, -92.6], [23, 4.75, -90], null, [[B, 23, -90, 30]], 45],
   ['Arme-links', 'Depot', [21, 5.45, -103], [22.4, 4.75, -106.4], null, [['Rifle|None|None|None', 22, -104, 0, 5.5]]],
   ['Arme-rechts', 'Depot', [24.6, 6, -104.2], [22.5, 4.7, -105.4], null, [['Rifle|None|None|None', 22, -104, 0, 5.5]]]];
 (async () => {

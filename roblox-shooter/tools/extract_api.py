@@ -8,7 +8,7 @@ classes = {m[1]: (m[2], m[3]) for m in re.finditer(r"^declare extern type (\w+) 
 classes |= {m[1]: (None, m[2]) for m in re.finditer(r"^declare extern type (\w+) with\n(.*?)^end", text, re.M | re.S)}
 want = set(re.findall(r'Instance\.new\("(\w+)"', code)) | set(re.findall(r'Ui\.make\("(\w+)"', code)) | set(re.findall(r'GetService\("(\w+)"', code))
 want |= {"Workspace", "Camera", "Player", "Humanoid", "Model", "Folder", "Configuration", "RemoteEvent", "PlayerGui", "Team", "WedgePart",
-         "SpawnLocation", "TrussPart", "ModuleScript", "LocalScript", "RaycastParams", "InputObject", "Motor6D"}
+         "SpawnLocation", "TrussPart", "ModuleScript", "LocalScript", "RaycastParams", "InputObject", "Motor6D", "Decal"}
 out, todo = {}, list(want)
 while todo:
     c = todo.pop()

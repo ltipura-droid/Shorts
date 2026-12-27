@@ -50,7 +50,7 @@ Alternative: Die IDs der hochgeladenen Bilder in `texturen/ids.json` eintragen, 
 ## Grafik
 - **Effekte:** Realistic-Licht mit Umgebungsverdeckung, weiche Schatten, Dunst, Bodennebel, Bloom, Kontaktschatten, Pfützen mit gespiegelter Map (ohne Spieler), Lichtkante in Teamfarbe.
 - **Waffen:** Rückstoß, Laufwackeln, Nachladen mit Magazinbewegung, Mündungsfeuer, Hülsen, Einschläge, Zielfernrohr.
-- **Figuren:** Alle tragen dieselbe Uniform mit Helm und Weste, das Team erkennt man an der Armbinde (`Uniform`). Beim Tod sackt die Figur zusammen.
+- **Figuren:** Alle haben denselben menschlichen Körper mit Helm und Weste; Farben für Haut, Kleidung und Ausrüstung stehen oben im Skript, das Team erkennt man an der Armbinde (`Uniform`). Beim Tod sackt die Figur zusammen.
 - **Klang:** Es sind nur Sounds, die Roblox mitbringt. Bessere Schüsse: IDs aus der Toolbox in `Config > Sounds` eintragen.
 - **Falls es ruckelt:** `Graphics` in der Config einzeln abschalten.
 
