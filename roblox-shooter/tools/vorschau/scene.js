@@ -102,8 +102,8 @@ window.draw = async ({ people = [], kids, gun, tex, pos, look, W, H }) => {
     const g = shape(false, p.shape, p.size); uv(g, ...p.size, 2.2, m);
     const mesh = add(cam, g, material(p.material, p.color, false), m, false); mesh.receiveShadow = false;
   }
-  for (const { parts, x, z, yaw } of people) {
-    const place = new T.Matrix4().makeRotationY(yaw * Math.PI / 180).setPosition(x, 0, z);
+  for (const { parts, x, y, z, yaw } of people) {
+    const place = new T.Matrix4().makeRotationY(yaw * Math.PI / 180).setPosition(x, y, z);
     for (const p of parts) {
       const c = p.c, m = place.clone().multiply(new T.Matrix4().set(c[3], c[4], c[5], c[0], c[6], c[7], c[8], c[1], c[9], c[10], c[11], c[2], 0, 0, 0, 1));
       const g = shape(false, p.shape, p.size); uv(g, ...p.size, 3, m); add(scene, g, material(p.material, p.color, false), m, true);

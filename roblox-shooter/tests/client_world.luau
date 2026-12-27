@@ -217,6 +217,10 @@ function methods:GetPlayers() return self:GetChildren() end
 function methods:GetPlayerFromCharacter(m) for _, p in Players:GetChildren() do if p.Character == m then return p end end return nil end
 function methods:AddItem(o, s) num(s); task.delay(s, function() if not o.p.dead then o:Destroy() end end) end
 local rayHit = nil
+function methods:BulkMoveTo(parts, frames, mode)
+	assert(self.ClassName == "Workspace" and #parts == #frames and mode)
+	for i, p in parts do p.CFrame = frames[i] end
+end
 function methods:Raycast(from, offset, params)
 	assert(getmetatable(from) == V3 and getmetatable(offset) == V3 and params)
 	return rayHit
@@ -416,6 +420,13 @@ for _, id in Weapons.Order do
 			local name = if s == "Scope" then "Dot" else "FrontPost"
 			local part = model:FindFirstChild(name)
 			local at = camera.CFrame:ToObjectSpace(part.CFrame).Position
+			-- Arme und Haende duerfen beim Zielen nicht in die Visierlinie ragen
+			for _, o in camera.Gun:GetChildren() do
+				if o.Name == "LeftHand" or o.Name == "RightHand" then
+					local c = camera.CFrame:PointToObjectSpace(o.Position)
+					assert(c.Z > 0 or c.Y + math.min(o.Size.X, o.Size.Y, o.Size.Z) / 2 < 0.02, "Arm verdeckt das Visier: " .. c.Y .. " " .. c.Z)
+				end
+			end
 			local top = if name == "Dot" then at.Y else at.Y + part.Size.Y / 2
 			if math.abs(at.X) > 0.02 or math.abs(top) > 0.03 or at.Z > -0.5 then fail(`{id} Visier schief: {at.X} {top} {at.Z}`) end
 		end

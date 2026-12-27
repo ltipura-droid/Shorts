@@ -297,14 +297,18 @@ local function poseViewModel(model: Model, dt: number)
 		* CFrame.Angles(sway.Y * 0.8, -sway.X * 0.8, -sway.X * 0.6)
 		* CFrame.new(0, 0, kick * 0.16)
 		* CFrame.Angles(math.rad(kick * 2.5 * calm + tilt * 22), math.rad(tilt * 18), math.rad(tilt * 26))
+	-- Alle Teile in einem Rutsch bewegen, das ist viel billiger als einzeln
+	local parts, frames = {}, {}
 	for part, offset in restOffsets do
 		if part.Name == "Mag" then
 			offset = CFrame.new(0, -1.1 * magOut, 0) * offset
 		elseif part.Name == "LeftHand" then
 			offset = CFrame.new(0, -0.9 * magOut, 0.6 * tilt) * offset
 		end
-		part.CFrame = pose * offset
+		table.insert(parts, part)
+		table.insert(frames, pose * offset)
 	end
+	workspace:BulkMoveTo(parts, frames, Enum.BulkMoveMode.FireCFrameChanged)
 end
 
 -- Sprinten, langsamer beim Zielen, Stoss beim Landen

@@ -231,48 +231,140 @@ function GunModel.build(loadout: any): Model
 	return model
 end
 
--- Haende mit Fingern und Aermel fuer die eigene Ansicht. Linke Teile bewegen sich beim Nachladen.
-function GunModel.addArms(model: Model, sleeve: Color3)
-	local fabric, glove = Enum.Material.Fabric, Color3.fromRGB(40, 39, 36)
-	local function limb(name: string, from: Vector3, to: Vector3, thick: number, color: Color3)
+-- Fester Zufall: jeder Aermel sieht gebraucht aus, aber bei jedem Aufruf gleich.
+local function rand(n: number): number
+	local x = math.sin(n * 12.9898) * 43758.5453
+	return x - math.floor(x)
+end
+
+-- Haende und Arme fuer die eigene Ansicht. Alles namens "LeftHand" bewegt sich beim Nachladen.
+function GunModel.addArms(model: Model, cloth: Color3)
+	local fabric = Enum.Material.Fabric
+	local glove, worn, pad = Color3.fromRGB(50, 48, 43), Color3.fromRGB(74, 69, 59), Color3.fromRGB(33, 32, 30)
+	local sleeve = cloth:Lerp(Color3.fromRGB(100, 101, 94), 0.6) -- ausgeblichen
+	local faded = sleeve:Lerp(Color3.fromRGB(172, 168, 154), 0.45)
+	local grime = sleeve:Lerp(Color3.fromRGB(34, 28, 21), 0.62)
+
+	local function rod(name: string, from: Vector3, to: Vector3, thick: number, color: Color3)
 		local frame = CFrame.lookAt(from:Lerp(to, 0.5), to) * rad(0, 90, 0)
 		make(model, name, v((to - from).Magnitude, thick, thick), frame, color, fabric, Enum.PartType.Cylinder)
 	end
-	local function joint(name: string, at: Vector3, thick: number, color: Color3)
+	local function ball(name: string, at: Vector3, thick: number, color: Color3)
 		make(model, name, v(thick, thick, thick), CFrame.new(at), color, fabric, Enum.PartType.Ball)
 	end
-	local function forearm(name: string, wrist: Vector3, elbow: Vector3)
-		local cuff = wrist:Lerp(elbow, 0.2)
-		limb(name, wrist, cuff, 0.21, glove)
-		limb(name, cuff, elbow, 0.31, sleeve)
-		limb(name, cuff, wrist:Lerp(elbow, 0.26), 0.335, sleeve:Lerp(BLACK, 0.25)) -- Buendchen
-		limb(name, wrist:Lerp(elbow, 0.5), wrist:Lerp(elbow, 0.54), 0.33, sleeve:Lerp(BLACK, 0.2)) -- Falte
+	-- Finger: Glieder mit runden Gelenken, zur Spitze hin duenner
+	local function finger(name: string, points: { Vector3 }, thick: number)
+		for i = 1, #points - 1 do
+			local d = thick * (1 - 0.09 * (i - 1))
+			rod(name, points[i], points[i + 1], d, glove)
+			ball(name, points[i + 1], d, glove)
+		end
+		ball(name, points[1], thick * 1.07, worn) -- abgewetzter Knoechel
 	end
+
+	-- Aermel aus dicht sitzenden Kugeln: wird zum Ellbogen dicker und ist nie ganz glatt.
+	local function arm(name: string, wrist: Vector3, elbow: Vector3, shoulder: Vector3, seed: number)
+		local axis = CFrame.lookAt(wrist, elbow)
+		local length = (elbow - wrist).Magnitude
+		local function at(along: number, angle: number, out: number): Vector3
+			return axis * v(math.cos(angle) * out, math.sin(angle) * out, -along)
+		end
+		local function thickness(along: number): number
+			return 0.37 + 0.17 * math.sin(math.clamp((along - 0.1) / (length - 0.1), 0, 1) * 1.9)
+		end
+
+		-- Handschuh-Bund mit Klettriemen
+		rod(name, at(-0.02, 0, 0), at(0.2, 0, 0), 0.31, glove)
+		rod(name, at(0.05, 0, 0), at(0.12, 0, 0), 0.325, pad)
+		-- Ausgefranster Saum
+		rod(name, at(0.16, 0, 0), at(0.2, 0, 0), 0.355, grime)
+		rod(name, at(0.18, 0, 0), at(0.25, 0, 0), 0.375, faded)
+		for i = 1, 5 do
+			local angle = rand(seed + i) * 6.28
+			rod(name, at(0.17, angle, 0.18), at(0.1 + 0.04 * rand(seed + i * 3), angle + 0.15, 0.17), 0.008, faded)
+		end
+
+		local count = math.ceil((length - 0.24) / 0.085)
+		for i = 0, count do
+			local along = 0.24 + i / count * (length - 0.24)
+			local shade = sleeve:Lerp(if rand(seed + i * 5) > 0.5 then faded else grime, 0.22 * rand(seed + i * 7))
+			ball(name, at(along, rand(seed + i) * 6.28, 0.012), thickness(along) + 0.022 * (rand(seed + i * 2) - 0.5), shade)
+		end
+		for i = 1, 4 do
+			ball(name, elbow:Lerp(shoulder, i * 0.25), 0.55, sleeve)
+		end
+
+		-- Falten: schraege, weiche Wuelste, die nur wenig herausstehen
+		for i = 0, 7 do
+			local along, start = 0.32 + i * 0.1, rand(seed + i * 11) * 6.28
+			local last = nil
+			for k = 0, 3 do
+				local a = along + k * 0.03 * (if i % 2 == 0 then 1 else -1)
+				local point = at(a, start + k * 0.42, thickness(a) / 2 - 0.02)
+				if last then
+					rod(name, last, point, 0.05, if k == 2 then faded else sleeve)
+				end
+				last = point
+			end
+		end
+		-- Flecken: Kugeln, die knapp durch den Stoff schauen, ergeben unregelmaessige Raender
+		for i = 1, 14 do
+			local along = 0.3 + 0.75 * rand(seed + i * 13)
+			local size = 0.16 + 0.12 * rand(seed + i * 17)
+			ball(name, at(along, rand(seed + i * 19) * 6.28, thickness(along) / 2 - size / 2 + 0.012), size, if i % 3 == 0 then faded else grime)
+		end
+		-- Aufgenaehter Flicken mit groben Stichen, oben am Unterarm
+		local up = axis:VectorToObjectSpace(v(0, 1, 0))
+		local top = math.atan2(up.Y, up.X)
+		for i = -1, 1 do
+			local angle = top + 0.5 + i * 0.245
+			local out = thickness(0.62) / 2 + 0.008
+			local middle = at(0.62, angle, out)
+			local face = CFrame.lookAt(middle, at(0.8, angle, out), middle - at(0.62, 0, 0))
+			make(model, name, v(0.074, 0.014, 0.21), face, cloth:Lerp(grime, 0.45), fabric)
+			for _, side in { -1, 1 } do
+				make(model, name, v(0.01, 0.01, 0.035), face * CFrame.new(0.015, 0.006, side * 0.1), faded, fabric)
+			end
+		end
+	end
+
+	-- Links: Handflaeche unter dem Vorderschaft, Daumen links, Finger greifen rechts herum
+	local hold = (model :: any).HoldLeft.Position
+	local round = model:FindFirstChild("ForeRing") ~= nil -- Pumpgriff der Schrotflinte
+	local low = if round then -0.195 else -0.075
+	local wide = if round then 0.03 else 0
+	local wrist = v(-0.17, low - 0.2, hold.Z + 0.24)
+	for i = 0, 3 do
+		local z = hold.Z - 0.17 + i * 0.1
+		local knuckle = v(0.1 + wide, low - 0.075, z)
+		rod("LeftHand", wrist:Lerp(knuckle, 0.05) + v(0, 0, (i - 1.5) * 0.045), knuckle, 0.155, glove)
+		finger("LeftHand", {
+			knuckle, v(0.175 + wide, low + 0.035, z - 0.01), v(0.165 + wide, low + 0.13, z - 0.02), v(0.13 + wide, low + 0.185, z - 0.025),
+		}, if i == 3 then 0.098 else 0.112)
+	end
+	ball("LeftHand", wrist, 0.3, glove)
+	rod("LeftHand", wrist, v(-0.14 - wide, low - 0.05, hold.Z + 0.06), 0.2, glove) -- Daumenballen
+	finger("LeftHand", { v(-0.14 - wide, low - 0.05, hold.Z + 0.06), v(-0.17 - wide, low + 0.06, hold.Z - 0.06), v(-0.165 - wide, low + 0.1, hold.Z - 0.18) }, 0.13)
+	local elbow = wrist + v(-0.42, -0.72, 0.8).Unit * 1.35
+	arm("LeftHand", wrist, elbow, elbow + v(-0.35, 0.1, 1), 3)
 
 	-- Rechts: Hand um den Griff, Zeigefinger am Abzug
-	make(model, "RightHand", v(0.12, 0.36, 0.3), CFrame.new(0.12, -0.42, 0.5) * rad(20, 0, 0), glove, fabric)
-	for i = 0, 2 do
-		local y, z = -0.4 - i * 0.095, 0.36 + i * 0.035
-		limb("RightHand", v(0.14, y, z + 0.06), v(0.06, y, z - 0.07), 0.09, glove)
-		limb("RightHand", v(0.06, y, z - 0.07), v(-0.09, y, z - 0.03), 0.088, glove)
-	end
-	limb("RightHand", v(0.14, -0.28, 0.44), v(0.1, -0.29, 0.22), 0.082, glove)
-	limb("RightHand", v(-0.1, -0.27, 0.5), v(-0.11, -0.28, 0.32), 0.09, glove)
-	joint("RightHand", v(0.12, -0.5, 0.66), 0.24, glove)
-	forearm("RightHand", v(0.12, -0.52, 0.68), v(0.5, -1.35, 2.2))
-
-	-- Links: Handflaeche unter dem Vorderschaft, Finger greifen herum
-	local hold = (model :: any).HoldLeft.Position
-	make(model, "LeftHand", v(0.26, 0.1, 0.36), CFrame.new(hold + v(-0.02, -0.02, 0)), glove, fabric)
+	wrist = v(0.11, -0.47, 0.82)
 	for i = 0, 3 do
-		local z = hold.Z - 0.15 + i * 0.098
-		limb("LeftHand", v(0.08, hold.Y - 0.02, z), v(0.17, hold.Y + 0.09, z), 0.088, glove)
-		limb("LeftHand", v(0.17, hold.Y + 0.09, z), v(0.135, hold.Y + 0.24, z), 0.08, glove)
+		local y, back = -0.27 - i * 0.095, i * 0.034
+		local knuckle = v(0.155, y, 0.42 + back)
+		rod("RightHand", wrist + v(0, (1.5 - i) * 0.045, -0.03), knuckle, 0.15, glove)
+		if i == 0 then
+			finger("RightHand", { knuckle, v(0.15, -0.28, 0.28), v(0.06, -0.31, 0.19) }, 0.105)
+		else
+			finger("RightHand", { knuckle, v(0.11, y, 0.28 + back), v(-0.05, y, 0.27 + back), v(-0.115, y, 0.36 + back) }, 0.108)
+		end
 	end
-	limb("LeftHand", v(-0.13, hold.Y, hold.Z + 0.1), v(-0.165, hold.Y + 0.2, hold.Z - 0.05), 0.092, glove)
-	joint("LeftHand", v(-0.08, hold.Y - 0.07, hold.Z + 0.2), 0.24, glove)
-	forearm("LeftHand", v(-0.1, hold.Y - 0.1, hold.Z + 0.24), v(-0.95, -1.45, 1.1))
-	limb("LeftHand", v(-0.27, -0.42, hold.Z + 0.24 + 0.27), v(-0.29, -0.44, hold.Z + 0.24 + 0.3), 0.27, BLACK) -- Uhr
+	ball("RightHand", wrist, 0.3, glove)
+	rod("RightHand", wrist, v(0, -0.28, 0.64), 0.17, glove)
+	finger("RightHand", { v(0, -0.28, 0.64), v(-0.125, -0.25, 0.52), v(-0.135, -0.27, 0.38) }, 0.125)
+	elbow = wrist + v(0.3, -0.55, 0.85).Unit * 1.35
+	arm("RightHand", wrist, elbow, elbow + v(0.1, 0.2, 1), 40)
 end
 
 return GunModel

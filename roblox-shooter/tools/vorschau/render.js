@@ -9,7 +9,9 @@ const VIEWS = [
   ['Depot-oben', 'Depot', [125, 85, -190], [0, -8, -25], null, []],
   ['Stadt-Spieler', 'Stadt', [6, 5.2, -122], [-3, 6, -70], 'Rifle', [[B, -5, -98, 175]]],
   ['Stadt-Strasse', 'Stadt', [-14, 7, -58], [40, 11, -108], null, [[R, 3, -72, -60]]],
-  ['Arena-Spieler', 'Arena', [24, 5.2, -52], [-6, 3, 0], 'SMG', [[B, 8, -26, 160]]]];
+  ['Arena-Spieler', 'Arena', [24, 5.2, -52], [-6, 3, 0], 'SMG', [[B, 8, -26, 160]]],
+  ['Arme-links', 'Depot', [21, 5.45, -103], [22.4, 4.75, -106.4], null, [['Rifle|None|None|None', 22, -104, 0, 5.5]]],
+  ['Arme-rechts', 'Depot', [24.6, 6, -104.2], [22.5, 4.7, -105.4], null, [['Rifle|None|None|None', 22, -104, 0, 5.5]]]];
 (async () => {
   const tex = {};
   for (const f of fs.readdirSync(root + '/texturen')) if (f.endsWith('.png')) tex[f.slice(0, -4)] = 'data:image/png;base64,' + fs.readFileSync(`${root}/texturen/${f}`, 'base64');
@@ -20,7 +22,7 @@ const VIEWS = [
     page.on('pageerror', e => console.log('FEHLER', e.message)); page.setDefaultTimeout(400000);
     await page.setContent('<body style="margin:0;overflow:hidden"></body>'); await page.addScriptTag({ path: process.env.BUNDLE });
     const kids = JSON.parse(fs.readFileSync(`${root}/maps/${map}.model.json`)).children;
-    await page.evaluate(a => window.draw(a), { kids, tex, pos, look, W: 1600, H: 900, people: men.map(([id, x, z, yaw]) => ({ x, z, yaw, parts: parts.filter(p => p.id === id) })), gun: gun && parts.filter(p => p.id.startsWith(gun)) });
+    await page.evaluate(a => window.draw(a), { kids, tex, pos, look, W: 1600, H: 900, people: men.map(([id, x, z, yaw, y = 0]) => ({ x, y, z, yaw, parts: parts.filter(p => p.id === id) })), gun: gun && parts.filter(p => p.id.startsWith(gun)) });
     await page.screenshot({ path: `${out}/${name}.png`, timeout: 400000 }); await page.close(); console.log(name);
   }));
   await browser.close();
