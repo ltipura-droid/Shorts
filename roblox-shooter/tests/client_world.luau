@@ -308,6 +308,13 @@ if MODE == "waffen" then -- gibt die Waffen im Kameraraum aus, fuer tools/vorsch
 				dump(text, o)
 			end
 		end
+		press("MouseButton2", nil, true); frames(1) -- dieselbe Waffe beim Zielen
+		if camera:FindFirstChild("Gun") then
+			for _, o in camera.Gun:GetChildren() do
+				if o.Transparency < 1 then dump("ZIEL-" .. text, o) end
+			end
+		end
+		press("MouseButton2", nil, false); frames(0.6)
 	end
 	local function soldier(p, team, id)
 		local c = spawnCharacter(p, v3(0, 4.5, 0))

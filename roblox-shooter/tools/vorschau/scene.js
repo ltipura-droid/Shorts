@@ -10,8 +10,8 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 const MAP = { Concrete: 'Beton', Limestone: 'Beton', Plaster: 'Beton', Pavement: 'Beton', Cobblestone: 'Beton', Sandstone: 'Beton', Brick: 'Beton',
   CorrodedMetal: 'Lackmetall', Metal: 'Metall', DiamondPlate: 'Metall', Asphalt: 'Asphalt', Fabric: 'Stoff' };
 
-window.draw = async ({ people = [], kids, gun, tex, pos, look, W, H }) => {
-  const air = gun ? 0.0038 : 0.0008;
+window.draw = async ({ people = [], kids, gun, tex, pos, look, fov, W, H }) => {
+  const air = gun || fov ? 0.0038 : 0.0008;
   const scene = new T.Scene(), haze = new T.Color(0.62, 0.63, 0.61);
   const sky = Object.assign(document.createElement('canvas'), { width: 1024, height: 512 }), sx = sky.getContext('2d');
   const grad = sx.createLinearGradient(0, 0, 0, 512); grad.addColorStop(0, '#6f7a86'); grad.addColorStop(0.42, '#a9adae'); grad.addColorStop(0.5, '#c9c8c2');
@@ -28,7 +28,7 @@ window.draw = async ({ people = [], kids, gun, tex, pos, look, W, H }) => {
   document.body.append(renderer.domElement);
   scene.environment = new T.PMREMGenerator(renderer).fromScene(new RoomEnvironment()).texture;
   scene.environmentIntensity = 0.35;
-  const cam = new T.PerspectiveCamera(gun ? 75 : 50, W / H, 0.1, 900);
+  const cam = new T.PerspectiveCamera(fov || (gun ? 75 : 50), W / H, 0.1, 900);
   cam.position.set(...pos); cam.lookAt(...look); cam.updateMatrixWorld(); scene.add(cam);
   scene.add(new T.HemisphereLight(0xcfd6dc, 0x6b655a, 0.9));
   const sun = new T.DirectionalLight(0xfff0d8, 3.2);

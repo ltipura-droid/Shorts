@@ -10,6 +10,11 @@ const VIEWS = [
   ['Stadt-Spieler', 'Stadt', [6, 5.2, -122], [-3, 6, -70], 'Rifle', [[B, -5, -98, 175]]],
   ['Stadt-Strasse', 'Stadt', [-14, 7, -58], [40, 11, -108], null, [[R, 3, -72, -60]]],
   ['Arena-Spieler', 'Arena', [24, 5.2, -52], [-6, 3, 0], 'SMG', [[B, 8, -26, 160]]],
+  // letzter Wert: Sichtfeld (75 aus der Huefte, sonst AimFov der Waffe) und Anzeige darueber
+  ['Gegner-Huefte', 'Depot', [22, 5.2, -104], [23.4, 4.4, -92], 'Rifle', [[B, 24.3, -92, 11]], 75, 'kreuz'],
+  ['Gegner-Zielen', 'Depot', [22, 5.2, -104], [24.3, 4.6, -92], 'ZIEL-Rifle', [[B, 24.3, -92, 11]], 50],
+  ['Gegner-Visier', 'Depot', [22, 5.2, -104], [25.2, 4.5, -87], 'ZIEL-SMG', [[B, 25.2, -87, 11]], 33],
+  ['Gegner-Scharfschuetze', 'Depot', [22, 5.2, -104], [31, 4.4, -55], null, [[B, 31, -55, 10.4]], 25, 'fernrohr'],
   ['Arme-links', 'Depot', [21, 5.45, -103], [22.4, 4.75, -106.4], null, [['Rifle|None|None|None', 22, -104, 0, 5.5]]],
   ['Arme-rechts', 'Depot', [24.6, 6, -104.2], [22.5, 4.7, -105.4], null, [['Rifle|None|None|None', 22, -104, 0, 5.5]]]];
 (async () => {
@@ -17,12 +22,20 @@ const VIEWS = [
   for (const f of fs.readdirSync(root + '/texturen')) if (f.endsWith('.png')) tex[f.slice(0, -4)] = 'data:image/png;base64,' + fs.readFileSync(`${root}/texturen/${f}`, 'base64');
   const parts = guns === '-' ? [] : fs.readFileSync(guns, 'utf8').split('\n').filter(l => l.startsWith('TEIL')).map(l => { const a = l.split(' '), n = a.slice(4).map(Number); return { id: a[1], shape: a[2], material: a[3], color: n.slice(0, 3), size: n.slice(3, 6), c: n.slice(6, 18) }; });
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  await Promise.all(VIEWS.filter(v => !process.env.NUR || v[0].includes(process.env.NUR)).map(async ([name, map, pos, look, gun, men]) => {
+  await Promise.all(VIEWS.filter(v => !process.env.NUR || v[0].includes(process.env.NUR)).map(async ([name, map, pos, look, gun, men, fov, hud]) => {
     const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
     page.on('pageerror', e => console.log('FEHLER', e.message)); page.setDefaultTimeout(400000);
     await page.setContent('<body style="margin:0;overflow:hidden"></body>'); await page.addScriptTag({ path: process.env.BUNDLE });
     const kids = JSON.parse(fs.readFileSync(`${root}/maps/${map}.model.json`)).children;
-    await page.evaluate(a => window.draw(a), { kids, tex, pos, look, W: 1600, H: 900, people: men.map(([id, x, z, yaw, y = 0]) => ({ x, y, z, yaw, parts: parts.filter(p => p.id === id) })), gun: gun && parts.filter(p => p.id.startsWith(gun)) });
+    await page.evaluate(a => window.draw(a), { kids, tex, pos, look, fov, W: 1600, H: 900, people: men.map(([id, x, z, yaw, y = 0]) => ({ x, y, z, yaw, parts: parts.filter(p => p.id === id) })), gun: gun && parts.filter(p => p.id.startsWith(gun)) });
+    if (hud) await page.evaluate(kind => { // Nachbau aus Hud.luau
+      const box = (x, y, w, h, c) => { const d = document.createElement('div'); d.style = `position:fixed;left:${800 + x}px;top:${450 + y}px;width:${w}px;height:${h}px;background:${c}`; document.body.append(d); return d; };
+      if (kind === 'kreuz') for (const [x, y, w, h] of [[-22, -1, 9, 2], [13, -1, 9, 2], [-1, -22, 2, 9], [-1, 13, 2, 9]]) box(x, y, w, h, 'rgba(255,255,255,.85)');
+      else {
+        box(-300, -300, 600, 600, 'none').style.cssText += 'border-radius:50%;box-shadow:0 0 0 1200px #000';
+        for (const [x, y, w, h] of [[0, 299, 270, 2], [330, 299, 270, 2], [299, 0, 2, 270], [299, 330, 2, 270], [285, 300, 30, 1], [300, 285, 1, 30]]) box(x - 300, y - 300, w, h, '#000');
+      }
+    }, hud);
     await page.screenshot({ path: `${out}/${name}.png`, timeout: 400000 }); await page.close(); console.log(name);
   }));
   await browser.close();
