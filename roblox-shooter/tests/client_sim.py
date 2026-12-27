@@ -21,6 +21,13 @@ for f in sorted((ROOT / "maps").glob("*.json")):
     out.append(f"MAPS[{q(f.name.split('.')[0])}] = {{}}")
     for i in range(0, len(rows), 200):
         out.append(f"(function(t) for _, r in {{{','.join(rows[i:i + 200])}}} do table.insert(t, r) end end)(MAPS[{q(f.name.split('.')[0])}]);")
+raw = (ROOT / "modelle/Waffen.glb").read_bytes()
+gltf = json.loads(raw[20:20 + int.from_bytes(raw[12:16], "little")])
+for n in gltf["nodes"]:  # Mitte und Groesse jedes Netzes, wie Roblox sie nach dem Import zeigt
+    if "mesh" in n:
+        a = gltf["accessors"][gltf["meshes"][n["mesh"]]["primitives"][0]["attributes"]["POSITION"]]
+        t = n.get("translation", [0, 0, 0])
+        out.append(f"MESHES[{q(n['name'])}] = {{{','.join(str((l + h) / 2 + o) for l, h, o in zip(a['min'], a['max'], t))},{','.join(str(h - l) for l, h in zip(a['min'], a['max']))}}}")
 out.append(world[1])
 with tempfile.TemporaryDirectory() as d:
     p = pathlib.Path(d) / "client.luau"

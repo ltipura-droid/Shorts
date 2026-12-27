@@ -11,7 +11,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 const MAP = { Concrete: 'Beton', Limestone: 'Beton', Plaster: 'Beton', Pavement: 'Beton', Cobblestone: 'Beton', Sandstone: 'Beton', Brick: 'Beton',
   CorrodedMetal: 'Lackmetall', Metal: 'Metall', DiamondPlate: 'Metall', Asphalt: 'Asphalt', Fabric: 'Stoff' };
 
-window.draw = async ({ people = [], kids, gun, tex, pos, look, fov, W, H }) => {
+window.draw = async ({ people = [], kids, gun, waffen, team, tex, pos, look, fov, W, H }) => {
   const air = gun || fov ? 0.0038 : 0.0008;
   const scene = new T.Scene(), haze = new T.Color(0.62, 0.63, 0.61);
   const sky = Object.assign(document.createElement('canvas'), { width: 1024, height: 512 }), sx = sky.getContext('2d');
@@ -67,6 +67,16 @@ window.draw = async ({ people = [], kids, gun, tex, pos, look, fov, W, H }) => {
     const g = new T.ExtrudeGeometry(new T.Shape([new T.Vector2(-d / 2, -h / 2), new T.Vector2(d / 2, -h / 2), new T.Vector2(d / 2, h / 2)]), { depth: w, bevelEnabled: false });
     return g.translate(0, 0, -w / 2).rotateY(-Math.PI / 2);
   };
+  const nets = {}; // Netze aus Waffen.glb, auf ihre Mitte bezogen wie in Roblox
+  if (waffen) {
+    const g = await new GLTFLoader().parseAsync(Uint8Array.from(atob(waffen), c => c.charCodeAt(0)).buffer, '');
+    g.scene.traverse(o => { if (!o.isMesh) return; o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox, c = b.getCenter(new T.Vector3()), s = b.getSize(new T.Vector3());
+      if (o.material.map) o.material.map.anisotropy = 8; nets[o.name] = { mat: o.material, geo: o.geometry.clone().translate(-c.x, -c.y, -c.z), size: s }; });
+  }
+  const net = (p, parent, m, shadow) => {
+    const n = nets[p.shape.slice(5)], f = i => p.size[i] / Math.max(n.size.getComponent(i), 1e-6), cloth = team === 'Blau' && /Hand$/.test(p.shape) ? nets.Stoff_Blau.mat : n.mat;
+    return add(parent, n.geo.clone().scale(f(0), f(1), f(2)), cloth, m, shadow);
+  };
   const add = (parent, g, mat, m, shadow) => { const x = new T.Mesh(g, mat); x.applyMatrix4(m); x.castShadow = shadow; x.receiveShadow = true; parent.add(x); return x; };
   const lamps = [];
   for (const k of kids) {
@@ -100,6 +110,7 @@ window.draw = async ({ people = [], kids, gun, tex, pos, look, fov, W, H }) => {
   for (const l of lamps.slice(0, 6)) { const p = new T.PointLight(0xffe2b0, 260, 34); p.position.set(l[0], l[1] - 0.8, l[2]); scene.add(p); }
   for (const p of gun || []) {
     const c = p.c, m = new T.Matrix4().set(c[3], c[4], c[5], c[0], c[6], c[7], c[8], c[1], c[9], c[10], c[11], c[2], 0, 0, 0, 1);
+    if (p.shape.startsWith('Mesh:')) { net(p, cam, m, false).receiveShadow = false; continue; }
     const g = shape(false, p.shape, p.size); uv(g, ...p.size, 2.2, m);
     const mesh = add(cam, g, material(p.material, p.color, false), m, false); mesh.receiveShadow = false;
   }
@@ -118,6 +129,7 @@ window.draw = async ({ people = [], kids, gun, tex, pos, look, fov, W, H }) => {
     }
     for (const p of parts) {
       const c = p.c, m = place.clone().multiply(new T.Matrix4().set(c[3], c[4], c[5], c[0], c[6], c[7], c[8], c[1], c[9], c[10], c[11], c[2], 0, 0, 0, 1));
+      if (p.shape.startsWith('Mesh:')) { net(p, scene, m, true); continue; }
       const g = shape(false, p.shape, p.size); uv(g, ...p.size, 3, m); add(scene, g, material(p.material, p.color, false), m, true);
     }
   }

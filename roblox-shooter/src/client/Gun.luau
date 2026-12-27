@@ -11,6 +11,7 @@ local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local Config = require(Shared:WaitForChild("Config"))
 local Weapons = require(Shared:WaitForChild("Weapons"))
 local GunModel = require(Shared:WaitForChild("GunModel"))
+local GunRest = require(Shared:WaitForChild("GunRest"))
 local Uniform = require(Shared:WaitForChild("Uniform"))
 local Texts = require(Shared:WaitForChild("Texts"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
@@ -50,7 +51,9 @@ local airborne = false
 local sway = Vector2.zero
 local lastLook = Vector3.zAxis
 local reloadStart = 0
-local sightHeight = 0.4
+local lastShot = -10
+local hip, ads = CFrame.identity, CFrame.identity
+local slideTravel = 0 -- so weit faehrt der Verschluss zurueck
 local restOffsets: { [BasePart]: CFrame } = {} -- Lage jedes Teils zur Waffe, fuer Nachlade-Bewegung
 
 local function alive(): boolean
@@ -214,6 +217,7 @@ local function shoot()
 	end
 	Gun.Ammo -= 1
 	kick = 1
+	lastShot = os.clock()
 	playSound(Config.Sounds.Shot, 0.5 * stats.Volume, camera, 100, stats.Pitch)
 	playSound(Config.Sounds.Shot, 0.35 * stats.Volume, camera, 100, stats.Pitch * 0.45) -- tiefer Druck darunter
 	Remotes.Shoot:FireServer(origin, look, ends, hits)
@@ -288,8 +292,14 @@ local function poseViewModel(model: Model, dt: number)
 	local tilt = math.sin(progress * math.pi)
 	local magOut = if progress > 0.15 and progress < 0.75 then math.sin((progress - 0.15) / 0.6 * math.pi) else 0
 
-	local hip = CFrame.new(0.6, -0.72, -1.6) * CFrame.Angles(0, math.rad(2.5), 0)
-	local ads = CFrame.new(0, -sightHeight, -1.3)
+	-- Verschluss: Repetierwaffen laden zwischen zwei Schuessen von Hand durch, alle anderen von selbst
+	local pump = Gun.Weapon == "Shotgun"
+	local slideBack = kick
+	if pump or Gun.Weapon == "Sniper" then
+		local part = math.clamp(((os.clock() - lastShot) / Gun.Stats.Interval - 0.2) / 0.7, 0, 1)
+		slideBack = math.sin(part * math.pi)
+	end
+	slideBack *= slideTravel
 	local pose = camera.CFrame
 		* hip:Lerp(ads, aimBlend) * bob
 		* CFrame.new(-0.12 * sprintBlend, -0.14 * sprintBlend - 0.13 * math.sin(landing * math.pi), 0.15 * sprintBlend)
@@ -303,7 +313,9 @@ local function poseViewModel(model: Model, dt: number)
 		if part.Name == "Mag" then
 			offset = CFrame.new(0, -1.1 * magOut, 0) * offset
 		elseif part.Name == "LeftHand" then
-			offset = CFrame.new(0, -0.9 * magOut, 0.6 * tilt) * offset
+			offset = CFrame.new(0, -0.9 * magOut, 0.6 * tilt + (if pump then slideBack else 0)) * offset
+		elseif part.Name == "Slide" then
+			offset = CFrame.new(0, 0, slideBack) * offset
 		end
 		table.insert(parts, part)
 		table.insert(frames, pose * offset)
@@ -396,8 +408,11 @@ function Gun.start()
 		end
 		local model = GunModel.build(loadout)
 		local red = player.Team ~= nil and player.Team.Name == "Red"
-		GunModel.addArms(model, Uniform.colors(if red then "Red" else "Blue").Cloth)
-		sightHeight = GunModel.sightHeight(loadout)
+		local team = if red then "Red" else "Blue"
+		GunModel.addArms(model, Uniform.colors(team).Cloth, loadout.Weapon, team)
+		hip, ads = GunModel.view(loadout)
+		slideTravel = (GunRest :: any)[loadout.Weapon].Slide
+		lastShot = -10
 		Gun.Weapon = loadout.Weapon
 		table.clear(restOffsets)
 		for _, part in model:GetChildren() do

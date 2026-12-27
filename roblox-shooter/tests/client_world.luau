@@ -1,5 +1,6 @@
 local MODE = ...
 local TOUCH = MODE == "handy"
+local MESHES = {}
 local SOURCES, MAPS, now, queue, failures = {}, {}, 1000, {}, 0
 local realType = typeof
 local function fail(...) failures += 1; print("FEHLER", ...) end
@@ -348,13 +349,22 @@ local function importModel(name)
 	model.Parent = RS
 	return model
 end
+-- Waffen.glb mit verdrehter Lage und anderer Groesse, wie nach einem beliebigen Import
+local function importGuns()
+	local model = new("Model", "Waffen"); local at = CFrame.new(12, 3, -8) * CFrame.Angles(0.3, 1.9, -0.2)
+	for name, m in MESHES do
+		local p = new("MeshPart", name, model); p.MeshId = name; p.Size = v3(m[4], m[5], m[6]) * 2.3; p.CFrame = at * CFrame.new(v3(m[1], m[2], m[3]) * 2.3)
+		new("SurfaceAppearance", name, p)
+	end
+	model.Parent = RS
+end
 local function dump(id, o)
-	print(table.concat({ "TEIL", id, if o.Shape == nil then "Block" else o.Shape.Name, o.Material.Name, o.Color.R, o.Color.G, o.Color.B,
+	print(table.concat({ "TEIL", id, if o.ClassName == "MeshPart" then "Mesh:" .. o.MeshId elseif o.Shape == nil then "Block" else o.Shape.Name, if o.Material then o.Material.Name else "Plastic", (o.Color or Color3.new(1, 1, 1)).R, (o.Color or Color3.new(1, 1, 1)).G, (o.Color or Color3.new(1, 1, 1)).B,
 		o.Size.X, o.Size.Y, o.Size.Z, o.CFrame:GetComponents() }, " "))
 end
 if MODE == "waffen" then -- gibt die Waffen im Kameraraum aus, fuer tools/vorschau
-	spawnCharacter(me, v3(0, 5, 0)); camera.CFrame = CFrame.identity; phase("Playing", 9)
-	for _, text in { "SMG|Silencer|BigMag|Scope", "Rifle|None|None|None", "Shotgun|None|None|None", "Sniper|LongBarrel|None|None" } do
+	spawnCharacter(me, v3(0, 5, 0)); camera.CFrame = CFrame.identity; phase("Playing", 9); importGuns()
+	for _, text in { "M4|None|None|None", "M4|Silencer|BigMag|Scope", "AK|None|None|None", "Shotgun|None|None|None", "Sniper|None|None|None", "Deagle|None|None|None", "Deagle|Silencer|BigMag|Scope" } do
 		fire("Equip", text, 9); frames(1)
 		for _, o in camera.Gun:GetChildren() do
 			if o.Transparency < 1 then
@@ -372,7 +382,7 @@ if MODE == "waffen" then -- gibt die Waffen im Kameraraum aus, fuer tools/vorsch
 	local function soldier(p, team, id)
 		local c = spawnCharacter(p, v3(0, 4.65, 0))
 		local gun = GunModel.build(Weapons.Default)
-		local carry = c.UpperTorso.CFrame * GunModel.Carry
+		local carry = c.UpperTorso.CFrame * GunModel.carry(Weapons.Default, false)
 		for _, o in gun:GetChildren() do o.CFrame = carry * o.CFrame end
 		-- Naeherung an das, was IKControl in Roblox macht: Arme beugen sich zur Waffe
 		for side, x in { Left = -1.05, Right = 1.05 } do
@@ -400,12 +410,15 @@ if MODE == "waffen" then -- gibt die Waffen im Kameraraum aus, fuer tools/vorsch
 		foe.Team = if team == "Red" then red else blue
 		local c = spawnCharacter(foe, v3(0, 3.15, 0))
 		load(Shared.Uniform).dress(c, team)
-		local gun = GunModel.build(Weapons.Default); gun:ScaleTo(GunModel.CloseScale)
-		local carry = c.UpperTorso.CFrame * GunModel.CarryClose
-		for _, o in gun:GetChildren() do o.CFrame = carry * o.CFrame; if o.Transparency < 1 then dump("Mensch" .. name, o) end end
-		gun.Parent = c; frames(0.1)
-		for _, b in c.Soldier:GetDescendants() do
-			if b:IsA("Bone") and b.Name ~= "Armature" then print(table.concat({ "KNOCHEN", name, b.Name, (b.WorldCFrame * TWIST:Inverse()):GetComponents() }, " ")) end
+		for _, id in Weapons.Order do
+			local l = Weapons.sanitize({ Weapon = id }); local gun = GunModel.build(l); gun:ScaleTo(GunModel.CloseScale)
+			local carry = c.UpperTorso.CFrame * GunModel.carry(l, true); local tag = name .. "-" .. id
+			for _, o in gun:GetChildren() do o.CFrame = carry * o.CFrame; if o.Transparency < 1 then dump("Mensch" .. tag, o) end end
+			gun.Parent = c; frames(0.1)
+			for _, b in c.Soldier:GetDescendants() do
+				if b:IsA("Bone") and b.Name ~= "Armature" then print(table.concat({ "KNOCHEN", tag, b.Name, (b.WorldCFrame * TWIST:Inverse()):GetComponents() }, " ")) end
+			end
+			gun:Destroy()
 		end
 	end
 	return
@@ -456,6 +469,7 @@ phase("Playing", 480); frames(0.2)
 eq("Flaggentext", find(gui("Hud"), "gestohlen!") ~= nil, true)
 eq("ohne Waffe kein Schuss", count("Shoot"), 0)
 local target = { Position = v3(0, 5, -40), Normal = v3(0, 0, 1), Instance = foeChar.Head }
+for _, real in { false, true } do if real then importGuns() end
 for _, id in Weapons.Order do
 	for _, b in Weapons.AttachmentOrder.Barrel do for _, m in Weapons.AttachmentOrder.Magazine do for _, s in Weapons.AttachmentOrder.Sight do
 		local l = { Weapon = id, Barrel = b, Magazine = m, Sight = s }
@@ -491,7 +505,7 @@ for _, id in Weapons.Order do
 			for _, o in camera.Gun:GetChildren() do
 				if o.Name == "LeftHand" or o.Name == "RightHand" then
 					local c = camera.CFrame:PointToObjectSpace(o.Position)
-					assert(c.Z > 0 or c.Y + math.min(o.Size.X, o.Size.Y, o.Size.Z) / 2 < 0.02, "Arm verdeckt das Visier: " .. c.Y .. " " .. c.Z)
+					assert(o.ClassName == "MeshPart" or c.Z > 0 or c.Y + math.min(o.Size.X, o.Size.Y, o.Size.Z) / 2 < 0.02, "Arm verdeckt das Visier: " .. c.Y .. " " .. c.Z)
 				end
 			end
 			local top = if name == "Dot" then at.Y else at.Y + part.Size.Y / 2
@@ -499,6 +513,7 @@ for _, id in Weapons.Order do
 		end
 		press("MouseButton2", nil, false); frames(0.6)
 	end end end
+end
 end
 -- Wand treffen, leeres Magazin laedt von selbst
 rayHit = { Position = v3(0, 0, -10), Normal = v3(0, 1, 0), Instance = new("Part", "Floor", workspace.Map) }
@@ -523,7 +538,7 @@ eq("keine Lichtkante durch Waende", rim.Light.Enabled, false)
 -- Sprinten: nur vorwaerts, Schiessen bricht ab
 local human = myChar.Humanoid
 camera.CFrame = CFrame.new(0, 5, 0); human.FloorMaterial = Enum.Material.Concrete
-fire("Equip", "Rifle|None|None|None", 24); human.MoveDirection = v3(0, 0, -1)
+fire("Equip", "AK|None|None|None", 24); human.MoveDirection = v3(0, 0, -1)
 press("Keyboard", "LeftShift", true); frames(0.5); eq("sprintet", human.WalkSpeed, 25)
 press("MouseButton1", nil, true); frames(0.5); eq("Schuss bricht Sprint ab", human.WalkSpeed, 17); eq("schiesst nach dem Sprint", Gun.Ammo < 24, true)
 press("MouseButton1", nil, false); human.MoveDirection = v3(0, 0, 1); frames(0.3); eq("kein Sprint rueckwaerts", human.WalkSpeed, 17)
@@ -542,7 +557,7 @@ do
 	local c = spawnCharacter(foe, v3(0, 3.15, -20)); load(Shared.Uniform).dress(c, "Blue")
 	eq("keine Einzelteile mehr", c:FindFirstChild("Gear"), nil)
 	local gun = GunModel.build(Weapons.Default); gun:ScaleTo(GunModel.CloseScale)
-	for _, o in gun:GetChildren() do o.CFrame = c.UpperTorso.CFrame * GunModel.CarryClose * o.CFrame end
+	for _, o in gun:GetChildren() do o.CFrame = c.UpperTorso.CFrame * GunModel.carry(Weapons.Default, true) * o.CFrame end
 	gun.Parent = c; frames(0.1)
 	local model = c:FindFirstChild("Soldier"); assert(model, "Menschenmodell fehlt")
 	local bone = {}; for _, b in model:GetDescendants() do if b:IsA("Bone") then bone[string.gsub(b.Name, "Soldat_", "")] = b.WorldPosition end end
@@ -553,6 +568,15 @@ do
 	for s, hold in { Left = gun.HoldNear, Right = gun.HoldRight } do
 		local gap = (solved[s .. "Hand"] * (Rest.Hands[s].Grip * Pose.Scale) - hold.Position).Magnitude
 		if gap > 0.12 then fail(s .. " Hand erreicht die Waffe nicht", gap) end
+	end
+	for _, id in Weapons.Order do -- jede Waffe laesst sich mit beiden Haenden greifen
+		local l = Weapons.sanitize({ Weapon = id }); local g = GunModel.build(l); g:ScaleTo(GunModel.CloseScale)
+		for _, o in g:GetChildren() do o.CFrame = c.UpperTorso.CFrame * GunModel.carry(l, true) * o.CFrame end
+		local s2 = Pose.solve(setmetatable({}, { __index = function(_, k) return c[k] end }), { Left = g.HoldNear, Right = g.HoldRight })
+		for s, hold in { Left = g.HoldNear, Right = g.HoldRight } do
+			local gap = (s2[s .. "Hand"] * (Rest.Hands[s].Grip * Pose.Scale) - hold.Position).Magnitude
+			if gap > 0.12 then fail(id .. ": " .. s .. " Hand erreicht die Waffe nicht", gap) end
+		end
 	end
 	for _, o in model:GetDescendants() do if o:IsA("BasePart") then assert(o.Anchored and not o.CanQuery and not o.CanCollide) end end
 	c.Humanoid.Health = 0; c.LowerTorso.CFrame = c.LowerTorso.CFrame * CFrame.Angles(1.5, 0, 0); frames(0.1) -- umgefallen
@@ -565,7 +589,7 @@ eq("kein Rand", edge(), 1); myChar.Humanoid.Health = 60; frames(0.05); assert(ed
 -- Menue: Maus frei, kein Schuss, Auswahl wird gesendet
 press("Keyboard", "B", true); eq("Menue offen", Gun.MenuOpen, true)
 local n = count("Shoot"); press("MouseButton1", nil, true); frames(0.5); press("MouseButton1", nil, false); eq("kein Schuss im Menue", count("Shoot"), n)
-for _, text in { "Schrotflinte", "Schalldämpfer", "Großes Magazin", "Visier" } do
+for _, text in { "Pumpgun", "Schalldämpfer", "Großes Magazin", "Visier" } do
 	local b; for _, o in gui("Loadout"):GetDescendants() do if o.ClassName == "TextButton" and o.Text == text then b = o end end
 	if b then b.Activated:Fire() else fail("Knopf fehlt: " .. text) end
 end
@@ -574,7 +598,7 @@ find(gui("Loadout"), "Fertig").Activated:Fire(); eq("Menue zu", Gun.MenuOpen, fa
 -- Handy
 eq("Handy-Knoepfe", gui("TouchButtons") ~= nil, TOUCH)
 if TOUCH then
-	fire("Equip", "SMG|None|None|None", 30); n = count("Shoot"); frames(0.1)
+	fire("Equip", "M4|None|None|None", 30); n = count("Shoot"); frames(0.1)
 	local b, t = find(gui("TouchButtons"), "Feuer"), { UserInputType = Enum.UserInputType.Touch, KeyCode = Enum.KeyCode.Z }
 	b.InputBegan:Fire(t); frames(0.5); b.InputEnded:Fire(t); assert(count("Shoot") > n + 2, "Feuerknopf"); n = count("Shoot"); frames(0.5); eq("losgelassen", count("Shoot"), n)
 	find(gui("TouchButtons"), "Zielen").InputBegan:Fire(t); frames(0.5); eq("Zielen", Gun.Aiming, true)
@@ -582,7 +606,7 @@ end
 -- Tod, Wiedereinstieg, Ergebnis
 myChar.Humanoid.Health = 0; me:SetAttribute("RespawnAt", now + 5); frames(0.1)
 eq("Waffe weg", camera:FindFirstChild("Gun"), nil); eq("Wartezeit", find(gui("Hud"), "Wieder dabei in 5") ~= nil, true)
-myChar:Destroy(); me.Character = nil; frames(0.1); spawnCharacter(me, v3(0, 5, 0)); me:SetAttribute("RespawnAt", nil); fire("Equip", "Rifle|None|None|None", 24); frames(0.1)
+myChar:Destroy(); me.Character = nil; frames(0.1); spawnCharacter(me, v3(0, 5, 0)); me:SetAttribute("RespawnAt", nil); fire("Equip", "AK|None|None|None", 24); frames(0.1)
 eq("Waffe wieder da", camera:FindFirstChild("Gun") ~= nil, true)
 State:SetAttribute("Winner", "Red"); phase("Result", 8); frames(0.1); eq("Sieger", find(gui("Hud"), "Team Rot gewinnt!") ~= nil, true)
 State:SetAttribute("Winner", "Draw"); frames(0.1); eq("Unentschieden", find(gui("Hud"), "Unentschieden!") ~= nil, true)

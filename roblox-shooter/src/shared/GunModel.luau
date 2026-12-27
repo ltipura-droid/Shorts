@@ -1,4 +1,7 @@
--- Baut die Waffen aus vielen kleinen Teilen. Vorne ist -Z, der Lauf liegt auf Hoehe 0.08.
+-- Baut die Waffen: aus der importierten Datei (GunMesh) oder ersatzweise aus vielen kleinen Teilen. Vorne ist -Z, der Lauf liegt auf Hoehe 0.08.
+local GunMesh = require(script.Parent.GunMesh)
+local GunRest = require(script.Parent.GunRest) :: any
+
 local GunModel = {}
 
 local BLACK = Color3.fromRGB(26, 27, 29)
@@ -7,13 +10,15 @@ local STEEL = Color3.fromRGB(56, 58, 62)
 local BARE = Color3.fromRGB(118, 118, 116) -- blank gescheuerte Kanten
 local OLIVE = Color3.fromRGB(74, 77, 54)
 local TAN = Color3.fromRGB(128, 108, 78)
+local SILVER = Color3.fromRGB(176, 177, 180)
 local WOOD = Color3.fromRGB(82, 50, 30)
 
 type Spec = { Barrel: number, Thick: number, Fore: number, Color: Color3, Stock: number }
 local SPECS: { [string]: Spec } = {
-	SMG = { Barrel = 0.75, Thick = 0.12, Fore = 0.62, Color = POLY, Stock = 0.6 },
-	Rifle = { Barrel = 1.7, Thick = 0.1, Fore = 1.2, Color = TAN, Stock = 0.8 },
-	Shotgun = { Barrel = 2, Thick = 0.15, Fore = 0.8, Color = WOOD, Stock = 0.95 },
+	M4 = { Barrel = 1.6, Thick = 0.1, Fore = 1.1, Color = POLY, Stock = 0.8 },
+	AK = { Barrel = 1.7, Thick = 0.1, Fore = 1, Color = WOOD, Stock = 0.9 },
+	Shotgun = { Barrel = 2, Thick = 0.15, Fore = 0.8, Color = POLY, Stock = 0.95 },
+	Deagle = { Barrel = 0.12, Thick = 0.14, Fore = 0.1, Color = SILVER, Stock = 0 },
 	Sniper = { Barrel = 2.7, Thick = 0.13, Fore = 1.1, Color = OLIVE, Stock = 1.05 },
 }
 
@@ -22,13 +27,37 @@ local function rad(x: number, y: number, z: number): CFrame
 	return CFrame.Angles(math.rad(x), math.rad(y), math.rad(z))
 end
 
--- Hoehe der Visierlinie ueber der Waffenmitte. Beim Zielen liegt sie genau in der Bildmitte.
--- Lage der Waffe vor der Brust, von aussen gesehen
-GunModel.CarryClose = CFrame.new(0.3, 0.42, -0.95) * rad(2, 4, 0) -- am Menschenmodell: Schaft an der Schulter
-GunModel.CloseScale = 0.8
-GunModel.Carry = CFrame.new(0.25, 0.15, -1.3) * rad(0, 5, 0)
+GunModel.CloseScale = 0.8 -- Groesse der Waffe am Menschenmodell
 
+-- Lage der Waffe vor der Brust, von aussen gesehen. close: am Menschenmodell, mit Schaft an der Schulter
+function GunModel.carry(loadout: any, close: boolean): CFrame
+	local frame = if close then CFrame.new(0.3, 0.42, -0.95) * rad(2, 4, 0) else CFrame.new(0.25, 0.15, -1.3) * rad(0, 5, 0)
+	if loadout.Weapon == "Deagle" then -- Pistole mit gestreckten Armen vor dem Gesicht
+		frame = CFrame.new(-0.2, 0.42, -0.75) * frame
+	end
+	if GunMesh.kit() then -- der Griff bleibt, wo ihn die Hand erwartet
+		local shift = v(0, -0.45, 0.45) - GunRest[loadout.Weapon].Grip
+		frame *= CFrame.new(shift * (if close then GunModel.CloseScale else 1))
+	end
+	return frame
+end
+
+-- Lage der Waffe vor der Kamera: aus der Huefte und beim Zielen
+function GunModel.view(loadout: any): (CFrame, CFrame)
+	local height = GunModel.sightHeight(loadout)
+	local pistol = loadout.Weapon == "Deagle"
+	if GunMesh.kit() then
+		return if pistol then CFrame.new(0.38, -0.42, -1.75) * rad(0, 3, 0) else CFrame.new(0.5, -0.5, -1.35) * rad(0, 2.5, 0),
+			CFrame.new(0, -height, if pistol then -1.55 elseif loadout.Weapon == "Sniper" then -1.3 else -0.95) -- Schaft neben dem Auge
+	end
+	return CFrame.new(0.6, -0.72, -1.6) * rad(0, 2.5, 0), CFrame.new(0, -height, -1.3)
+end
+
+-- Hoehe der Visierlinie ueber der Waffenmitte. Beim Zielen liegt sie genau in der Bildmitte.
 function GunModel.sightHeight(loadout: any): number
+	if GunMesh.kit() then
+		return GunMesh.sightHeight(loadout)
+	end
 	return if loadout.Weapon == "Sniper" then 0.47 elseif loadout.Sight == "Scope" then 0.54 else 0.46
 end
 
@@ -47,8 +76,13 @@ local function make(model: Model, name: string, size: Vector3, frame: CFrame, co
 end
 
 function GunModel.build(loadout: any): Model
+	local kit = GunMesh.kit()
+	if kit then
+		return GunMesh.build(kit, loadout)
+	end
 	local weapon = loadout.Weapon
-	local spec = SPECS[weapon] or SPECS.Rifle
+	local spec = SPECS[weapon] or SPECS.AK
+	local pistol = weapon == "Deagle"
 	local metal = Enum.Material.Metal
 	local skin = if spec.Color == WOOD then Enum.Material.Wood else Enum.Material.SmoothPlastic
 	local model = Instance.new("Model")
@@ -71,8 +105,8 @@ function GunModel.build(loadout: any): Model
 	-- Gehaeuse
 	local body = part("Body", v(0.05, 0.05, 1), v(0, 0, 0), BLACK)
 	model.PrimaryPart = body
-	beveled("Upper", 0.25, 0.25, 1.3, v(0, 0.05, 0), STEEL, metal)
-	beveled("Lower", 0.21, 0.22, 0.85, v(0, -0.16, 0.12), if weapon == "Rifle" then TAN else BLACK)
+	beveled("Upper", 0.25, 0.25, 1.3, v(0, 0.05, 0), if pistol then SILVER else STEEL, metal)
+	beveled("Lower", 0.21, 0.22, 0.85, v(0, -0.16, 0.12), if pistol then SILVER else BLACK)
 	part("Seam", v(0.255, 0.012, 1.25), v(0, -0.065, 0), BLACK)
 	part("Port", v(0.012, 0.1, 0.3), v(0.127, 0.06, -0.12), BLACK)
 	part("PortBolt", v(0.014, 0.075, 0.2), v(0.128, 0.06, -0.08), BARE, metal)
@@ -97,9 +131,11 @@ function GunModel.build(loadout: any): Model
 
 	-- Schaft
 	local stock = spec.Stock
-	if weapon == "Shotgun" then
-		part("Stock", v(0.19, 0.26, stock), v(0, -0.12, 0.62 + stock / 2), WOOD, skin, rad(8, 0, 0))
-		part("StockTop", v(0.13, 0.31, stock * 0.98), v(0, -0.12, 0.62 + stock / 2), WOOD, skin, rad(8, 0, 0))
+	if pistol then
+		stock = 0
+	elseif weapon == "Shotgun" then
+		part("Stock", v(0.19, 0.26, stock), v(0, -0.12, 0.62 + stock / 2), POLY, skin, rad(8, 0, 0))
+		part("StockTop", v(0.13, 0.31, stock * 0.98), v(0, -0.12, 0.62 + stock / 2), POLY, skin, rad(8, 0, 0))
 	else
 		tube("StockTube", 0.13, stock, v(0, 0.02, 0.65 + stock / 2), BLACK, metal)
 		part("StockTop", v(0.17, 0.15, stock * 0.62), v(0, 0.04, 0.65 + stock * 0.68), spec.Color)
@@ -109,14 +145,16 @@ function GunModel.build(loadout: any): Model
 			part("Cheek", v(0.16, 0.1, 0.5), v(0, 0.16, 0.65 + stock * 0.6), OLIVE)
 		end
 	end
-	part("Butt", v(0.15, 0.46, 0.06), v(0, if weapon == "Shotgun" then -0.2 else -0.12, 0.69 + stock), BLACK, Enum.Material.Rubber)
+	if not pistol then
+		part("Butt", v(0.15, 0.46, 0.06), v(0, if weapon == "Shotgun" then -0.2 else -0.12, 0.69 + stock), BLACK, Enum.Material.Rubber)
+	end
 
 	-- Vorderschaft
 	local foreZ = -0.65 - spec.Fore / 2
 	if weapon == "Shotgun" then
 		tube("Tube", 0.13, spec.Barrel * 0.88, v(0, -0.08, -0.65 - spec.Barrel * 0.44), STEEL, metal)
 		foreZ -= 0.5
-		tube("Fore", 0.27, spec.Fore, v(0, -0.06, foreZ), WOOD, skin)
+		tube("Fore", 0.27, spec.Fore, v(0, -0.06, foreZ), POLY, skin)
 		for i = 0, 7 do
 			tube("ForeRing", 0.28, 0.02, v(0, -0.06, foreZ - spec.Fore * 0.42 + i * spec.Fore * 0.12), BLACK)
 		end
@@ -133,7 +171,7 @@ function GunModel.build(loadout: any): Model
 			part("SlotLow", v(0.05, 0.256, 0.12), v(0, 0.05, z), BLACK)
 		end
 	end
-	if weapon == "Rifle" then -- Griff und Lampe am Vorderschaft
+	if weapon == "M4" then -- Griff und Lampe am Vorderschaft
 		part("LightMount", v(0.06, 0.06, 0.1), v(0.15, 0.06, foreZ - 0.42), BLACK)
 		tube("Light", 0.1, 0.34, v(0.2, 0.06, foreZ - 0.45), BLACK, metal)
 		tube("LightLens", 0.085, 0.02, v(0.2, 0.06, foreZ - 0.625), Color3.fromRGB(150, 155, 150), Enum.Material.Glass)
@@ -176,7 +214,7 @@ function GunModel.build(loadout: any): Model
 		local color = if loadout.Magazine == "QuickMag" then TAN else POLY
 		local frame = CFrame.new(0, -0.26, -0.2)
 		for i = 1, segments do
-			frame *= rad(if weapon == "Rifle" then 5 else 1.5, 0, 0) * CFrame.new(0, -0.075, 0)
+			frame *= rad(if weapon == "AK" then 6 else 1.5, 0, 0) * CFrame.new(0, -0.075, 0)
 			make(model, "Mag", v(0.13, 0.17, 0.31), frame, color)
 			make(model, "Mag", v(0.142, 0.025, 0.29), frame, BLACK)
 			frame *= CFrame.new(0, -0.075, 0)
@@ -228,8 +266,8 @@ function GunModel.build(loadout: any): Model
 	for name, position in {
 		Muzzle = v(0, 0.08, tip),
 		HoldRight = v(0, -0.45, 0.45),
-		HoldLeft = v(0, -0.16, foreZ),
-		HoldNear = v(0, -0.16, -0.7), -- fuer die Figur: weiter vorn reicht der Arm nicht hin
+		HoldLeft = if pistol then v(0, -0.2, -0.1) else v(0, -0.16, foreZ),
+		HoldNear = if pistol then v(0, -0.7, 0.45) else v(0, -0.16, -0.7), -- fuer die Figur: weiter vorn reicht der Arm nicht hin
 	} :: { [string]: Vector3 } do
 		part(name, v(0.1, 0.1, 0.1), position, BLACK).Transparency = 1
 	end
@@ -243,7 +281,12 @@ local function rand(n: number): number
 end
 
 -- Haende und Arme fuer die eigene Ansicht. Alles namens "LeftHand" bewegt sich beim Nachladen.
-function GunModel.addArms(model: Model, cloth: Color3)
+function GunModel.addArms(model: Model, cloth: Color3, weapon: string, team: string)
+	local kit = GunMesh.kit()
+	if kit then
+		GunMesh.addArms(kit, model, weapon, team)
+		return
+	end
 	local fabric = Enum.Material.Fabric
 	local glove, worn, pad = Color3.fromRGB(50, 48, 43), Color3.fromRGB(74, 69, 59), Color3.fromRGB(33, 32, 30)
 	local sleeve = cloth:Lerp(Color3.fromRGB(100, 101, 94), 0.6) -- ausgeblichen

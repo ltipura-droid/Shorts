@@ -12,7 +12,7 @@ local MatchRules = require(Shared.MatchRules)
 local Uniform = require(Shared.Uniform)
 
 -- Studio legt importierte Modelle in den Workspace. Von dort holt sie sich das Spiel selbst.
-for _, name in { "SoldatRot", "SoldatBlau" } do
+for _, name in { "SoldatRot", "SoldatBlau", "Waffen" } do
 	local model = workspace:FindFirstChild(name)
 	if model then
 		model.Parent = ReplicatedStorage

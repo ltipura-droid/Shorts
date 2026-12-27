@@ -56,7 +56,11 @@ def glb(path, meshes, bones=None):
         d = {'bufferView': view(a.tobytes(), target), 'componentType': ct, 'count': len(a), 'type': ty}
         if mm: d['min'], d['max'] = a.min(0).tolist(), a.max(0).tolist()
         acc.append(d); return len(acc) - 1
-    def img(b): g['images'].append({'bufferView': view(b), 'mimeType': 'image/png' if b[:4] == b'\x89PNG' else 'image/jpeg'}); g['textures'].append({'source': len(g['images']) - 1, 'sampler': 0}); return {'index': len(g['textures']) - 1}
+    seen = {}
+    def img(b):
+        if id(b) not in seen: seen[id(b)] = img_(b)
+        return dict(seen[id(b)])
+    def img_(b): g['images'].append({'bufferView': view(b), 'mimeType': 'image/png' if b[:4] == b'\x89PNG' else 'image/jpeg'}); g['textures'].append({'source': len(g['images']) - 1, 'sampler': 0}); return {'index': len(g['textures']) - 1}
     roots = []
     if bones:
         for name, par, pos in bones:
@@ -75,9 +79,10 @@ def glb(path, meshes, bones=None):
         if m.get('mr'): pbr['metallicRoughnessTexture'] = img(m['mr']); pbr['metallicFactor'] = pbr['roughnessFactor'] = 1
         if m.get('nimg'): mat['normalTexture'] = img(m['nimg'])
         if m.get('alpha'): mat['alphaMode'] = 'MASK'; mat['alphaCutoff'] = 0.4
-        g['materials'].append(mat)
-        g['meshes'].append({'name': m['name'], 'primitives': [{'attributes': at, 'indices': add(m['t'].astype('<u4').ravel(), 5125, 'SCALAR', 34963), 'material': len(g['materials']) - 1}]})
-        g['nodes'].append({'name': m['name'], 'mesh': len(g['meshes']) - 1, **({'skin': 0} if bones else {})}); roots.append(len(g['nodes']) - 1)
+        key = (id(m.get('img')), id(m.get('nimg')), id(m.get('mr')), str(m.get('color')))
+        if key not in seen or not m.get('img'): g['materials'].append(mat); seen[key] = len(g['materials']) - 1
+        g['meshes'].append({'name': m['name'], 'primitives': [{'attributes': at, 'indices': add(m['t'].astype('<u4').ravel(), 5125, 'SCALAR', 34963), 'material': seen[key]}]})
+        g['nodes'].append({'name': m['name'], 'mesh': len(g['meshes']) - 1, **({'skin': 0} if bones else {}), **({'translation': [float(x) for x in m['at']]} if m.get('at') is not None else {})}); roots.append(len(g['nodes']) - 1)
     g['scenes'] = [{'nodes': roots}]; g['bufferViews'] = views; g['accessors'] = acc
     while len(buf) % 4: buf.append(0)
     g['buffers'] = [{'byteLength': len(buf)}]; g = {k: v for k, v in g.items() if v != []}

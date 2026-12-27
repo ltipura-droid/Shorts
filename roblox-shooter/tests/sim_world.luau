@@ -259,7 +259,7 @@ wait(7); eq("kein Einstieg nach Rundenende", loads[b], loadsB)
 wait(2); eq("naechste Abstimmung", phase(), "Voting"); eq("Map weg", #workspace.Map:GetChildren(), 0); eq("Flaggen weg", #workspace.Flags:GetChildren(), 0)
 wait(16); eq("zweite Runde", phase(), "Playing"); eq("Punkte zurueck", State:GetAttribute("ScoreRed"), 0)
 imported.Parent = services.ReplicatedStorage; local late = join("Eli"); wait(1); eq("Nachzuegler spielt mit", loads[late], 1)
-if late.Team.Name ~= "Red" then imported.Parent = nil; new("Model", "SoldatBlau", services.ReplicatedStorage); remotes.SetLoadout.OnServerEvent:Fire(late, "Rifle|None|None|None") end
+if late.Team.Name ~= "Red" then imported.Parent = nil; new("Model", "SoldatBlau", services.ReplicatedStorage); remotes.SetLoadout.OnServerEvent:Fire(late, "AK|None|None|None") end
 eq("kleinere Waffe am Modell", late.Team.Name == "Blue" or late.Character.Gun.p.scaled == 0.8, true)
 eq("mit Modell keine Einzelteile", late.Team.Name == "Blue" or late.Character:FindFirstChild("Gear") == nil, true)
 wait(480); eq("Zeit um", phase(), "Result"); eq("Unentschieden", State:GetAttribute("Winner"), "Draw")

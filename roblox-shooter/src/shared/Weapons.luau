@@ -4,16 +4,17 @@ export type Loadout = { Weapon: string, Barrel: string, Magazine: string, Sight:
 
 local Weapons = {}
 
-Weapons.Default = { Weapon = "Rifle", Barrel = "None", Magazine = "None", Sight = "None" } :: Loadout
-Weapons.Order = { "SMG", "Rifle", "Shotgun", "Sniper" }
+Weapons.Default = { Weapon = "AK", Barrel = "None", Magazine = "None", Sight = "None" } :: Loadout
+Weapons.Order = { "M4", "AK", "Sniper", "Shotgun", "Deagle" }
 Weapons.Slots = { "Barrel", "Magazine", "Sight" }
 
 Weapons.List = {
-	SMG = { Pitch = 1.15, Recoil = 0.45, AimSpread = 0.4, Name = "Maschinenpistole", Damage = 15, FireRate = 9, MagSize = 30, ReloadTime = 1.8, Range = 90, Spread = 2.5, AimFov = 55, Pellets = 1, Auto = true },
-	Rifle = { Pitch = 0.9, Recoil = 0.7, AimSpread = 0.2, Name = "Sturmgewehr", Damage = 20, FireRate = 6, MagSize = 24, ReloadTime = 2.2, Range = 250, Spread = 1.2, AimFov = 50, Pellets = 1, Auto = true },
+	M4 = { Pitch = 1.1, Recoil = 0.45, AimSpread = 0.25, Name = "M4", Damage = 15, FireRate = 9, MagSize = 30, ReloadTime = 1.9, Range = 180, Spread = 1.8, AimFov = 52, Pellets = 1, Auto = true },
+	AK = { Pitch = 0.85, Recoil = 0.85, AimSpread = 0.2, Name = "AK-47", Damage = 20, FireRate = 6, MagSize = 24, ReloadTime = 2.2, Range = 250, Spread = 1.4, AimFov = 50, Pellets = 1, Auto = true },
+	Deagle = { Pitch = 0.7, Recoil = 2.2, AimSpread = 0.25, Name = "Desert Eagle", Damage = 30, FireRate = 2.5, MagSize = 7, ReloadTime = 1.6, Range = 120, Spread = 2, AimFov = 58, Pellets = 1, Auto = false },
 	-- 20 Schaden pro Schuss und Gegner, egal wie viele Kugeln treffen
-	Shotgun = { Pitch = 0.6, Recoil = 2, AimSpread = 0.7, Name = "Schrotflinte", Damage = 20, FireRate = 4, MagSize = 10, ReloadTime = 2.5, Range = 60, Spread = 6, AimFov = 60, Pellets = 8, Auto = true },
-	Sniper = { Pitch = 0.5, Recoil = 3, AimSpread = 0, Name = "Scharfschützengewehr", Damage = 30, FireRate = 1.6, MagSize = 6, ReloadTime = 2.8, Range = 700, Spread = 2, AimFov = 25, Pellets = 1, Auto = false },
+	Shotgun = { Pitch = 0.6, Recoil = 2, AimSpread = 0.7, Name = "Pumpgun", Damage = 20, FireRate = 3, MagSize = 10, ReloadTime = 2.5, Range = 60, Spread = 6, AimFov = 60, Pellets = 8, Auto = true },
+	Sniper = { Pitch = 0.5, Recoil = 3, AimSpread = 0, Name = "AWM", Damage = 30, FireRate = 1.6, MagSize = 6, ReloadTime = 2.8, Range = 700, Spread = 2, AimFov = 25, Pellets = 1, Auto = false },
 }
 
 -- Werte sind Faktoren auf die Waffe. Schaden ist absichtlich nicht dabei.

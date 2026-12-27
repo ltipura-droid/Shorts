@@ -36,6 +36,14 @@ Ohne diesen Schritt laufen die einfachen Figuren aus Einzelteilen herum. Mit ihm
 
 Körper, Haut, Jacke, Hose und Schuhe stammen aus MakeHuman (CC0: frei nutzbar, auch kommerziell). Helm, Weste, Taschen und Tarnmuster sind eigene Arbeit.
 
+## Echte Waffen einbauen (am PC, einmalig)
+Ohne diesen Schritt bestehen Waffen und eigene Arme aus Einzelteilen.
+1. **Import 3D** öffnen, `modelle/Waffen.glb` wählen, Einstellungen so lassen, **Import** drücken. Die Netze nicht zusammenfassen lassen („Merge Meshes“ aus).
+2. Das Modell muss genau `Waffen` heißen. Es darf im Workspace liegen bleiben, das Spiel holt es sich beim Start.
+3. Die Datei enthält alle fünf Waffen, die Aufsätze und die Arme. Namen und Lage der Teile nicht ändern, das Spiel erkennt sie daran.
+
+Neu bauen: `MH_DATA=<MakeHuman-Daten> python3 tools/build_waffen.py` (Formen in `tools/waffen_formen.py`, Arme in `tools/waffen_arme.py`).
+
 ## Eigene Texturen einbauen (am PC)
 Ohne diesen Schritt nutzt das Spiel Robloxs eingebaute Materialien. Die Vorschaubilder zeigen schon die eigenen Texturen.
 

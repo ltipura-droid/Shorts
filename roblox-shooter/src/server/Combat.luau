@@ -67,9 +67,9 @@ local function attachGun(character: Model, loadout: Weapons.Loadout)
 	local player = Players:GetPlayerFromCharacter(character)
 	if Uniform.model(if player and player.Team then player.Team.Name else "Red") then
 		gun:ScaleTo(GunModel.CloseScale)
-		gun:PivotTo(torso.CFrame * GunModel.CarryClose)
+		gun:PivotTo(torso.CFrame * GunModel.carry(loadout, true))
 	else
-		gun:PivotTo(torso.CFrame * GunModel.Carry)
+		gun:PivotTo(torso.CFrame * GunModel.carry(loadout, false))
 	end
 	for _, part in gun:GetChildren() do
 		if part:IsA("BasePart") then
