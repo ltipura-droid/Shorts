@@ -1,0 +1,10 @@
+L=[("a0","In this town, mirrors are illegal.",None,.1,0),
+("d0","But last night, I found one in my grandma's attic.",None,.2,0),
+("d1","I pulled off the blanket. And I saw a boy.",None,.25,0),
+("e0","I was so happy, I waved at him.",None,.35,0),
+("e1","He did not wave back.",None,.5,1),
+("f1","Then he came closer, and he wrote something on the glass.",None,.25,0),
+("f2","Help me. She locked me in here.",None,.45,1),
+("g0","And then I heard my grandma on the stairs.",None,.25,0),
+("g2","She said: Oh no. You were never supposed to find out.",None,.4,0),
+("h0","You are the reflection.",None,1.3,1)]
