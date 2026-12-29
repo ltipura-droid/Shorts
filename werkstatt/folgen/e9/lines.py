@@ -1,0 +1,10 @@
+L=[("a0","In this town, someone is waiting behind every mirror.",None,.1,0),
+("b0","I was trapped in the dark. But I was not alone.",None,.25,0),
+("b1","Hundreds of kids! All of them locked behind a mirror.",None,.3,0),
+("c0","So I screamed: Hit the glass! All together!",None,.3,0),
+("c1","One! Two! Three!",None,.3,0),
+("d0","And every mirror in town exploded.",None,.3,0),
+("d1","Everybody was free!",None,.3,0),
+("e0","My grandma hugged us both. Now she has two grandsons.",None,.45,0),
+("f0","But last night, my brother waved at a piece of broken glass.",None,.5,0),
+("g0","And something waved back.",None,1.5,1)]

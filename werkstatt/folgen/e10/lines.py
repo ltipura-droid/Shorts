@@ -1,0 +1,11 @@
+L=[("a0","In this town, only one shadow is really yours.",None,.1,0),
+("b0","But this morning, I had two.",None,.25,0),
+("b1","One of them is my best friend. The other one wants to eat me!",None,.3,0),
+("c0","So I tested them. I raised my hand. They both raised their hand.",None,.25,0),
+("c1","I jumped. They both jumped.",None,.35,0),
+("d0","Then I started to cry.",None,.3,0),
+("d1","The left one just smiled. But the right one hugged me!",None,.35,0),
+("e0","I turned on the light, and the fake one burned!",None,.35,0),
+("f0","I won! I was finally safe.",None,.4,0),
+("f1","Then I looked at my mom.",None,.4,0),
+("g0","She had no shadow.",None,1.5,1)]
