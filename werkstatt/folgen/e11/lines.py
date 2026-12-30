@@ -1,0 +1,11 @@
+L=[("a0","In this town, your reflection can take your place.",None,.1,0),
+("a1","And I just found out, that the reflection is me.",None,.3,0),
+("b1","Grandma, I said, who is the boy in the mirror?",None,.25,0),
+("b2","She whispered:",None,.1,0),
+("b3","My real grandson.",None,.4,1),
+("c0","Five years ago, he was very sick. No doctor could help him.",None,.25,0),
+("c2","So she put him in there, to save his life.",None,.3,0),
+("d0","But a mirror is never empty. When he went in, I came out.",None,.4,0),
+("f2","And then, he grabbed me!",None,.25,0),
+("g0","He pulled me in, and he jumped out!",None,.4,0),
+("h0","Now it is your turn.",None,2.0,1)]
