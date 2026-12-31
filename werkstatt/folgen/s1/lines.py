@@ -1,0 +1,10 @@
+L=[("a0","In dieser Stadt darf niemand einschlafen!",None,.25,0),
+("b0","Denn wer einschläft, wacht als jemand anderes auf.",None,.35,0),
+("b1","Mein Nachbar war Polizist. Jetzt denkt er, er ist ein Huhn!",None,.35,0),
+("c0","Darum tanzen alle die ganze Nacht, nur um wach zu bleiben.",None,.35,0),
+("d0","Ich bin seit vier Tagen wach. Und ich kann nicht mehr.",None,.3,0),
+("d1","Ich habe nur ganz kurz die Augen zugemacht.",None,.35,0),
+("d2","Nur eine Sekunde.",None,.6,1),
+("e0","Dann stand meine Mutter vor mir. Und sie schrie:",None,.2,0),
+("e1","Wer bist du?",None,.7,0),
+("f0","Was soll ich tun? A: weglaufen? Oder B: ihr alles sagen?","Was soll ich tun? Ah: weglaufen? Oder Beh: ihr alles sagen?",1.3,0)]
