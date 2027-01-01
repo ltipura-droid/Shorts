@@ -1,0 +1,12 @@
+L=[("a0","Ihr entscheidet, wie Nico aussieht!",None,.2,0),
+("a1","Und jetzt gibt es kein Zurück mehr.",None,.35,0),
+("b0","Es wird B: Kurze Seiten, oben lang!","Es wird Antwort B: Kurze Seiten, oben lang!",.3,0),
+("b1","Der Friseur schneidet, und Nico macht die Augen zu.",None,.3,0),
+("b2","Drei! Zwei! Eins!",None,.35,0),
+("c0","Wow! Seine Mutter erkennt ihn kaum wieder.",None,.3,0),
+("c1","Und seine Oma fragt: Wer ist denn dieser junge Mann?",None,.4,0),
+("d0","Am nächsten Tag drehen sich in der Schule alle um.",None,.3,0),
+("d1","Doch dann ruft einer: Coole Haare! Aber was hast du da an?",None,.45,0),
+("e0","Also seid ihr wieder dran!",None,.25,0),
+("e1","A: sportlich? B: schick? Oder C: Streetwear?","Antwort A: sportlich? Antwort B: schick? Oder Antwort C: Streetwear?",.3,0),
+("e2","Schreib es in die Kommentare!",None,1.2,0)]
