@@ -1,0 +1,11 @@
+L=[("a0","Ich bin im falschen Körper aufgewacht!",None,.3,0),
+("b0","Also habe ich meiner Mutter alles gesagt.",None,.25,0),
+("b1","Mama, ich bin es! Ich bin dein Sohn!",None,.3,0),
+("b2","Sie hat mir nicht geglaubt. Sie hat die Polizei gerufen!",None,.35,0),
+("c0","Und wer kam? Das Huhn!",None,.5,0),
+("c1","Es schaute mich ganz lange an. Und dann flüsterte es:",None,.2,0),
+("c2","Ich bin auch nicht ich.",None,.5,1),
+("d0","Plötzlich klopfte es an der Tür.",None,.35,0),
+("d1","Da stand ein Junge. Mit meinem Gesicht!",None,.35,0),
+("d2","Hallo, Mama.",None,.5,1),
+("e0","Wem soll sie glauben? A: mir? Oder B: ihm?","Wem soll sie glauben? Antwort A: mir? Oder Antwort B: ihm?",1.4,0)]
